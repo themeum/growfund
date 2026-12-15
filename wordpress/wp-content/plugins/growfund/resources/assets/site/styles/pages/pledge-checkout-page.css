@@ -4,8 +4,15 @@
   flex-direction: row;
   justify-content: center;
   margin: auto;
+}
+
+.growfund-pledge-checkout-page-wrapper {
+  display: flex;
+  gap: 57px;
+  justify-content: center;
   max-width: 1350px;
 }
+
 
 /* left-section */
 

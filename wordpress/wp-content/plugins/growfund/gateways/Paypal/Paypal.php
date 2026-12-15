@@ -170,7 +170,7 @@ class Paypal extends BasePaymentGateway implements PaymentGatewayContract, Futur
 
         if ($code >= 400) {
             /* translators: %s: body */
-            throw new Exception(message: sprintf(esc_html__('PayPal API Error: %s', 'growfund'), esc_html($body)));
+            throw new Exception(sprintf(esc_html__('PayPal API Error: %s', 'growfund'), esc_html($body)));
         }
 
         $approval_url = null;
@@ -229,7 +229,7 @@ class Paypal extends BasePaymentGateway implements PaymentGatewayContract, Futur
 
         if (is_wp_error($response)) {
             /* translators: %s: error message */
-            throw new Exception(message: sprintf(esc_html__('PayPal API Error: %s', 'growfund'), esc_html($response->get_error_message())));
+            throw new Exception(sprintf(esc_html__('PayPal API Error: %s', 'growfund'), esc_html($response->get_error_message())));
         }
 
         $code = wp_remote_retrieve_response_code($response);
@@ -238,7 +238,7 @@ class Paypal extends BasePaymentGateway implements PaymentGatewayContract, Futur
 
         if ($code >= 400 || empty($setup_token['id'])) {
             /* translators: %s: error message */
-            throw new Exception(message: sprintf(esc_html__('PayPal vault setup token creation failed %s', 'growfund'), esc_html($response_body)));
+            throw new Exception(sprintf(esc_html__('PayPal vault setup token creation failed %s', 'growfund'), esc_html($response_body)));
         }
 
         $approval_url = null;
@@ -545,6 +545,7 @@ class Paypal extends BasePaymentGateway implements PaymentGatewayContract, Futur
             'redirect_url' => null,
             'transaction_id' => $result['id'],
             'previous_transaction_id' => $setup_token,
+            'customer_id' => $result['customer']['id'] ?? null,
             'payment_form' => null,
             'raw' => $result,
         ]);

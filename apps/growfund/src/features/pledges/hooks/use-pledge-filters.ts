@@ -29,6 +29,7 @@ export function usePledgeFilters({ form, syncQueryParams, params }: UsePledgeFil
 
     map.status = (value: string) => {
       const statusMap: Record<string, string> = {
+        draft: __('Draft', 'growfund'),
         pending: __('Pending', 'growfund'),
         completed: __('Completed', 'growfund'),
         backed: __('Backed', 'growfund'),
@@ -64,6 +65,7 @@ export function usePledgeFilters({ form, syncQueryParams, params }: UsePledgeFil
       return {
         search: params.search as string | undefined,
         status: params.status as
+          | 'draft'
           | 'pending'
           | 'completed'
           | 'backed'

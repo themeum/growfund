@@ -10,6 +10,7 @@ type Action =
   | 'retry';
 
 type MessageKey =
+  | 'draft'
   | 'created'
   | 'in-progress'
   | 'completed'

@@ -118,11 +118,17 @@ class CheckoutService {
 
         $response = $this->process_pledge_payment($pledge);
 
-        growfund_flash_set_message('contribution_confirmed', ['uid' => $pledge->uid]);
-
         if ($response instanceof PaymentResponseDTO && $response->is_redirect) {
+            // The gateway returns through the payment confirm route, which sets the flash message
+            // for the actual outcome. Setting it here would show a success message on a cancelled payment.
+            if (!$this->returns_via_confirm_route($pledge->payment->payment_method->name ?? '')) {
+                growfund_flash_set_message('contribution_confirmed', ['uid' => $pledge->uid]);
+            }
+
             return $response->redirect_url;
         }
+
+        growfund_flash_set_message('contribution_confirmed', ['uid' => $pledge->uid]);
 
         return growfund_campaign_url($pledge->campaign->slug);
     }
@@ -183,12 +189,16 @@ class CheckoutService {
 
         $response_dto = $payment_gateway->save_payment_method(SavePaymentMethodPayloadDTO::from_array([
             'redirect_url' => Utils::get_payment_confirm_url($payment_method_name, (int) $pledge->campaign->id, $pledge->uid),
-            'success_url' => growfund_url($campaign_url, [
-                'uid' => $pledge->uid
-            ]),
-            'cancel_url' => growfund_url($campaign_url, [
-                'failed' => '1'
-            ]),
+            'success_url' => $this->returns_via_confirm_route($payment_method_name)
+                ? Utils::get_payment_confirm_url($payment_method_name, (int) $pledge->campaign->id, $pledge->uid)
+                : growfund_url($campaign_url, [
+                    'uid' => $pledge->uid
+                ]),
+            'cancel_url' => $this->returns_via_confirm_route($payment_method_name)
+                ? Utils::get_payment_cancel_url($payment_method_name, (int) $pledge->campaign->id)
+                : growfund_url($campaign_url, [
+                    'failed' => '1'
+                ]),
             'currency' => Utils::get_currency(),
             'customer_id' => $customer_id,
             'order_id' => (int) $pledge->id,
@@ -259,11 +269,17 @@ class CheckoutService {
 
         $response = $this->process_donation_payment($donation);
 
-        growfund_flash_set_message('contribution_confirmed', ['uid' => $donation->uid]);
-
         if ($response instanceof PaymentResponseDTO && $response->is_redirect) {
+            // The gateway returns through the payment confirm route, which sets the flash message
+            // for the actual outcome. Setting it here would show a success message on a cancelled payment.
+            if (!$this->returns_via_confirm_route($donation->payment_method->name ?? '')) {
+                growfund_flash_set_message('contribution_confirmed', ['uid' => $donation->uid]);
+            }
+
             return $response->redirect_url;
         }
+
+        growfund_flash_set_message('contribution_confirmed', ['uid' => $donation->uid]);
 
         return growfund_campaign_url($donation->campaign->slug);
     }
@@ -303,12 +319,16 @@ class CheckoutService {
             'amount' => $donation->amount,
             'description' => 'Donation to campaign: ' . $donation->campaign->title,
             'order_id' => $donation->id,
-            'success_url' => growfund_url($campaign_url, [
-                'uid' => $donation->uid
-            ]),
-            'cancel_url' => growfund_url($campaign_url, [
-                'failed' => '1'
-            ]),
+            'success_url' => $this->returns_via_confirm_route($payment_method_name)
+                ? Utils::get_payment_confirm_url($payment_method_name, (int) $donation->campaign->id, $donation->uid)
+                : growfund_url($campaign_url, [
+                    'uid' => $donation->uid
+                ]),
+            'cancel_url' => $this->returns_via_confirm_route($payment_method_name)
+                ? Utils::get_payment_cancel_url($payment_method_name, (int) $donation->campaign->id)
+                : growfund_url($campaign_url, [
+                    'failed' => '1'
+                ]),
             'currency' => Utils::get_currency(),
         ]));
 
@@ -321,6 +341,18 @@ class CheckoutService {
         }
 
         return $response_dto;
+    }
+
+    /**
+     * Whether the gateway sends the backer back through the payment confirm route
+     * (success and cancel urls), instead of straight to the campaign page.
+     *
+     * @param string $payment_method_name
+     * @return bool
+     */
+    protected function returns_via_confirm_route(string $payment_method_name)
+    {
+        return $payment_method_name === 'growfund-gateway-stripe';
     }
 
     protected function process_woocommerce_payment(int $id) 

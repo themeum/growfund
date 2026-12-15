@@ -8,6 +8,7 @@ type Action =
   | 'mark-as-backed';
 
 type MessageKey =
+  | 'draft'
   | 'created'
   | 'in-progress'
   | 'completed'

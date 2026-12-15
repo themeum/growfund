@@ -6,6 +6,7 @@ import { CampaignResponseSchema } from '@/features/campaigns/schemas/campaign';
 import { RewardResponseSchema } from '@/features/campaigns/schemas/reward';
 
 const PledgeStatusSchema = z.enum([
+  'draft',
   'pending',
   'completed',
   'backed',

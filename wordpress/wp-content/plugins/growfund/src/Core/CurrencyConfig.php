@@ -82,7 +82,7 @@ class CurrencyConfig
             $position = in_array($position, ['left', 'left_space'], true) ? 'before' : 'after';
 
             return [
-                'currency' => sprintf('%s:%s', $symbol, $currency),
+                'currency' => sprintf('%s:%s', growfund_html_utf8_decode($symbol), $currency),
                 'currency_position' => $position,
                 'thousand_separator' => Option::get('woocommerce_price_thousand_sep', ','),
                 'decimal_separator' => Option::get('woocommerce_price_decimal_sep', '.'),
@@ -91,7 +91,7 @@ class CurrencyConfig
         }
 
         return [
-            'currency' => $payment->get('currency', '$:USD'),
+            'currency' => growfund_html_utf8_decode($payment->get('currency', '$:USD')),
             'currency_position' => $payment->get('currency_position', 'before'),
             'thousand_separator' => $payment->get('thousand_separator', ','),
             'decimal_separator' => $payment->get('decimal_separator', '.'),

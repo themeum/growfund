@@ -376,6 +376,7 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
         header: () => __('Status', 'growfund'),
         cell: (props) => {
           const variants = new Map<PledgeStatus, BadgeProps['variant']>([
+            ['draft', 'outline'],
             ['pending', 'info'],
             ['completed', 'primary'],
             ['backed', 'primary'],
@@ -386,6 +387,7 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
             ['in-progress', 'outline'],
           ]);
           const statusTexts = new Map<PledgeStatus, string>([
+            ['draft', __('Draft', 'growfund')],
             ['pending', __('Pending', 'growfund')],
             ['completed', __('Completed', 'growfund')],
             ['backed', __('Backed', 'growfund')],
@@ -494,6 +496,7 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
                           name="status"
                           placeholder={__('All', 'growfund')}
                           options={[
+                            { value: 'draft', label: __('Draft', 'growfund') },
                             { value: 'pending', label: __('Pending', 'growfund') },
                             { value: 'in-progress', label: __('In Progress', 'growfund') },
                             { value: 'completed', label: __('Completed', 'growfund') },

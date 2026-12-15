@@ -10,6 +10,10 @@ class PledgeStatus
 {
     use HasConstants;
 
+    /**
+     * An online pledge created at checkout that the payment gateway has not confirmed yet.
+     */
+    const DRAFT = 'draft';
     const PENDING = 'pending';
     const IN_PROGRESS = 'in-progress';
     const COMPLETED = 'completed';

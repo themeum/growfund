@@ -60,6 +60,7 @@ class HookNames
 	const WC_PRODUCT_IS_TAXABLE = 'woocommerce_product_is_taxable';
     const WC_SOLD_INDIVIDUALLY = 'woocommerce_is_sold_individually';
     const WC_REMOVE_CART_ITEM = 'woocommerce_remove_cart_item';
+    const WC_IS_PURCHASABLE = 'woocommerce_is_purchasable';
 
     // Plugin Updater hooks
     /** @deprecated since 1.0.3 */

@@ -64,6 +64,7 @@ use Growfund\Hooks\Filters\Woocommerce\BlockCustomCheckoutFields;
 use Growfund\Hooks\Filters\Woocommerce\ClassicCustomCheckoutFields;
 use Growfund\Hooks\Filters\Woocommerce\CustomSuccessPage;
 use Growfund\Hooks\Filters\Woocommerce\DisableCoupon;
+use Growfund\Hooks\Filters\Woocommerce\MakeGrowfundProductPurchasable;
 use Growfund\Hooks\Filters\Woocommerce\RemoveGrowfundProductQuantityField;
 use Growfund\Hooks\Filters\Woocommerce\RemoveTaxFromGrowfundProduct;
 use Growfund\Hooks\Scheduler\ChargeBackersScheduler;
@@ -143,6 +144,7 @@ return [
         RemoveTaxFromGrowfundProduct::class,
         DisableCoupon::class,
         BlockCustomCheckoutFields::class,
+        MakeGrowfundProductPurchasable::class,
     ],
     'schedulers' => [
         ChargeBackersScheduler::class,

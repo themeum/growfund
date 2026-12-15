@@ -52,6 +52,7 @@ export function useDonationFilters({ form, syncQueryParams, params }: UseDonatio
 
     map.status = (value: string) => {
       const statusMap: Record<string, string> = {
+        draft: __('Draft', 'growfund'),
         pending: __('Pending', 'growfund'),
         completed: __('Completed', 'growfund'),
         cancelled: __('Cancelled', 'growfund'),

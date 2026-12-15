@@ -20,6 +20,9 @@ class WoocommerceToNative
                 return DonationStatus::COMPLETED;
             case 'cancelled':
             case 'wc-cancelled':
+                return DonationStatus::CANCELLED;
+            case 'failed':
+            case 'wc-failed':
                 return DonationStatus::FAILED;
             case 'on-hold':
             case 'wc-on-hold':
@@ -45,6 +48,9 @@ class WoocommerceToNative
                 return PledgeStatus::BACKED;
             case 'cancelled':
             case 'wc-cancelled':
+                return PledgeStatus::CANCELLED;
+            case 'failed':
+            case 'wc-failed':
                 return PledgeStatus::FAILED;
             case 'on-hold':
             case 'wc-on-hold':
@@ -78,6 +84,8 @@ class WoocommerceToNative
                 return PaymentStatus::PAID;
             case 'cancelled':
             case 'wc-cancelled':
+            case 'failed':
+            case 'wc-failed':
                 return PaymentStatus::FAILED;
             case 'on-hold':
             case 'wc-on-hold':
