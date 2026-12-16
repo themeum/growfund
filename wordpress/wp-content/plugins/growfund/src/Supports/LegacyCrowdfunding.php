@@ -144,6 +144,7 @@ class LegacyCrowdfunding
 
         if (is_404()) {
             static::redirect_old_campaign_link();
+            static::redirect_removed_page();
         } elseif (is_page()) {
             static::redirect_old_page();
         }
@@ -169,6 +170,46 @@ class LegacyCrowdfunding
 
         wp_safe_redirect(get_permalink($campaign), $status);
         exit;
+    }
+
+    /**
+     * Cleaning up after the migration moves WP Crowdfunding's own pages to the trash. Menus and
+     * bookmarks still point at them, so send those addresses to the page that replaced each one.
+     */
+    protected static function redirect_removed_page()
+    {
+        // With "post name" permalinks WordPress reads an unknown address as a post name, not a page name.
+        $slug = basename((string) (get_query_var('pagename') ?: get_query_var('name')));
+
+        if (empty($slug)) {
+            return;
+        }
+
+        $trashed = get_posts([
+            'post_type'      => 'page',
+            'post_status'    => 'trash',
+            'posts_per_page' => 1,
+            'meta_key'       => '_wp_desired_post_slug', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+            'meta_value'     => $slug, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+        ]);
+
+        if (empty($trashed)) {
+            return;
+        }
+
+        foreach (static::SHORTCODES as $type => $tags) {
+            if (!preg_match('/\[(' . implode('|', $tags) . ')[\s\]]/', $trashed[0]->post_content)) {
+                continue;
+            }
+
+            $url = static::destination($type);
+
+            if ($url) {
+                // Temporary: the page can still be restored from the trash.
+                wp_safe_redirect($url, 302);
+                exit;
+            }
+        }
     }
 
     /** A page that holds nothing but an old shortcode is sent to its replacement. */
