@@ -36,6 +36,8 @@ use Growfund\Hooks\Actions\VerifyEmail;
 use Growfund\Hooks\Actions\RestrictUserFromLogin;
 use Growfund\Hooks\Actions\RolesInit;
 use Growfund\Hooks\Actions\ShowAdminNotice;
+use Growfund\Hooks\Actions\RedirectLegacyCrowdfunding;
+use Growfund\Hooks\Actions\LegacyCrowdfundingShortcodes;
 use Growfund\Hooks\Actions\UpdateUserByAdmin;
 use Growfund\Hooks\Actions\Woocommerce\AddToCartValidation;
 use Growfund\Hooks\Actions\Woocommerce\BeforeCalculateTotal;
@@ -94,6 +96,8 @@ return [
         ClearFlashMessage::class,
         AuthRedirect::class,
         ShowAdminNotice::class,
+        RedirectLegacyCrowdfunding::class,
+        LegacyCrowdfundingShortcodes::class,
         RegisterCampaignBlocks::class,
         RegisterAjaxRouter::class,
         OnboardingCompleted::class,

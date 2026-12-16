@@ -158,6 +158,8 @@ class DonationMigrationService
             ->inner_join(WC::ORDER_ITEM. ' as item', 'meta.order_item_id', 'item.order_item_id')
             ->where('meta.meta_key', '_product_id')
             ->where_in('item.order_id', $ids)
+            // Only campaign line items move. Other shop products in the same order stay as they are.
+            ->where_in('meta.meta_value', array_values(array_unique(array_column($orders, 'campaign_id'))))
             ->update([
                 'meta.meta_value' => growfund_wc_product_id() // phpcs:ignore
             ]);
@@ -268,6 +270,9 @@ class DonationMigrationService
         if (empty($user)) {
             return $data;
         }
+
+        // Guest checkouts have no customer ID; link them to the account that already uses their email.
+        $data['id'] = (string) $user->ID;
 
         $this->ensure_user_role($user);
         UserMeta::update($user->ID, 'is_billing_address_same', $data['is_billing_address_same']);

@@ -16,6 +16,7 @@ use Growfund\Constants\WP;
 use Growfund\DTO\Pledge\PledgeRewardDTO;
 use Growfund\Payments\Constants\PaymentGatewayType;
 use Growfund\Payments\DTO\PaymentMethodDTO;
+use Growfund\PostTypes\Reward;
 use Growfund\QueryBuilder;
 use Growfund\Services\RewardService;
 use Growfund\Supports\Money;
@@ -149,6 +150,8 @@ class PledgeMigrationService
             ->inner_join(WC::ORDER_ITEM . ' as item', 'meta.order_item_id', 'item.order_item_id')
             ->where('meta.meta_key', '_product_id')
             ->where_in('item.order_id', $ids)
+            // Only campaign line items move. Other shop products in the same order stay as they are.
+            ->where_in('meta.meta_value', array_values(array_unique(array_column($orders, 'campaign_id'))))
             ->update([
                 'meta.meta_value' => growfund_wc_product_id() // phpcs:ignore
             ]);
@@ -167,7 +170,8 @@ class PledgeMigrationService
 
             $campaign_id = $product->get_id();
 
-            $reward = get_post_meta($order->get_id(), 'wpneo_selected_reward', true);
+            // Read through the order object: with WooCommerce HPOS, order data is not in post meta.
+            $reward = $order->get_meta('wpneo_selected_reward');
             $reward = !empty($reward) && growfund_is_valid_json($reward) ? json_decode($reward, true) : [];
             $reward_id = !empty($reward) ? $this->get_reward_id($campaign_id, $reward['wpneo_rewards_pladge_amount']) : null;
 
@@ -241,14 +245,14 @@ class PledgeMigrationService
     {
         $postmeta_table = WP::POST_META_TABLE;
 
+        // Reward amounts are stored in minor units (x100), and only reward posts may match.
         $result = QueryBuilder::query()->table('posts as posts')
             ->select(['posts.ID as id'])
-            ->join_raw(
-                "{$postmeta_table} as amount_meta",
-                "LEFT",
-                sprintf("posts.ID = amount_meta.post_id AND amount_meta.meta_key = '%s' AND amount_meta.meta_value = %d", growfund_with_prefix('amount'), $amount)
-            )
+            ->inner_join("{$postmeta_table} as amount_meta", 'posts.ID', 'amount_meta.post_id')
             ->where('posts.post_parent', $campaign_id)
+            ->where('posts.post_type', Reward::NAME)
+            ->where('amount_meta.meta_key', growfund_with_prefix('amount'))
+            ->where('amount_meta.meta_value', (int) Money::prepare_for_storage($amount))
             ->first();
 
         return $result->id ?? null;
@@ -303,6 +307,9 @@ class PledgeMigrationService
 
             return $data;
         }
+
+        // Guest checkouts have no customer ID; link them to the account that already uses their email.
+        $data['id'] = (string) $user->ID;
 
         $this->ensure_user_role($user);
 		UserMeta::update($user->ID, 'is_billing_address_same', $data['is_billing_address_same']);

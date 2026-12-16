@@ -282,6 +282,11 @@ class Utils
             return false;
         }
 
+        // WP Crowdfunding ships its own migration with a restore point, verification and rollback.
+        if (class_exists('WPCF\\GrowfundRollback')) {
+            return false;
+        }
+
         $is_already_migrated_from_crowdfunding = Option::get(OptionKeys::IS_MIGRATED_FROM_CROWDFUNDING);
 
         if (filter_var($is_already_migrated_from_crowdfunding, FILTER_VALIDATE_BOOLEAN)) {
