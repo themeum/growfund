@@ -282,8 +282,8 @@ class Utils
             return false;
         }
 
-        // WP Crowdfunding ships its own migration with a restore point, verification and rollback.
-        if (class_exists('WPCF\\GrowfundRollback')) {
+        // WP Crowdfunding ships its own migration and screens, so do not offer a second one.
+        if (class_exists('WPCF\\Growfund_Migration\\Loader')) {
             return false;
         }
 
