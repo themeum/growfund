@@ -129,6 +129,59 @@
       update();
     }
 
+    // Reward mode: the rewards sit under the pledge card on wide screens, and after the story otherwise.
+    const side = document.querySelector('.growfund-reward-side');
+    const rewards = side && document.querySelector('.growfund-reward-layout #rewards');
+
+    if (rewards) {
+      const home = document.createComment('rewards');
+      rewards.before(home);
+
+      const wide = window.matchMedia('(min-width: 901px)');
+      const place = function () {
+        if (wide.matches) {
+          side.appendChild(rewards);
+        } else {
+          home.after(rewards);
+        }
+        // The page had already scrolled to the address by the time this moved.
+        if (window.location.hash === '#rewards') rewards.scrollIntoView();
+      };
+      wide.addEventListener('change', place);
+      place();
+    }
+
+    document.querySelector('.growfund-rewards-more')?.addEventListener('click', function () {
+      this.closest('.growfund-donation-section').classList.add('is-showing-all');
+      this.remove();
+    });
+
+    // Reward mode: a way to pledge stays on screen once the card has gone.
+    const bar = document.querySelector('.growfund-pledge-bar');
+    const card = document.querySelector('.growfund-reward-side .growfund-campaign-single-page-right-content-wrapper');
+
+    if (bar && card) {
+      const narrow = window.matchMedia('(max-width: 900px)');
+      let waiting = false;
+
+      const follow = function () {
+        waiting = false;
+        const rect = card.getBoundingClientRect();
+        // At the bottom of a phone it also helps before the card is reached, which is far down.
+        const gone = rect.bottom < 0 || (narrow.matches && rect.top > window.innerHeight);
+        bar.hidden = !gone;
+      };
+      const later = function () {
+        if (!waiting) {
+          waiting = true;
+          window.requestAnimationFrame(follow);
+        }
+      };
+      window.addEventListener('scroll', later, { passive: true });
+      window.addEventListener('resize', later);
+      follow();
+    }
+
     // Donation layout: an update's replies open under it, so it is always clear whose they are.
     document.addEventListener('click', function (e) {
       const toggle = e.target.closest('.growfund-update-replies-toggle');

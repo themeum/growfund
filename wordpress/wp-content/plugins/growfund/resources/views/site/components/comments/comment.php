@@ -34,7 +34,7 @@ defined('ABSPATH') || exit;
             $growfund_about = (int) $comment->comment->post_id;
             $growfund_about = wp_get_post_parent_id($growfund_about) ?: $growfund_about;
             ?>
-            <?php if (growfund_app()->is_donation_mode() && !empty($comment->comment->author_id) && (int) get_post_meta($growfund_about, 'growfund_fundraiser_id', true) === (int) $comment->comment->author_id) : ?>
+            <?php if (!empty($comment->comment->author_id) && (int) get_post_meta($growfund_about, 'growfund_fundraiser_id', true) === (int) $comment->comment->author_id) : ?>
                 <span class="growfund-comment-is-author"><?php esc_html_e('Author', 'growfund'); ?></span>
             <?php endif; ?>
         </div>

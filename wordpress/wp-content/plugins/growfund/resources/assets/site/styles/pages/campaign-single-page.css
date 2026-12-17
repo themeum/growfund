@@ -2031,3 +2031,202 @@
     height: 78vh;
   }
 }
+
+/* ---- Reward mode: the donation layout, with compact rewards ---- */
+/* The heart means a gift; a pledge buys something. */
+.growfund-reward-layout .growfund-campaign-single-page-right-content-back-button::before {
+  content: none;
+}
+.growfund-reward-layout .growfund-donation-section {
+  scroll-margin-top: 48px;
+}
+
+
+/* Wide screens: one right column, the pledge card and then the rewards. It scrolls with the page,
+   since a card that stayed put would sit on top of them. */
+@media (min-width: 901px) {
+  .growfund-reward-layout {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .growfund-reward-side {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    min-width: 0;
+  }
+  .growfund-reward-side > .growfund-donation-section {
+    margin-top: var(--growfund-spacing-5);
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* The funding card keeps its own look inside the new layout. */
+.growfund-reward-side {
+  min-width: 0;
+}
+.growfund-reward-side > .growfund-campaign-single-page-right-content-wrapper {
+  width: 100%;
+}
+.growfund-reward-side .growfund-campaign-single-page-right-content-back-button-wrapper .growfund-donation-secondary {
+  width: 100%;
+}
+
+/* The reward cards as they are, one under another. */
+.growfund-reward-layout .growfund-reward-tab-content-grid,
+.growfund-reward-layout .growfund-reward-tab-content-grid > div:not(.growfund-campaign-reward-card) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-4);
+}
+.growfund-reward-layout .growfund-reward-tab-content-grid .growfund-campaign-reward-card {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+/* The layout clears paragraph margins, which the card's description relies on. */
+.growfund-reward-layout .growfund-reward-tab-content-grid p.growfund-campaign-reward-content-description {
+  margin-bottom: var(--growfund-spacing-3);
+}
+
+/* The layout clears paragraph margins, which the funding card relied on for its spacing. */
+.growfund-reward-side p.growfund-campaign-single-page-right-content-goal {
+  margin: 4px 0 var(--growfund-spacing-3);
+}
+.growfund-reward-side p.growfund-campaign-single-page-right-content-backer-count {
+  margin-top: var(--growfund-spacing-3);
+}
+.growfund-reward-side p.growfund-campaign-single-page-right-content-funding-type {
+  margin: var(--growfund-spacing-4) 0 var(--growfund-spacing-3);
+}
+
+/* Reward mode: three rewards until asked for more. */
+.growfund-reward-layout .growfund-donation-section:not(.is-showing-all) .growfund-reward-tab-content-grid .growfund-campaign-reward-card:nth-of-type(n + 4) {
+  display: none;
+}
+.growfund-rewards-more,
+.growfund-pledge-free {
+  width: 100%;
+  margin-top: var(--growfund-spacing-4);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 12px;
+  background: var(--growfund-bg-surface);
+}
+.growfund-rewards-more {
+  padding: var(--growfund-spacing-3);
+  font: inherit;
+  font-weight: var(--growfund-font-weight-semibold);
+  color: var(--growfund-text-primary);
+  cursor: pointer;
+}
+.growfund-pledge-free {
+  padding: var(--growfund-spacing-4);
+}
+.growfund-pledge-free label {
+  display: block;
+  margin-bottom: var(--growfund-spacing-2);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-pledge-free > div {
+  display: flex;
+  gap: var(--growfund-spacing-2);
+}
+.growfund-reward-layout .growfund-pledge-free input[type="number"] {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 8px;
+  font-size: 16px; /* anything smaller and iPhones zoom in on focus */
+}
+.growfund-pledge-free button {
+  min-width: 96px;
+  padding: 0 var(--growfund-spacing-4);
+  height: 44px;
+}
+
+/* The bar that follows the reader. Under the pop-ups, over the page. */
+.growfund-pledge-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  background: var(--growfund-bg-surface);
+  border-bottom: 1px solid var(--growfund-border-border);
+}
+.growfund-pledge-bar[hidden] {
+  display: none;
+}
+.admin-bar .growfund-pledge-bar {
+  top: 32px;
+}
+.growfund-pledge-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-5);
+  max-width: 1120px;
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 0 var(--growfund-spacing-4);
+}
+.growfund-pledge-bar nav {
+  display: flex;
+  gap: var(--growfund-spacing-5);
+  margin-right: auto;
+}
+.growfund-pledge-bar nav a {
+  color: var(--growfund-text-secondary);
+  text-decoration: none;
+}
+.growfund-pledge-bar nav a:hover {
+  color: var(--growfund-text-primary);
+}
+.growfund-pledge-bar p {
+  margin: 0;
+  color: var(--growfund-text-secondary);
+  white-space: nowrap;
+}
+.growfund-pledge-bar p strong {
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-pledge-bar .growfund-pledge-bar-button {
+  min-height: 40px;
+  padding: 0 var(--growfund-spacing-4);
+  white-space: nowrap;
+}
+.growfund-reward-layout .growfund-donation-section {
+  scroll-margin-top: 108px;
+}
+@media (max-width: 900px) {
+  .growfund-pledge-bar,
+  .admin-bar .growfund-pledge-bar {
+    top: auto;
+    bottom: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--growfund-border-border);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .growfund-pledge-bar nav,
+  .growfund-pledge-bar.is-closed {
+    display: none;
+  }
+  .growfund-pledge-bar p {
+    margin-right: auto;
+  }
+  .growfund-reward-layout .growfund-donation-section {
+    scroll-margin-top: var(--growfund-spacing-4);
+  }
+  /* Room for the bar, so it never sits on the last thing on the page. */
+  .growfund-campaign-single-page:has(.growfund-pledge-bar) {
+    padding-bottom: 76px;
+  }
+}
+/* The tab panel's own margins would stack on the heading's and on what follows the cards. */
+.growfund-reward-layout .growfund-donation-section .growfund-reward-tab-content-grid {
+  margin-block: 0;
+}
+/* White, like the reward cards under it and the donation card. */
+.growfund-reward-layout .growfund-reward-side > .growfund-campaign-single-page-right-content-wrapper {
+  background: var(--growfund-bg-surface);
+}

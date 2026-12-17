@@ -31,7 +31,7 @@ use Growfund\Supports\User;
             $growfund_about = (int) $comment_reply->comment->post_id;
             $growfund_about = wp_get_post_parent_id($growfund_about) ?: $growfund_about;
             ?>
-            <?php if (growfund_app()->is_donation_mode() && !empty($comment_reply->comment->author_id) && (int) get_post_meta($growfund_about, 'growfund_fundraiser_id', true) === (int) $comment_reply->comment->author_id) : ?>
+            <?php if (!empty($comment_reply->comment->author_id) && (int) get_post_meta($growfund_about, 'growfund_fundraiser_id', true) === (int) $comment_reply->comment->author_id) : ?>
                 <span class="growfund-comment-is-author"><?php esc_html_e('Author', 'growfund'); ?></span>
             <?php endif; ?>
         </div>

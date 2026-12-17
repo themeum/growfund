@@ -8,7 +8,6 @@ defined('ABSPATH') || exit;
 use Growfund\Constants\DateTimeFormats;
 use Growfund\PostTypes\CampaignPost;
 use Growfund\Supports\Date;
-use Growfund\Views\Components\Form\Button;
 
 if (empty($update_card->update)) {
     return;
@@ -22,9 +21,7 @@ if (empty($update_card->update)) {
                 echo esc_html(Date::format($update_card->update->created_at, DateTimeFormats::HUMAN_READABLE_DAY_OF_MONTH)); 
             ?>
         </span>
-        <?php if (growfund_app()->is_donation_mode()) : ?>
             <span class="growfund-update-ago"><?php echo esc_html(Date::human_readable_time_diff($update_card->update->created_at)); ?></span>
-        <?php endif; ?>
         <h2 class="growfund-update-tab-content-title">
             <?php echo esc_html($update_card->update->title); ?>
         </h2>
@@ -63,7 +60,6 @@ if (empty($update_card->update)) {
             <span><?php echo esc_html($update_card->update->created_by_name); ?></span>
         </div>
 
-        <?php if (growfund_app()->is_donation_mode()) : ?>
             <?php
             // The card already holds the whole update, so all there is to open is its replies.
             $growfund_reply_count = (int) get_comments([
@@ -81,16 +77,6 @@ if (empty($update_card->update)) {
                     : __('Reply', 'growfund'));
                 ?>
             </button>
-        <?php else : ?>
-            <?php
-            $growfund_button = new Button();
-            $growfund_button->label = __('Read more', 'growfund');
-            $growfund_button->classname = 'growfund-update-card-read-more';
-            $growfund_button->id =  esc_attr($update_card->update->id);
-
-            growfund_render($growfund_button);
-            ?>
-        <?php endif; ?>
     </div>
 
     <div class="growfund-update-replies" hidden></div>
