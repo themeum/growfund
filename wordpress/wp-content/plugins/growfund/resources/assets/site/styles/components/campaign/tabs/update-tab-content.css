@@ -38,9 +38,13 @@
   margin-top: calc(var(--growfund-spacing-4) * 2);
 }
 .growfund-update-empty-state {
-  font-size: var(--growfund-font-size-5xl);
   margin-top: calc(var(--growfund-spacing-4) * 2);
-  font-weight: var(--growfund-font-weight-semibold);
+  padding: calc(var(--growfund-spacing-4) * 2) var(--growfund-spacing-4);
+  border: 1px dashed var(--growfund-border-border);
+  border-radius: var(--growfund-radius-10);
+  text-align: center;
+  font-size: 1rem;
+  color: var(--growfund-text-secondary, #666);
 }
 
 /* Header */
@@ -323,4 +327,205 @@
 
 .growfund-update-load-more:hover {
   text-decoration: underline;
+}
+
+/* Cards line up with the tabs above and fill the room left of the timeline. */
+.growfund-update-tab-content-card-available-updates-container {
+  flex: 1;
+  align-items: stretch;
+}
+
+.growfund-update-tab-content-card-timeline-container {
+  gap: 48px;
+}
+
+.growfund-update-tab-content-card-wrapper {
+  min-width: 0;
+  max-width: none;
+}
+
+/* Kept at one width so the cards do not move when the timeline appears. */
+.growfund-update-tab-content-wrapper {
+  width: 96px;
+  flex-shrink: 0;
+  padding-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-update-tab-content-card {
+  min-width: 0;
+  max-width: none;
+  padding: var(--growfund-spacing-6);
+}
+
+.growfund-update-tab-content-title {
+  font-size: var(--growfund-font-size-2xl);
+  line-height: 28px;
+  margin: var(--growfund-spacing-1) 0 0;
+}
+
+.growfund-update-tab-content-header {
+  margin-bottom: var(--growfund-spacing-3);
+}
+
+.growfund-update-tab-content-content {
+  font-size: var(--growfund-font-size-lg);
+  line-height: 1.6;
+  margin-bottom: var(--growfund-spacing-5);
+}
+
+.growfund-update-tab-content-footer {
+  gap: var(--growfund-spacing-3);
+  padding-top: var(--growfund-spacing-4);
+}
+
+.growfund-update-tab-content-author {
+  padding-bottom: 0;
+}
+
+.growfund-update-tab-content-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.growfund-update-card-read-more.is-loading,
+.growfund-update-load-more.is-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.growfund-update-error {
+  text-align: center;
+  color: var(--growfund-text-secondary);
+}
+
+.growfund-update-skeleton-card {
+  background: var(--growfund-bg-surface-secondary);
+  border-radius: var(--growfund-radius-xl);
+  padding: var(--growfund-spacing-6);
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-update-skeleton-card span {
+  display: block;
+  height: 14px;
+  margin-bottom: var(--growfund-spacing-3);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-gray-3);
+  animation: growfund-update-pulse 1.2s ease-in-out infinite;
+}
+
+.growfund-update-skeleton-card .is-date {
+  width: 56px;
+}
+
+.growfund-update-skeleton-card .is-title {
+  width: 45%;
+  height: 24px;
+}
+
+.growfund-update-skeleton-card .is-short {
+  width: 70%;
+}
+
+.growfund-update-skeleton-card .is-footer {
+  height: 38px;
+  margin: var(--growfund-spacing-5) 0 0;
+}
+
+@keyframes growfund-update-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growfund-update-skeleton-card span {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .growfund-update-tab-content-wrapper {
+    display: none;
+  }
+}
+
+/* The same white frame as the rest of the campaign page. */
+.growfund-update-tab-content-card,
+.growfund-update-skeleton-card {
+  background: var(--growfund-bg-surface);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 16px;
+}
+
+.growfund-update-tab-content-card {
+  margin-top: var(--growfund-spacing-3);
+}
+
+.growfund-update-tab-content-card:first-child {
+  margin-top: var(--growfund-spacing-6);
+}
+
+.growfund-update-tab-content-image img {
+  border-radius: var(--growfund-radius-lg);
+}
+
+/* Every tab starts the same distance below the tab bar. */
+.growfund-update-tab-content-card-wrapper,
+.growfund-update-tab-content-wrapper {
+  padding-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-update-tab-content-card-wrapper .growfund-update-tab-content-card,
+.growfund-update-tab-content-card-wrapper .growfund-update-skeleton-card {
+  margin-top: 0;
+}
+
+/* Space only between cards; the hidden placeholder above them does not count. */
+.growfund-update-tab-content-card-wrapper .growfund-update-tab-content-card + .growfund-update-tab-content-card,
+.growfund-update-tab-content-card-wrapper .growfund-update-skeleton-card + .growfund-update-skeleton-card {
+  margin-top: var(--growfund-spacing-3);
+}
+
+.growfund-update-empty-state {
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+/* An opened update starts where the tab content does. */
+.growfund-update-tab-content-detail.is-open {
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-update-tab-content-detail .growfund-update-detail-header {
+  height: auto;
+  margin-bottom: var(--growfund-spacing-5);
+}
+
+/* The button keeps no padding of its own above the label. */
+.growfund-update-tab-content-detail .growfund-update-detail-button {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* The position marker travels the whole line, so the end dates keep clear of it. */
+.growfund-update-tab-content-timeline-start {
+  margin-bottom: var(--growfund-spacing-4);
+}
+
+.growfund-update-tab-content-timeline-end {
+  margin-top: var(--growfund-spacing-4);
+}
+
+/* One short line: the date beside it repeated the one on the card. */
+.growfund-update-tab-content-timeline-progress-text {
+  margin-left: var(--growfund-spacing-4);
+  min-width: 0;
+}
+
+.growfund-update-tab-content-timeline-current-date {
+  display: none;
+}
+
+.growfund-update-tab-content-timeline-progress-count {
+  font-size: var(--growfund-font-size-md);
 }

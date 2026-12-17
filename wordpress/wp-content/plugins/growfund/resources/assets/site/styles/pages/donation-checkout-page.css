@@ -393,3 +393,205 @@
     font-size: var(--growfund-font-size-md);
   }
 }
+
+.growfund-donation-checkout-page-back {
+  align-self: flex-start;
+  color: var(--growfund-text-primary);
+  text-decoration: none;
+}
+.growfund-donation-checkout-page-back:hover {
+  text-decoration: underline;
+}
+
+/* The campaign picture fills its frame instead of being squeezed into a sliver. */
+.growfund-donation-checkout-page-donation-image .growfund-image-wrapper,
+.growfund-donation-checkout-page-donation-image .growfund-image-wrapper img {
+  width: 100%;
+  height: 100%;
+}
+.growfund-donation-checkout-page-donation-image .growfund-image-wrapper img {
+  object-fit: cover !important;
+}
+
+/* Text boxes and dropdowns share a height, and pairs share the row evenly. */
+.growfund-donation-checkout-page-contact-info .growfund-text-field-wrapper,
+.growfund-donation-checkout-page-contact-info .growfund-select-dropdown-label-wrapper {
+  height: 40px;
+  box-sizing: border-box;
+}
+.growfund-donation-checkout-page-right-section-state-city-wrapper > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.growfund-donation-checkout-page-contact-info-fname-lname > * {
+  min-width: 0;
+}
+
+.growfund-donation-checkout-page-privacy-wrapper a {
+  text-decoration: underline;
+}
+
+.growfund-donation-checkout-page .growfund-payment-method-card-empty {
+  margin-top: var(--growfund-spacing-3);
+  line-height: 1.5;
+  color: var(--growfund-text-primary);
+}
+
+/* The page's own padding leaves too little room for the form on a phone. */
+@media (max-width: 600px) {
+  .growfund-donation-checkout-page {
+    padding: var(--growfund-spacing-6) var(--growfund-spacing-5);
+    border-radius: var(--growfund-radius-xl);
+  }
+  .growfund-donation-checkout-page .growfund-donation-checkout-page-donation-input-wrapper .growfund-number-field-main-wrapper {
+    max-width: none;
+  }
+}
+
+/* Preset amounts stay big enough to read and tap on a phone: two to a row. */
+@media (max-width: 480px) {
+  .growfund-donation-checkout-page .growfund-donation-checkout-page-donation-radio-wrapper {
+    flex: 1 1 calc(50% - var(--growfund-spacing-2));
+    justify-content: center;
+    min-height: 44px;
+    font-size: var(--growfund-font-size-md);
+  }
+}
+
+/* An amount picked on the campaign page: one line, with a way back to the choices. */
+.growfund-donation-checkout-page-donation-wrapper.is-collapsed > :not(.growfund-donation-checkout-page-chosen):not(.growfund-form-error) {
+  display: none;
+}
+.growfund-donation-checkout-page-chosen {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-3);
+  padding: var(--growfund-spacing-3) var(--growfund-spacing-4);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface);
+}
+.growfund-donation-checkout-page-chosen strong {
+  margin-left: auto;
+  font-size: var(--growfund-font-size-xl);
+}
+.growfund-donation-checkout-page-chosen button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--growfund-bg-fill-brand);
+  font: inherit;
+  font-weight: var(--growfund-font-weight-medium);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* A shorter form: less air, a small campaign header, and short fields two to a row. */
+.growfund-donation-checkout-page {
+  max-width: 640px;
+  gap: var(--growfund-spacing-5);
+  padding: var(--growfund-spacing-6) 32px 32px;
+  border-radius: var(--growfund-radius-xl);
+  margin-block: var(--growfund-spacing-5);
+}
+.growfund-donation-checkout-page-donation {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--growfund-spacing-4);
+}
+.growfund-donation-checkout-page-donation-image {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  border-radius: var(--growfund-radius-md);
+}
+.growfund-donation-checkout-page-donation-tittle-wrapper {
+  gap: 2px;
+}
+.growfund-donation-checkout-page-donation-text {
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donation-checkout-page-donation-tittle {
+  font-size: var(--growfund-font-size-xl);
+}
+.growfund-donation-checkout-page-donation-wrapper {
+  gap: var(--growfund-spacing-3);
+  padding-bottom: var(--growfund-spacing-5);
+}
+.growfund-donation-checkout-page-donation-wrapper.is-collapsed {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.growfund-donation-checkout-page-tribute-wrapper {
+  padding: var(--growfund-spacing-3) var(--growfund-spacing-4);
+}
+.growfund-donation-checkout-page-contact-info {
+  gap: var(--growfund-spacing-4);
+}
+.growfund-donation-checkout-page-contact-info-title {
+  font-size: var(--growfund-font-size-xl);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-checkout-page-address {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--growfund-spacing-4) var(--growfund-spacing-3);
+}
+/* Street first, then country and state, then city and postcode. */
+.growfund-donation-checkout-page-address > :nth-child(2) { order: 1; }
+.growfund-donation-checkout-page-address > :nth-child(3) { order: 2; }
+.growfund-donation-checkout-page-address > :nth-child(1) { order: 3; }
+.growfund-donation-checkout-page-address .growfund-donation-checkout-page-right-section-state-city-wrapper {
+  display: contents;
+}
+.growfund-donation-checkout-page-address .growfund-donation-checkout-page-right-section-state-city-wrapper > * { order: 4; }
+.growfund-donation-checkout-page-address > :nth-child(5) { order: 5; }
+.growfund-donation-checkout-page-donate-main-wrapper {
+  padding-top: var(--growfund-spacing-3);
+  gap: var(--growfund-spacing-4);
+}
+.growfund-donation-checkout-page-donate-wrapper,
+.growfund-donation-checkout-page-total-due-wrapper {
+  padding-bottom: var(--growfund-spacing-3);
+}
+.growfund-donation-checkout-page-total-due-wrapper {
+  font-size: var(--growfund-font-size-xl);
+}
+@media (max-width: 480px) {
+  .growfund-donation-checkout-page {
+    padding: var(--growfund-spacing-5) var(--growfund-spacing-4);
+  }
+  .growfund-donation-checkout-page-address {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The form says what it is, so the theme's page title and the space around it go. */
+main:has(.growfund-donation-checkout-page) .wp-block-post-title {
+  display: none;
+}
+main:has(.growfund-donation-checkout-page) .wp-block-post-content {
+  margin-block-start: 0;
+}
+/* White with a hairline frame, like the campaign cards, so the fields are the only boxes. */
+.growfund-donation-checkout-page {
+  margin-block: var(--growfund-spacing-6);
+  background: var(--growfund-bg-surface);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 16px;
+}
+main:has(.growfund-donation-checkout-page) > .wp-block-group:has(> .wp-block-post-title) {
+  display: none;
+}
+main:has(.growfund-donation-checkout-page) {
+  margin-block-start: 0;
+}
+
+/* A field under 16px makes an iPhone zoom the whole page when it is tapped. */
+@media (max-width: 900px) {
+  .growfund-donation-checkout-page input:not([type='checkbox']):not([type='radio']),
+  .growfund-donation-checkout-page textarea {
+    font-size: 16px;
+  }
+}

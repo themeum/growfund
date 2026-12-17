@@ -100,3 +100,12 @@
   height: 20px;
   width: 20px;
 }
+
+/* The close icon is a plain span, so it has to say it can be clicked. */
+.growfund-modal-header > .growfund-modal-close-button-icon {
+  display: inline-flex;
+  cursor: pointer;
+}
+.growfund-modal-header > .growfund-modal-close-button-icon svg {
+  cursor: pointer;
+}

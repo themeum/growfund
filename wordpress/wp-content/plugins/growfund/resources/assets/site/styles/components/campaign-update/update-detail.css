@@ -202,3 +202,62 @@
     justify-content: space-between;
   }
 }
+
+.growfund-update-detail-subtitle {
+  line-height: 1.6;
+}
+
+.growfund-update-detail-header {
+  justify-content: flex-start;
+}
+
+.growfund-update-detail-login {
+  flex-wrap: wrap;
+  gap: var(--growfund-spacing-2);
+  text-align: center;
+}
+
+a.growfund-update-detail-login-text {
+  color: var(--growfund-bg-fill-brand);
+}
+
+/* A disabled arrow should still read as a button. */
+.growfund-update-detail-button-wrapper button:disabled,
+.growfund-update-detail-button-wrapper button.is-disabled {
+  opacity: 1;
+  color: var(--growfund-text-subdued);
+  background-color: var(--growfund-bg-surface-secondary);
+  border: 1px solid var(--growfund-border-border);
+  cursor: default;
+}
+
+/* The empty state has its own outline, so it needs no grey box around it. */
+.growfund-update-detail-comment .growfund-comment-content-list-wrapper {
+  background: none;
+  padding: 0;
+}
+
+/* Guests cannot post, so they are not invited to be the first. */
+.growfund-update-detail-login ~ .growfund-update-detail-comment .growfund-empty-comment-div p {
+  display: none;
+}
+
+/* The arrow icons have their own colour, which vanishes on the disabled button. */
+.growfund-update-detail-button-wrapper button:disabled svg,
+.growfund-update-detail-button-wrapper button.is-disabled svg {
+  filter: brightness(0) opacity(0.4);
+}
+
+/* As on the Comments tab: the text field has its own border, so no box around it. */
+.growfund-update-detail-comment .growfund-comment-input-box {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: var(--growfund-spacing-4);
+}
+
+.growfund-update-detail-login {
+  background: var(--growfund-bg-surface);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 16px;
+}

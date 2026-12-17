@@ -43,3 +43,139 @@
     margin-bottom: var(--growfund-spacing-6);
   }
 }
+
+/* Story typography: one clear title, smaller section headings, comfortable reading lines. */
+.growfund-campaign-tab-content-campaign-container {
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-campaign-tab-content-title {
+  font-size: var(--growfund-font-size-3xl);
+  line-height: 1.3;
+  margin: 0 0 var(--growfund-spacing-5);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content h1,
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content h2 {
+  font-size: var(--growfund-font-size-2xl);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content h3 {
+  font-size: var(--growfund-font-size-xl);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content h4,
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content h5,
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content h6 {
+  font-size: 16px;
+}
+
+/* A heading sits closer to the text it introduces than to the text before it. */
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.35;
+  margin: var(--growfund-spacing-6) 0 var(--growfund-spacing-2);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content :is(p, ul, ol) {
+  margin: 0 0 var(--growfund-spacing-4);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content li {
+  margin-bottom: var(--growfund-spacing-1);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content > :first-child {
+  margin-top: 0;
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* The rewards run down the page beside the story at their full height. */
+.growfund-campaign-tab-content-rewards-sidebar {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.growfund-campaign-tab-content-rewards-sidebar > * {
+  flex-shrink: 0;
+  height: auto;
+}
+
+/* Pictures, tables and quotes inside a story. */
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content figure {
+  margin: var(--growfund-spacing-5) 0;
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content figcaption {
+  margin: var(--growfund-spacing-2) 0 0;
+  font-size: var(--growfund-font-size-sm);
+  font-style: normal;
+  text-align: left;
+  color: var(--growfund-text-secondary);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content table {
+  width: 100%;
+  margin: 0 0 var(--growfund-spacing-4);
+  border: 1px solid var(--growfund-border-border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: var(--growfund-font-size-md);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content :is(th, td) {
+  padding: var(--growfund-spacing-2) var(--growfund-spacing-3);
+  border: none;
+  border-bottom: 1px solid var(--growfund-border-border);
+  text-align: left;
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content th {
+  background: var(--growfund-bg-surface-secondary);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content blockquote {
+  margin: var(--growfund-spacing-5) 0;
+  padding: 0 0 0 var(--growfund-spacing-4);
+  border: none;
+  border-left: 3px solid var(--growfund-border-fill-brand);
+  font-size: var(--growfund-font-size-xl);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content blockquote p {
+  margin: 0 0 var(--growfund-spacing-2);
+}
+
+.growfund-campaign-tab-content-rich-text.growfund-rich-text-content blockquote p + p {
+  margin: 0;
+  font-size: var(--growfund-font-size-md);
+  color: var(--growfund-text-secondary);
+}
+
+/* Every tab starts the same distance below the tab bar. */
+.growfund-campaign-tab-content-campaign-container {
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}

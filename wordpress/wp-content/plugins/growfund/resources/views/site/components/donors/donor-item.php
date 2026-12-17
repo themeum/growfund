@@ -17,6 +17,10 @@ $display_option = growfund_settings(AppSettings::CAMPAIGNS)->display_contributor
     <div class="growfund-donor-list-item-wrapper">
         <div class="growfund-donor-list-icon-container">
             <?php growfund_echo_safe_html($donor_item->get_svg_icon('assets/site/icon/heart-handshake.svg')); ?>
+            <?php // The pop-up shows the initial instead; a hidden or anonymous name keeps the icon. ?>
+            <?php if (in_array($display_option, [DisplayOption::SHOW_NAME, DisplayOption::SHOW_AMOUNT_AND_NAME], true) && !empty($donor_item->donor->first_name) && __('Anonymous', 'growfund') !== $donor_item->donor->first_name) : ?>
+                <span class="growfund-donor-list-initial" aria-hidden="true"><?php echo esc_html(mb_strtoupper(mb_substr($donor_item->donor->first_name, 0, 1))); ?></span>
+            <?php endif; ?>
         </div>
         
         <div class="growfund-donor-list-details">
@@ -30,7 +34,8 @@ $display_option = growfund_settings(AppSettings::CAMPAIGNS)->display_contributor
                 <div class="growfund-donor-list-info-bottom">
                     <?php if (in_array($display_option, [DisplayOption::SHOW_AMOUNT, DisplayOption::SHOW_AMOUNT_AND_NAME], true)) : ?>
                         <span class="growfund-donor-list-amount">
-                            <?php echo esc_html(Currency::format($donor_item->donor->max_contribution_amount)); ?>
+                            <?php // What they have given in all, which is what "Top" is ordered by. No empty cents.
+                            echo esc_html(preg_replace('/[.,]00(?!\d)/', '', Currency::format($donor_item->donor->total_contribution))); ?>
                         </span>
                         <span class="growfund-donor-list-dot">•</span>
                     <?php endif; ?>

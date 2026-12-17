@@ -31,6 +31,7 @@ use Growfund\Views\Components\CheckoutSuccessfulToaster;
 use Growfund\Views\Components\Donors\DonorList;
 use Growfund\Views\Components\PaymentSuccessToaster;
 use Growfund\Views\Components\UI\Badge;
+use Growfund\Constants\Campaign\GoalType;
 
 $growfund_campaign_goal_percentage = CampaignGoal::goal_achieved_percentage($campaign_single_page->campaign);
 $growfund_campaign_goal_info = CampaignGoal::get_goal_info_for_display($campaign_single_page->campaign);
@@ -44,6 +45,9 @@ $campaign_settings = new CampaignSettings();
 ?>
 
 <div class="growfund-campaign-single-page">
+    <?php if (growfund_app()->is_donation_mode()) : ?>
+        <?php include __DIR__ . '/campaign-single-donation.php'; ?>
+    <?php else : ?>
     <div class="growfund-campaign-single-page-header">
         <div class="growfund-campaign-single-page-left-content-wrapper">
             <h1 class="growfund-campaign-single-page-title"><?php echo esc_html($campaign_single_page->campaign->title); ?></h1>
@@ -83,7 +87,22 @@ $campaign_settings = new CampaignSettings();
 
         <div class="growfund-campaign-single-page-right-content-wrapper">
             <div class="growfund-campaign-single-page-right-content-raised-header">
-                <h2 class="growfund-campaign-single-page-right-content-raised-amount"><?php echo esc_html(Currency::format($campaign_single_page->campaign->fund_raised ?? 0)); ?></h2>
+                <?php
+                // Whole amounts read better without their empty cents.
+                $growfund_short = function ($amount) {
+                    return preg_replace('/[.,]00(?!\d)/', '', Currency::format($amount ?? 0));
+                };
+                $growfund_money_goal = !empty($campaign_single_page->campaign->has_goal) && GoalType::RAISED_AMOUNT === $campaign_single_page->campaign->goal_type;
+                ?>
+                <h2 class="growfund-campaign-single-page-right-content-raised-amount"><?php echo esc_html($growfund_short($campaign_single_page->campaign->fund_raised)); ?></h2>
+                <?php if ($growfund_money_goal) : ?>
+                    <p class="growfund-campaign-single-page-right-content-goal">
+                        <?php
+                        /* translators: 1: goal amount, 2: share of the goal raised */
+                        echo esc_html(sprintf(__('raised of %1$s · %2$s%% funded', 'growfund'), $growfund_short($campaign_single_page->campaign->goal_amount), number_format_i18n(floor(CampaignGoal::goal_achieved_percentage($campaign_single_page->campaign)))));
+                        ?>
+                    </p>
+                <?php endif; ?>
                 <div class="growfund-campaign-single-page-right-content-raised-amount-progress-bar">
                     <div 
                         class="growfund-campaign-single-page-right-content-raised-amount-progress-fill" 
@@ -100,7 +119,8 @@ $campaign_settings = new CampaignSettings();
                 </p>
             </div>
 
-            <?php if (!empty($campaign_single_page->campaign->end_date)) : ?>
+            <?php // Nothing is left to count once the campaign has ended. ?>
+            <?php if (!empty($campaign_single_page->campaign->end_date) && !$campaign_single_page->campaign->is_ended) : ?>
                 <div class="growfund-campaign-single-page-right-content-countdown-container">
                     <?php
                     $growfund_countdown = new Countdown();
@@ -179,6 +199,21 @@ $campaign_settings = new CampaignSettings();
 
             <div class="growfund-campaign-single-page-right-content-info">
                 <?php if ($campaign_single_page->campaign->has_goal && !$campaign_single_page->campaign->is_ended && !empty($campaign_single_page->campaign->end_date)) : ?>
+                    <?php if (growfund_app()->is_donation_mode()) : ?>
+                    <p class="growfund-campaign-single-page-right-content-funding-type" id="growfund_single_page_notice">
+                        <?php // Gifts are not all or nothing, so only say when giving closes. ?>
+                        <span>
+                            <?php
+                            echo esc_html(
+                                $campaign_single_page->campaign->reaching_action === ReachingAction::CLOSE
+                                    ? __('Donations close when the goal is reached, or on', 'growfund')
+                                    : __('Donations are open until', 'growfund')
+                                );
+                            ?>
+                        </span>
+                        <span data-growfund-datetime="<?php echo esc_attr($campaign_single_page->campaign->end_date); ?>"></span>
+                    </p>
+                    <?php else : ?>
                     <p class="growfund-campaign-single-page-right-content-funding-type" id="growfund_single_page_notice">
                         <span class="growfund-campaign-single-page-right-content-info-bold">
                             <?php echo esc_html__('All or nothing.', 'growfund'); ?>
@@ -194,6 +229,7 @@ $campaign_settings = new CampaignSettings();
                         </span>
                         <span data-growfund-datetime="<?php echo esc_attr($campaign_single_page->campaign->end_date); ?>"></span>
                     </p>
+                    <?php endif; ?>
                 <?php endif; ?>
                 <div class="growfund-campaign-single-page-right-content-location-wrapper">
                     <span class="growfund-campaign-single-page-right-content-location-icon">
@@ -213,7 +249,7 @@ $campaign_settings = new CampaignSettings();
                 </div>
             </div>
             <div class="growfund-campaign-single-page-right-content-creator-list-container">
-                <div class="growfund-campaign-single-page-right-content-creator-list-collapsed">
+                <div class="growfund-campaign-single-page-right-content-creator-list-collapsed<?php echo 0 === $growfund_campaign_collaborator_count ? ' is-single' : ''; ?>">
                     <div class="growfund-campaign-single-page-right-content-creator-list-image-stack" style="width: <?php echo esc_attr($growfund_dynamic_stack_width); ?>px;">
                         <?php if (!empty($campaign_single_page->fundraiser)) : ?>
                             <div
@@ -261,7 +297,7 @@ $campaign_settings = new CampaignSettings();
                                     printf(
                                     /* translators: 1: creator name, 2: collaborator display name, 3: number of extra collaborators */
                                     esc_html__('%1$s, %2$s & +%3$d more', 'growfund'),
-                                    esc_html($campaign_single_page->author->display_name ?? ''), 
+                                    esc_html($campaign_single_page->fundraiser->display_name ?? ''), 
                                     esc_html($campaign_single_page->collaborators[0]->display_name ?? ''), 
                                     esc_html($growfund_campaign_collaborator_count - 1)
 									);
@@ -269,19 +305,19 @@ $campaign_settings = new CampaignSettings();
                                     printf(
                                     /* translators: 1: creator name, 2: number of extra collaborators */
                                     esc_html__('%1$s & +%2$d more', 'growfund'),
-                                    esc_html($campaign_single_page->author->display_name ?? ''), 
+                                    esc_html($campaign_single_page->fundraiser->display_name ?? ''), 
                                     esc_html($growfund_campaign_collaborator_count)
                                     );
                                 }
 								
                             } else {
-                                echo esc_html($campaign_single_page->author->display_name ?? '');
+                                echo esc_html($campaign_single_page->fundraiser->display_name ?? '');
                             }
                                 
 							?>
                         </p>
 
-                        <?php if ($campaign_single_page->campaign->show_collaborator_list) : ?>
+                        <?php if ($campaign_single_page->campaign->show_collaborator_list && $growfund_campaign_collaborator_count > 0) : ?>
                             <button
                                 type="button"
                                 class="growfund-campaign-single-page-right-content-creator-list-show-all-toggle-btn"
@@ -344,6 +380,7 @@ $campaign_settings = new CampaignSettings();
 		?>
 
     </div>
+    <?php endif; ?>
     <?php if (!empty($campaign_single_page->recommended_campaigns)) : ?>
         <section class="growfund-campaign-single-page-growfund-recommendations">
             <div class="growfund-campaign-single-page-growfund-recommendations-header">
@@ -378,7 +415,7 @@ $campaign_settings = new CampaignSettings();
 	if (!growfund_app()->is_donation_mode() && $campaign_single_page->campaign->is_launched && !$campaign_single_page->campaign->is_ended) {
 		$growfund_modal = new Modal();
         $growfund_modal->id = 'growfund_pledge_modal';
-        $growfund_modal->title = __('Back This Campaign', 'growfund');
+        $growfund_modal->title = __('Back this campaign', 'growfund');
         $growfund_modal->classname = 'growfund-campaign-single-page-back-campaign-modal';
         $growfund_modal->show_footer = false;
         $growfund_modal->header_icon = 'assets/site/icon/gift.svg';

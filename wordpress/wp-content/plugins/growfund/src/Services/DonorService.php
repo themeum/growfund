@@ -19,6 +19,7 @@ use Growfund\Supports\UserMeta;
 use Growfund\Supports\Pagination as PaginationSupport;
 use Exception;
 use Growfund\Constants\Contributor\DisplayLimit;
+use Growfund\Constants\Contributor\DisplayOption;
 use Growfund\Constants\Contributor\DisplayOptionOrderBy;
 use Growfund\Constants\Status\DonationStatus;
 use Growfund\Core\AppSettings;
@@ -431,7 +432,11 @@ class DonorService extends UserService
     }
 
     public function get_public_list_for_display(int $campaign_id, int $page = 1, $limit = 0, string $sort_key = DisplayOptionOrderBy::RECENT_ONLY) {
-        if (!growfund_settings(AppSettings::CAMPAIGNS)->display_contributor_list_publicly()) {
+        // Drafts and private or password protected campaigns stay with the people who can edit them.
+        $is_open = (is_post_publicly_viewable($campaign_id) && !post_password_required($campaign_id))
+            || current_user_can('edit_post', $campaign_id);
+
+        if (!$is_open || !growfund_settings(AppSettings::CAMPAIGNS)->display_contributor_list_publicly()) {
             return new PaginatedCollectionDTO(PaginatedCollectionDTO::defaults());
         }
 
@@ -445,7 +450,9 @@ class DonorService extends UserService
                 'MAX(donations.amount) as max_contribution_amount',
                 'donations.user_id',
                 'donations.email',
-                'COALESCE(donations.user_id, donations.email) as group_key',
+                // Anonymous gifts are kept apart, so they cannot be matched to the same person's named ones.
+                "CONCAT(COALESCE(donations.user_id, donations.email), ':', donations.is_anonymous) as group_key",
+                'donations.is_anonymous',
                 'donations.user_info',
                 'MAX(donations.created_at) as created_at',
             ])
@@ -455,27 +462,14 @@ class DonorService extends UserService
         
         switch (growfund_settings(AppSettings::CAMPAIGNS)->display_contributor_option_order_by()) {
             case DisplayOptionOrderBy::TOP_AND_RECENT:
-                if ($sort_key === DisplayOptionOrderBy::RECENT_ONLY) {
-                    $query->order_by('created_at', 'DESC');
-                    break;
-                }
-
-                if ($sort_key === DisplayOptionOrderBy::TOP_ONLY) {
-                    $query->order_by('total_no_of_donations', 'DESC')
-                        ->order_by('total_contribution', 'DESC');
-                    break;
-                }
-
-                $query->order_by('total_no_of_donations', 'DESC')
-                    ->order_by('total_contribution', 'DESC')
-                    ->order_by('created_at', 'DESC');
+                // "Top" means the most given; anything else, the newest.
+                $query->order_by($sort_key === DisplayOptionOrderBy::TOP_ONLY ? 'total_contribution' : 'created_at', 'DESC');
                 break;
             case DisplayOptionOrderBy::RECENT_ONLY:
                 $query->order_by('created_at', 'DESC');
                 break;
             case DisplayOptionOrderBy::TOP_ONLY:
-                $query->order_by('total_no_of_donations', 'DESC')
-                    ->order_by('total_contribution', 'DESC');
+                $query->order_by('total_contribution', 'DESC');
                 break;
         }
 
@@ -486,6 +480,10 @@ class DonorService extends UserService
                 ? 20 
                 : (int) $display_contributor_option_limit;
         }
+
+        // Visitors choose this number, so keep a single request small.
+        $limit = min(max(1, (int) $limit), 50);
+        $display_option = growfund_settings(AppSettings::CAMPAIGNS)->display_contributor_option();
 
         $page = max(1, (int) $page);
         $offset = max(0, ((int) $page - 1) * $limit);
@@ -504,6 +502,27 @@ class DonorService extends UserService
             $dto->donated_at = $donation->created_at;
             $dto->total_contribution = $donation->total_contribution;
             $dto->max_contribution_amount = $donation->max_contribution_amount;
+
+            // This list is public: it carries nothing that identifies or reaches the donor beyond a name.
+            $dto->id = null;
+            $dto->email = null;
+            $dto->phone = null;
+
+            if (!empty($donation->is_anonymous)) {
+                $dto->first_name = __('Anonymous', 'growfund');
+                $dto->last_name = '';
+                $dto->image = null;
+            }
+
+            // The response is readable as it is, so leave out whatever the settings hide.
+            if (DisplayOption::SHOW_AMOUNT === $display_option) {
+                $dto->first_name = null;
+                $dto->last_name = null;
+                $dto->image = null;
+            } elseif (DisplayOption::SHOW_NAME === $display_option) {
+                $dto->total_contribution = null;
+                $dto->max_contribution_amount = null;
+            }
 
             $results[$key] = $dto;
         }

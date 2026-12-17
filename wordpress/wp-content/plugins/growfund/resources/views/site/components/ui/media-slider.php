@@ -42,14 +42,17 @@ $growfund_total_media_count = 0;
                 <?php endif; ?>
                 <?php if (!empty($media_slider->images) && is_array($media_slider->images)) : ?>
                     <?php foreach ($media_slider->images as $growfund_media_image) : ?>
-                        <div class="growfund-media-slider-item">
+                        <?php $growfund_slide_url = !empty($growfund_media_image['url']) ? $growfund_media_image['url'] : growfund_placeholder_image_url(); ?>
+                        <div class="growfund-media-slider-item has-backdrop" style="<?php echo esc_attr('--growfund-slide-image: url("' . esc_url_raw($growfund_slide_url) . '")'); ?>">
                             <?php
                                 ++$growfund_total_media_count;
 
                                 $growfund_image_view = new Image();
                                 $growfund_image_view->classname = 'growfund-media-slider-image';
                                 $growfund_image_view->alt = $growfund_media_image['alt'] ?? __('Image', 'growfund');
-                                $growfund_image_view->src = !empty($growfund_media_image['url']) ? $growfund_media_image['url'] : growfund_placeholder_image_url();
+                                $growfund_image_view->src = $growfund_slide_url;
+                                // Never stretched or cropped; the backdrop fills what the photo leaves.
+                                $growfund_image_view->object_fit = 'contain';
 
                                 growfund_render($growfund_image_view);
                             ?>
@@ -102,6 +105,9 @@ $growfund_total_media_count = 0;
                             $growfund_image_view->src = !empty($growfund_media_image['url']) 
                                 ? $growfund_media_image['url']
                                 : growfund_site_placeholder_image_url();
+
+                            // Thumbnails are square, so crop to fill instead of leaving bands.
+                            $growfund_image_view->object_fit = 'cover';
 
                             growfund_render($growfund_image_view);
                         ?>

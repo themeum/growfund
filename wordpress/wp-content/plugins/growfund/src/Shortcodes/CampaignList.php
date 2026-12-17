@@ -47,6 +47,7 @@ class CampaignList extends Shortcode
 
         $campaign_list = new CampaignListView();
         $campaign_list->campaigns = $paginated->results;
+        $campaign_list->classname = 'growfund-shortcode-campaign-list';
 
         return growfund_get_html($campaign_list);
     }

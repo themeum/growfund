@@ -32,7 +32,9 @@
         }
       });
     }
-    function showUpdateDetail(updateId) {
+    function showUpdateDetail(updateId, button) {
+      button?.classList.add('is-loading');
+
       growfundAjaxClient
         .get('growfund_ajax_get_campaign_post_update_detail', {
           id: updateId,
@@ -49,6 +51,9 @@
               listContainer.classList.add('is-hidden');
             }
             detailWrapper.innerHTML = response.data.html;
+            // Same time zone as the cards and the timeline.
+            const date = detailWrapper.querySelector('.growfund-update-detail-create-date[data-growfund-datetime]');
+            if (date) date.textContent = growfundGetDateTime(date.dataset.growfundDatetime, false);
             detailWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             currentNav.next = response.data.data.next_id;
@@ -70,6 +75,7 @@
             const commentContainer = document.querySelector(
               '#growfund_update_detail_comment_container',
             );
+            window.growfundInitializeCommentBoxes?.();
             if (commentContainer) {
               const list = commentContainer.querySelector('.growfund-comment-content-list');
               if (list) {
@@ -82,6 +88,9 @@
         })
         .catch((error) => {
           console.error('AJAX Error:', error);
+        })
+        .finally(() => {
+          button?.classList.remove('is-loading');
         });
     }
 
@@ -92,7 +101,7 @@
         if (btn) {
           e.preventDefault();
           const updateId = btn.id;
-          showUpdateDetail(updateId);
+          showUpdateDetail(updateId, btn);
         }
       });
     }

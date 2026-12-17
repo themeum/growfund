@@ -17,6 +17,9 @@ class CommentContainer extends View {
     /** @var string */
     public $id;
 
+    /** @var bool */
+    public $has_comment_box = true;
+
 
     protected function get_template_dir() {
         return 'site/components/comments';

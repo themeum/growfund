@@ -17,6 +17,7 @@ class DonorDisplayDTO extends DTO
 {
     protected $casts = [
         'max_contribution_amount' => MoneyAttribute::class,
+        'total_contribution' => MoneyAttribute::class,
         'donated_at' => DateTimeAttribute::class,
     ];
 

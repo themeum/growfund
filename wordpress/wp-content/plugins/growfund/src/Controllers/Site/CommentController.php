@@ -82,6 +82,8 @@ class CommentController
         $filter_dto->parent = $request->get_int('parent_id', 0);
         $filter_dto->page = $request->get_int('page', 1);
         $filter_dto->comment_type = $request->get_string('comment_type');
+        $filter_dto->limit = $filter_dto->parent ? CommentFilterDTO::REPLIES_PER_PAGE : CommentFilterDTO::PER_PAGE;
+        $filter_dto->order = $filter_dto->parent ? 'ASC' : 'DESC';
 
         $paginated = $this->service->paginated($filter_dto);
         

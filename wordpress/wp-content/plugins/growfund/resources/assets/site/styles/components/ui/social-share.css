@@ -9,3 +9,26 @@
   align-items: center;
   gap: var(--growfund-spacing-2);
 }
+
+.growfund-social-share-button .growfund-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-circle);
+  background-color: var(--growfund-bg-surface);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.growfund-social-share-button .growfund-share-btn:hover {
+  background-color: var(--growfund-bg-surface-secondary);
+  border-color: var(--growfund-border-fill-brand);
+}
+
+.growfund-social-share-button .growfund-share-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}

@@ -30,7 +30,7 @@ class DonorController
             $request->get_int('campaign_id', 0), 
             $request->get_int('page', 1),
             $request->get_int('limit', 0),
-            $request->get_int('sort_key', DisplayOptionOrderBy::RECENT_ONLY),
+            (string) ($request->get_string('sort_key') ?: DisplayOptionOrderBy::RECENT_ONLY),
         );
         $donor_list = new DonorCollection();
         $donor_list->donors = $paginated->results ?? [];

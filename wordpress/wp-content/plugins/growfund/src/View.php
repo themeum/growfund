@@ -328,6 +328,7 @@ class View {
 				'xml:lang' => true,
             ],
 			'input'    => $input_attributes,
+			'textarea' => array_merge($input_attributes, ['rows' => true, 'cols' => true]),
 			'select'   => $select_attributes,
 			'option'   => $option_attributes,
 			'label'    => [

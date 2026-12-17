@@ -56,3 +56,48 @@
   margin-bottom: calc(var(--growfund-spacing-4) * 3);
   align-items: start;
 }
+
+/* Block themes hold page content to a narrow reading column. A grid of campaigns needs more. */
+.wp-block-post-content > .growfund-page-container:has(.growfund-campaign-archive-page),
+main:has(.growfund-campaign-archive-page) .wp-block-post-title {
+  max-width: var(--wp--style--global--wide-size, 1200px);
+}
+
+.growfund-campaign-archive-page-content {
+  padding: 0 0 var(--growfund-spacing-4);
+}
+
+.growfund-campaign-filter {
+  margin-bottom: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-campaign-archive-page-campaigns-list-section {
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-campaign-archive-page-campaigns-listing-header {
+  margin: 0;
+}
+
+.growfund-archive-page-campaign-list {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  align-items: stretch;
+}
+
+.growfund-archive-page-campaign-list .growfund-campaign-card-wrapper {
+  max-width: none;
+}
+
+.growfund-archive-page-empty {
+  padding: calc(var(--growfund-spacing-4) * 3) var(--growfund-spacing-4);
+  border: 1px dashed var(--growfund-border-border);
+  border-radius: var(--growfund-radius-xl);
+  text-align: center;
+  color: var(--growfund-text-primary);
+}
+.growfund-archive-page-empty a {
+  display: inline-block;
+  margin-top: var(--growfund-spacing-3);
+  text-decoration: underline;
+}
+

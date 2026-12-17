@@ -432,10 +432,10 @@ class CampaignService
      * @param string $category_slug The category slug.
      * @return CampaignDTO[] The recommended campaigns.
      */
-    public function get_recommended_campaigns(string $category_slug)
+    public function get_recommended_campaigns(string $category_slug, $exclude_id = 0)
     {
         $filters_dto = new CampaignFiltersDTO();
-        $filters_dto->limit = 4;
+        $filters_dto->limit = 5; // one spare, in case the campaign being viewed is among them
         $filters_dto->category_slug = $category_slug;
         $filters_dto->order = 'desc';
         $filters_dto->orderby = 'rand';
@@ -446,6 +446,10 @@ class CampaignService
 
         if ($query->have_posts()) {
             foreach ($query->posts as $campaign) {
+                if ((int) $campaign->ID === (int) $exclude_id || count($results) === 4) {
+                    continue;
+                }
+
                 $results[] = $this->prepare_campaign_dto($campaign);
             }
         }

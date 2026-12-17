@@ -13,7 +13,14 @@ defined('ABSPATH') || exit;
     class="growfund-comment-container"
     <?php echo $comment_container->id ? 'id="' . esc_attr($comment_container->id) . '"' : ''; ?>
 >
+    <?php if ($comment_container->has_comment_box && !is_user_logged_in()) : ?>
+        <p class="growfund-comment-login">
+            <span><?php esc_html_e('Log in to join the conversation.', 'growfund'); ?></span>
+            <a href="<?php echo esc_url(growfund_login_url(get_permalink((int) $comment_container->post_id) . '#comments')); ?>"><?php esc_html_e('Log in', 'growfund'); ?></a>
+        </p>
+    <?php endif; ?>
     <?php 
+    if ($comment_container->has_comment_box) :
     $growfund_comment_box = new CommentBox();
     $growfund_comment_box->placeholder = __('Share your thoughts, ask questions or show your support...', 'growfund');
     $growfund_comment_box->button_label = __("Post Comment", 'growfund');
@@ -21,6 +28,7 @@ defined('ABSPATH') || exit;
     $growfund_comment_box->comment_type = $comment_container->comment_type;
 
     growfund_render($growfund_comment_box);
+    endif;
     ?>
 
     <div class="growfund-comment-content-list-wrapper">

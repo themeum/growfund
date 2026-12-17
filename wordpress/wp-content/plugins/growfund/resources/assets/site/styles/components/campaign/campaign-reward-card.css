@@ -31,3 +31,76 @@
     line-height: 20px;
   }
 }
+
+/* Same frame as the campaign card. */
+.growfund-campaign-reward-card {
+  overflow: hidden;
+  background-color: var(--growfund-bg-surface);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.growfund-campaign-reward-card:hover {
+  border-color: var(--growfund-border-fill-brand);
+  box-shadow: var(--growfund-box-shadow-6);
+}
+
+.growfund-campaign-reward-card-image {
+  aspect-ratio: var(--growfund-aspect-ratio-16-9);
+  flex-shrink: 0;
+}
+
+.growfund-campaign-reward-card-image img {
+  border-radius: 0;
+}
+
+.growfund-campaign-reward-card-padded {
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-4) 0;
+  max-width: none;
+}
+
+/* The price leads, in the colour money has on the campaign card. */
+.growfund-campaign-reward-card .growfund-campaign-reward-content-header {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: var(--growfund-spacing-1);
+  margin-bottom: var(--growfund-spacing-2);
+}
+
+.growfund-campaign-reward-card .growfund-campaign-reward-content-price {
+  color: var(--growfund-bg-fill-brand);
+  line-height: 1.2;
+}
+
+.growfund-campaign-reward-card .growfund-campaign-reward-content-title {
+  font-size: var(--growfund-font-size-xl);
+  line-height: 1.35;
+}
+
+.growfund-campaign-reward-card .growfund-campaign-reward-content-description {
+  color: var(--growfund-text-secondary);
+  line-height: 1.5;
+  margin: 0 0 var(--growfund-spacing-3);
+}
+
+.growfund-campaign-reward-card .growfund-campaign-reward-content-stats {
+  padding: var(--growfund-spacing-3) 0 0;
+  border-top: 1px solid var(--growfund-border-border);
+}
+
+.growfund-campaign-reward-card .growfund-campaign-reward-content-included-title {
+  font-size: var(--growfund-font-size-md);
+  margin: 0 0 var(--growfund-spacing-2);
+}
+
+.growfund-campaign-reward-card .growfund-campaign-reward-content-item-pill img {
+  width: 40px;
+  height: 40px;
+}
+
+/* Buttons in a row of cards sit on one line. */
+.growfund-campaign-reward-card-pledge-button {
+  margin-top: auto;
+  padding: var(--growfund-spacing-3) var(--growfund-spacing-4) var(--growfund-spacing-4);
+}

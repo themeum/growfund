@@ -106,7 +106,7 @@ class Template
         if ($campaign->category) {
             try {
                 $category = (new CampaignCategoryService())->get_by_id($campaign->category);
-				$campaign_single_page->recommended_campaigns = $campaign_service->get_recommended_campaigns($category->slug);
+				$campaign_single_page->recommended_campaigns = $campaign_service->get_recommended_campaigns($category->slug, $campaign->id);
             } catch (Exception $e) {
                 $campaign_single_page->recommended_campaigns = [];
             }

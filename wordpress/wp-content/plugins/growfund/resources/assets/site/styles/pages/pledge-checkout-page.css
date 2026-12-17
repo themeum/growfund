@@ -1,11 +1,31 @@
 .growfund-pledge-checkout-page {
   display: flex;
-  gap: 57px;
-  flex-direction: row;
-  justify-content: center;
+  flex-direction: column;
+  gap: var(--growfund-spacing-6);
   margin: auto;
-  max-width: 1350px;
 }
+
+/* The two columns sit side by side while there is room for both, and stack when there is not. */
+.growfund-pledge-checkout-page-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--growfund-spacing-6) 32px;
+  width: 100%;
+  max-width: 1350px;
+  margin: auto;
+}
+
+/* Block themes hold page content to a narrow reading column. Two columns need more. */
+.wp-block-post-content > *:has(.growfund-pledge-checkout-page),
+.wp-block-post-content > .growfund-pledge-checkout-page {
+  max-width: var(--wp--style--global--wide-size, 1200px);
+}
+
+/* The page already has its own "Checkout" heading, with the back button. */
+main:has(.growfund-pledge-checkout-page) .wp-block-post-title {
+  display: none;
+}
+
 
 /* left-section */
 
@@ -13,7 +33,8 @@
   border: 1px solid var(--growfund-border-border);
   border-radius: var(--growfund-radius-xl);
   padding: var(--growfund-spacing-6);
-  min-width: 677px;
+  flex: 1 1 440px;
+  min-width: 0;
   height: fit-content;
 }
 
@@ -231,7 +252,8 @@
 /* right-section */
 
 .growfund-pledge-checkout-page-right-section {
-  min-width: 586px;
+  flex: 1 1 400px;
+  min-width: 0;
   max-width: 100%;
   display: flex;
   flex-direction: column;
@@ -366,20 +388,6 @@
   overflow-y: auto;
 }
 @media (max-width: 1200px) {
-  .growfund-pledge-checkout-page {
-    flex-direction: column;
-    gap: var(--growfund-spacing-6);
-  }
-  .growfund-pledge-checkout-page-left-section {
-    min-width: 100%;
-    border-radius: var(--growfund-radius-xl);
-  }
-
-  .growfund-pledge-checkout-page-right-section {
-    min-width: 100%;
-    border-radius: 0 0 var(--growfund-radius-lg) var(--growfund-radius-lg);
-    margin-top: var(--growfund-spacing-6);
-  }
   .growfund-pledge-checkout-page-left-section-title {
     font-size: var(--growfund-font-size-3xl);
     line-height: 32px;
@@ -430,4 +438,44 @@
     font-size: var(--growfund-font-size-lg);
     line-height: 20px;
   }
+}
+
+/* On a phone the reward's name wraps beside a smaller picture instead of being cut off. */
+@media (max-width: 600px) {
+  .growfund-pledge-checkout-page-left-section-reward-wrapper {
+    gap: var(--growfund-spacing-4);
+  }
+  .growfund-pledge-checkout-page-left-section-reward-image {
+    width: 96px;
+    align-self: flex-start;
+  }
+  .growfund-pledge-checkout-page-left-section-reward-name-wrapper {
+    min-width: 0;
+  }
+  .growfund-pledge-checkout-page-left-section-reward-name {
+    display: block;
+    white-space: normal;
+  }
+}
+
+.growfund-pledge-checkout-page-campaign {
+  margin: calc(var(--growfund-spacing-4) * -1) 0 var(--growfund-spacing-6);
+  color: var(--growfund-text-primary);
+}
+
+.growfund-pledge-checkout-page-right-section-payment-method-agreement a {
+  text-decoration: underline;
+}
+
+.growfund-payment-method-card-empty {
+  margin-top: var(--growfund-spacing-3);
+  line-height: 1.5;
+  color: var(--growfund-text-primary);
+}
+
+/* Text boxes and dropdowns share a height, so the state and city line up. */
+.growfund-pledge-checkout-page-right-section-shipping-address .growfund-text-field-wrapper,
+.growfund-pledge-checkout-page-right-section-shipping-address .growfund-select-dropdown-label-wrapper {
+  height: 40px;
+  box-sizing: border-box;
 }

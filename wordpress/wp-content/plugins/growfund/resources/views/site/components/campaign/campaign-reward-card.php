@@ -19,6 +19,7 @@ use Growfund\Views\Components\UI\Image;
                 'src'   => $campaign_reward_card->reward->image['url'] ?? growfund_placeholder_image_url(),
                 'alt'   => $campaign_reward_card->reward->title,
             ]);
+            $growfund_reward_image->object_fit = 'cover';
 
             growfund_render($growfund_reward_image);
 			?>

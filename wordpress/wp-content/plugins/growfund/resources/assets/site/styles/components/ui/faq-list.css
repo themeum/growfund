@@ -6,9 +6,12 @@
 }
 
 .growfund-faq-item-answer-wrapper {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.25s ease,
+    visibility 0.25s;
 }
 
 .growfund-faq-item-answer {
@@ -41,7 +44,8 @@
   gap: 20px;
 }
 .growfund-faq-list-item.active .growfund-faq-item-answer-wrapper {
-  max-height: 1000px;
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
 
 /* Icon Styling */
@@ -104,5 +108,75 @@
 
   .growfund-faq-item-answer {
     padding-bottom: 16px;
+  }
+}
+
+/* Each question in the same rounded frame as the cards, with its toggle on the right. */
+.growfund-faq-list {
+  gap: var(--growfund-spacing-2);
+}
+
+.growfund-faq-list-item {
+  background: var(--growfund-bg-surface);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.growfund-faq-list-item:not(.active):hover {
+  border-color: var(--growfund-border-fill-brand);
+}
+
+.growfund-faq-list-question-wrapper {
+  margin: 0;
+}
+
+.growfund-faq-list-question {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--growfund-spacing-4);
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-5);
+  font-size: var(--growfund-font-size-lg);
+  line-height: 1.4;
+}
+
+.growfund-faq-list-question .growfund-faq-item-question-text {
+  flex: 1;
+}
+
+.growfund-faq-list-question .growfund-faq-item-icon {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  margin-top: 0;
+}
+
+.growfund-faq-list-question .growfund-faq-item-icon-line {
+  background-color: var(--growfund-icon-primary);
+}
+
+.growfund-faq-item-answer {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+.growfund-faq-item-answer p {
+  margin: 0;
+  padding: 0 var(--growfund-spacing-5) var(--growfund-spacing-4);
+  font-size: var(--growfund-font-size-lg);
+  color: var(--growfund-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growfund-faq-item-answer-wrapper {
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .growfund-faq-item-answer {
+    padding-bottom: 0;
   }
 }

@@ -50,3 +50,32 @@
   stroke: var(--growfund-bg-surface);
   stroke-width: 2;
 }
+
+.growfund-bookmark-spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border: 2px solid var(--growfund-border-border);
+  border-top-color: var(--growfund-bg-fill-brand);
+  border-radius: 50%;
+  animation: growfund-bookmark-spin 0.7s linear infinite;
+}
+
+/* Room for the longer of the two labels, so the icon stays put when the text changes. */
+.growfund-campaign-bookmark-button-label {
+  display: inline-block;
+  min-width: 7em;
+  text-align: left;
+}
+
+@keyframes growfund-bookmark-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growfund-bookmark-spinner {
+    animation-duration: 2s;
+  }
+}

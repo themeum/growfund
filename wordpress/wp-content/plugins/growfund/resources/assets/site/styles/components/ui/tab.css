@@ -106,3 +106,18 @@
     display: none;
   }
 }
+
+/* Tab labels and the header button share one centre line. */
+@media (min-width: 1025px) {
+  .growfund-tab-contents-header-wrapper {
+    align-items: center;
+  }
+
+  .growfund-tab-contents-item {
+    padding: var(--growfund-spacing-5) 0;
+  }
+
+  .growfund-tab-contents-header-back-button-wrapper {
+    margin-bottom: 0;
+  }
+}

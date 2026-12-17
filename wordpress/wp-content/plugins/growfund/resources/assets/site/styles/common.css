@@ -190,7 +190,6 @@ button:active,
 button:focus,
 button:focus-within {
   outline: none;
-  border: none;
 }
 
 a:active,

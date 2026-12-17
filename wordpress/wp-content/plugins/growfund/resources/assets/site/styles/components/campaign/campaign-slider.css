@@ -71,3 +71,8 @@
     flex: 0 0 calc(50% - 12px);
   }
 }
+
+/* The next featured card waits out of sight until the arrow brings it in. */
+.growfund-campaign-slider-window {
+  overflow: hidden;
+}
