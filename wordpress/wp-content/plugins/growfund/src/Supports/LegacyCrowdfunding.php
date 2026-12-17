@@ -5,6 +5,9 @@ namespace Growfund\Supports;
 defined( 'ABSPATH' ) || exit;
 
 use Growfund\Constants\OptionKeys;
+use Growfund\Constants\Status\DonationStatus;
+use Growfund\Constants\Status\PledgeStatus;
+use Growfund\Constants\Tables;
 
 /**
  * Keeps links and pages from WP Crowdfunding working after a site has migrated to Growfund.
@@ -54,6 +57,10 @@ class LegacyCrowdfunding
             return;
         }
 
+        add_filter('woocommerce_is_purchasable', [static::class, 'block_old_campaign_purchase'], 20, 2);
+
+        static::answer_old_functions();
+
         $labels = [
             'campaigns'    => __('View campaigns', 'growfund'),
             'dashboard'    => __('Go to your dashboard', 'growfund'),
@@ -98,7 +105,8 @@ class LegacyCrowdfunding
 
         // Every published campaign, ended ones included, as WP Crowdfunding listed them.
         // Drafts and campaigns awaiting review stay hidden.
-        $args = ['status' => 'published'];
+        // "published" alone means still running; ended ones have moved on to "completed" or "funded".
+        $args = ['status' => 'published,completed,funded'];
         $single = (bool) preg_match('/single_campaign|campaign_box|donate/', $tag);
 
         if ($single) {
@@ -108,7 +116,8 @@ class LegacyCrowdfunding
                 return static::campaigns_link($archive);
             }
 
-            $args['included_ids'] = $id;
+            // The shortcode was written with the old product's id; the campaign has its own.
+            $args['included_ids'] = static::campaign_for_product($id) ?: $id;
             $args['limit'] = 1;
         } else {
             $args['limit'] = absint($atts['number'] ?? 0) ?: 12;
@@ -120,6 +129,12 @@ class LegacyCrowdfunding
             }
         }
 
+        // The "popular" shortcode listed only backed campaigns, the most backed first.
+        if (strpos($tag, 'popular') !== false) {
+            $args['included_ids'] = implode(',', static::most_backed_campaign_ids() ?: [0]);
+            $args['orderby'] = 'post__in';
+        }
+
         $attributes = '';
 
         foreach ($args as $key => $value) {
@@ -129,6 +144,31 @@ class LegacyCrowdfunding
         $list = do_shortcode('[growfund_campaign_list' . $attributes . ']');
 
         return $single ? $list : $list . static::campaigns_link($archive);
+    }
+
+    /**
+     * Campaigns that have at least one pledge or donation, most first. WP Crowdfunding ranked by the
+     * number of sales, and this is the same count.
+     */
+    protected static function most_backed_campaign_ids()
+    {
+        global $wpdb;
+
+        $donation = growfund_app()->is_donation_mode();
+        $table = $wpdb->prefix . ($donation ? Tables::DONATIONS : Tables::PLEDGES);
+        $statuses = $donation
+            ? [DonationStatus::PENDING, DonationStatus::COMPLETED]
+            : [PledgeStatus::PENDING, PledgeStatus::IN_PROGRESS, PledgeStatus::BACKED, PledgeStatus::COMPLETED];
+        $placeholders = implode(',', array_fill(0, count($statuses), '%s'));
+
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- Table name and placeholders are built above.
+        $ids = $wpdb->get_col($wpdb->prepare(
+            "SELECT campaign_id FROM {$table} WHERE status IN ({$placeholders}) GROUP BY campaign_id ORDER BY COUNT(*) DESC, campaign_id DESC",
+            $statuses
+        ));
+        // phpcs:enable
+
+        return array_map('intval', $ids);
     }
 
     protected static function campaigns_link($url)
@@ -147,7 +187,88 @@ class LegacyCrowdfunding
             static::redirect_removed_page();
         } elseif (is_page()) {
             static::redirect_old_page();
+        } elseif (is_singular('product')) {
+            static::redirect_old_product();
         }
+    }
+
+    /**
+     * The campaign a WP Crowdfunding product was copied to, once that plugin is off. While it is on,
+     * it still runs those pages and anything added there is picked up by the sync.
+     */
+    protected static function replacement_for($product_id)
+    {
+        if (static::old_plugin_is_running() || empty($product_id)) {
+            return null;
+        }
+
+        static $found = [];
+
+        if (!array_key_exists($product_id, $found)) {
+            $campaigns = get_posts([
+                'post_type'      => \Growfund\PostTypes\Campaign::NAME,
+                'post_status'    => 'publish',
+                'posts_per_page' => 1,
+                'meta_key'       => '_wpcf_source_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+                'meta_value'     => $product_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+            ]);
+
+            $found[$product_id] = $campaigns[0] ?? null;
+        }
+
+        return $found[$product_id];
+    }
+
+    /** Without WP Crowdfunding the old page is a plain product, so send visitors to the campaign. */
+    protected static function redirect_old_product()
+    {
+        $campaign = static::replacement_for(get_queried_object_id());
+
+        if ($campaign) {
+            // Temporary: reactivating WP Crowdfunding brings the old page back.
+            wp_safe_redirect(get_permalink($campaign), 302);
+            exit;
+        }
+    }
+
+    /** The campaign an old product was copied to, or 0 where there is none. */
+    protected static function campaign_for_product($product_id)
+    {
+        $found = get_posts([
+            'post_type'   => \Growfund\PostTypes\Campaign::NAME,
+            'post_status' => 'publish',
+            'numberposts' => 1,
+            'fields'      => 'ids',
+            'meta_key'    => '_wpcf_source_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+            'meta_value'  => $product_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+        ]);
+
+        return (int) ($found[0] ?? 0);
+    }
+
+    /** Its main class, not its function, which may be Growfund's stand-in. */
+    protected static function old_plugin_is_running()
+    {
+        return class_exists('WPCF\\Crowdfunding', false);
+    }
+
+    /**
+     * Themes and custom code call wpcf_function() for amounts, days left and so on. Answer them on the
+     * front end. Admin screens are left alone, as WordPress loads a plugin there while activating it.
+     */
+    protected static function answer_old_functions()
+    {
+        if (static::old_plugin_is_running() || (is_admin() && !wp_doing_ajax()) || (defined('WP_CLI') && WP_CLI)) {
+            return;
+        }
+
+        require_once __DIR__ . '/legacy-wpcf-function.php';
+    }
+
+    /** Money paid for the old product would not count towards the campaign, so it cannot be bought. */
+    public static function block_old_campaign_purchase($purchasable, $product)
+    {
+        return $purchasable && !static::replacement_for($product->get_id());
     }
 
     /** /product/{slug}/ (or any custom product base) now lives at the campaign's own address. */
