@@ -2230,3 +2230,9 @@
 .growfund-reward-layout .growfund-reward-side > .growfund-campaign-single-page-right-content-wrapper {
   background: var(--growfund-bg-surface);
 }
+/* Same corners as the field and the other buttons; the bare button class leaves them square. */
+.growfund-reward-layout .growfund-pledge-free button,
+.growfund-pledge-bar .growfund-pledge-bar-button {
+  border: 0;
+  border-radius: 8px;
+}
