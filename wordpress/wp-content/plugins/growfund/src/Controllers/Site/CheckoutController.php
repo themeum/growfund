@@ -10,6 +10,8 @@ use Growfund\Core\AppSettings;
 use Growfund\DTO\Donation\CreateDonationDTO;
 use Growfund\DTO\Pledge\CreatePledgeDTO;
 use Growfund\Exceptions\ValidationException;
+use Growfund\Supports\PostMeta;
+use Growfund\Constants\Campaign\TributeRequirement;
 use Growfund\Services\CampaignService;
 use Growfund\Services\CheckoutService;
 use Growfund\Supports\Url;
@@ -66,7 +68,18 @@ class CheckoutController
                 growfund_redirect(growfund_login_url(Url::get_previous_url()));
             }
 
-			$validator = Validator::make($request, CreateDonationDTO::checkout_validation_rules());
+			$rules = CreateDonationDTO::checkout_validation_rules();
+
+			// The form sends a preselected dedication type even when the donor has not asked to dedicate.
+			$tribute_requirement = PostMeta::get($request->get_int('campaign_id'), 'tribute_requirement');
+
+			if (!$request->get_bool('dedicate_donation', false) && $tribute_requirement !== TributeRequirement::REQUIRED) {
+				$rules = array_filter($rules, function ($field) {
+					return strpos($field, 'tribute_') !== 0;
+				}, ARRAY_FILTER_USE_KEY);
+			}
+
+			$validator = Validator::make($request, $rules);
 
 			if ($validator->is_failed()) {
 				growfund_flash_set_message('checkout_form_errors', $validator->get_errors());
