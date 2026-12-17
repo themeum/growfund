@@ -2165,7 +2165,9 @@
   display: flex;
   align-items: center;
   gap: var(--growfund-spacing-5);
-  max-width: 1120px;
+  /* The side space sits outside the 1120px, so the bar's ends meet the columns'. */
+  box-sizing: border-box;
+  max-width: calc(1120px + 2 * var(--growfund-spacing-4));
   min-height: 60px;
   margin: 0 auto;
   padding: 0 var(--growfund-spacing-4);
