@@ -182,6 +182,42 @@
       follow();
     }
 
+    // "Back this campaign": the button says what the choice costs, and the form sends only that choice.
+    const choose = document.querySelector('.growfund-pledge-choose');
+
+    if (choose) {
+      const reward = choose.querySelector('input[type="hidden"][name="reward_id"]');
+      const price = choose.querySelector('input[type="hidden"][name="amount"]');
+      const own = choose.querySelector('.growfund-pledge-option-amount');
+      const submit = choose.querySelector('.growfund-pledge-choose-foot button');
+
+      const update = function () {
+        const picked = choose.querySelector('input[name="growfund_choice"]:checked');
+        const free = !!picked && !picked.value;
+
+        reward.disabled = price.disabled = !picked || free;
+        reward.value = picked?.value || '';
+        price.value = picked?.dataset.amount || '';
+        if (own) {
+          own.disabled = !free;
+          own.required = free;
+        }
+
+        const label = free
+          ? own.value > 0 && submit.dataset.currency.replace('%s', own.value)
+          : picked?.dataset.label;
+        submit.textContent = label ? submit.dataset.pledge.replace('%s', label) : submit.dataset.label;
+      };
+
+      choose.addEventListener('change', function (e) {
+        update();
+        if (e.target.name === 'growfund_choice' && !e.target.value) own.focus();
+      });
+      choose.addEventListener('input', update);
+      window.addEventListener('pageshow', update);
+      update();
+    }
+
     // Donation layout: an update's replies open under it, so it is always clear whose they are.
     document.addEventListener('click', function (e) {
       const toggle = e.target.closest('.growfund-update-replies-toggle');

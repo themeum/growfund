@@ -53,7 +53,7 @@ use Growfund\Views\Components\PaymentSuccessToaster;
         $growfund_modal->title = __('Back this campaign', 'growfund');
         $growfund_modal->classname = 'growfund-campaign-single-page-back-campaign-modal';
         $growfund_modal->show_footer = false;
-        $growfund_modal->header_icon = 'assets/site/icon/gift.svg';
+        $growfund_modal->show_header_icon = false;
         
         $growfund_pledge = new CampaignPledgeModal();
         $growfund_pledge->campaign = $campaign_single_page->campaign;
