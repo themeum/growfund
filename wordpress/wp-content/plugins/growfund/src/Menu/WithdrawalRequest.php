@@ -38,8 +38,8 @@ class WithdrawalRequest extends Menu
     {
         $this->page_title = __('Withdrawal Request', 'growfund');
         $this->menu_title = !growfund_app()->has_growfund_pro() 
-            ? __('Withdrawal', 'growfund') . '<span class="growfund-pro-badge" style="margin-left: 5px;">' . __('Pro', 'growfund') . '</span>' 
-            : __('Withdrawal', 'growfund');
+            ? __('Withdrawals', 'growfund') . '<span class="growfund-pro-badge" style="margin-left: 5px;">' . __('Pro', 'growfund') . '</span>' 
+            : __('Withdrawals', 'growfund');
 
         parent::__construct();
     }
