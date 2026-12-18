@@ -15,10 +15,12 @@
   display: flex;
   gap: var(--growfund-spacing-6);
 }
+
 .growfund-donation-checkout-page-donation img {
   height: 100%;
   object-fit: contain;
 }
+
 .growfund-donation-checkout-page-donation-image {
   width: 156px;
   height: 112px;
@@ -27,12 +29,14 @@
   border-radius: var(--growfund-radius-xl);
   overflow: hidden;
 }
+
 .growfund-donation-checkout-page-donation-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 .growfund-donation-checkout-page-donation-tittle-wrapper {
   display: flex;
   flex-direction: column;
@@ -109,38 +113,46 @@
   background-color: var(--growfund-bg-surface);
   padding: var(--growfund-spacing-5);
 }
+
 .growfund-donation-checkout-page-tribute-checkbox {
   color: var(--growfund-text-muted-foreground) !important;
 }
+
 .growfund-donation-checkout-page-contact-info {
   display: flex;
   flex-direction: column;
   gap: var(--growfund-spacing-6);
 }
+
 .growfund-donation-checkout-page-contact-info-title {
   font-weight: var(--growfund-font-weight-normal);
   font-size: var(--growfund-font-size-2xl);
   line-height: 120%;
   color: var(--growfund-text-primary);
 }
+
 .growfund-donation-checkout-page-contact-info-fname-lname {
   display: flex;
   gap: var(--growfund-spacing-3);
 }
+
 .growfund-donation-checkout-page-contact-info-fname-lname > * {
   width: 50%;
 }
+
 .growfund-donation-checkout-page-donate-main-wrapper {
   padding-top: calc(var(--growfund-spacing-4) * 2);
   display: flex;
   flex-direction: column;
   gap: var(--growfund-spacing-5);
 }
+
 .growfund-donation-checkout-page-donate-title {
   font-weight: var(--growfund-font-weight-semibold);
   color: var(--growfund-text-primary);
   font-size: var(--growfund-font-size-md);
 }
+
 .growfund-donation-checkout-page-donate-wrapper {
   display: flex;
   justify-content: space-between;
@@ -153,6 +165,7 @@
   color: var(--growfund-text-muted-foreground);
   border-bottom: 1px solid var(--growfund-border-secondary);
 }
+
 .growfund-donation-checkout-page-total-due-wrapper {
   display: flex;
   justify-content: space-between;
@@ -163,19 +176,24 @@
   color: var(--growfund-text-primary);
   border-bottom: 1px solid var(--growfund-border-secondary);
 }
+
 .growfund-donation-checkout-page-is-anonymous-checkbox {
   color: var(--growfund-text-primary) !important;
 }
+
 .growfund-donation-checkout-page-payment-method-payment-option-item .growfund-radio-input {
   display: none !important;
 }
+
 .growfund-donation-checkout-page-donation-radio-wrapper .growfund-radio-input {
   display: none !important;
 }
+
 .growfund-donation-checkout-page-donation-amount-wrapper {
   display: flex;
   gap: var(--growfund-spacing-2);
 }
+
 .growfund-donation-checkout-page-donation-radio-wrapper {
   border-radius: var(--growfund-radius-md);
   border: 1px solid var(--growfund-border-secondary);
@@ -190,6 +208,7 @@
   color: var(--growfund-text-primary);
   cursor: pointer;
 }
+
 .growfund-donation-checkout-page-donation-radio-wrapper .selected {
   background-color: var(--growfund-bg-fill-brand);
   color: var(--growfund-text-light);
@@ -217,17 +236,20 @@
   color: var(--growfund-text-light);
   background-color: var(--growfund-bg-fill-brand);
 }
+
 .growfund-donation-checkout-page-billing-country-label {
   font-weight: var(--growfund-font-weight-medium);
   font-size: var(--growfund-font-size-md);
   color: var(--growfund-text-primary);
   line-height: 22px;
 }
+
 .growfund-donation-checkout-page-right-section-state-city-wrapper {
   display: flex;
   gap: var(--growfund-spacing-3);
   flex-direction: row;
 }
+
 .growfund-donation-checkout-page-billing-country {
   display: flex;
   flex-direction: column;
@@ -242,6 +264,7 @@
   font-weight: var(--growfund-font-weight-normal);
   color: var(--growfund-text-primary);
 }
+
 .growfund-donation-checkout-page-tribute-dedication-type-options input[type='radio'] {
   width: 16px;
   height: 16px;
@@ -249,6 +272,7 @@
   transform: scale(0.85);
   margin: 0;
 }
+
 .growfund-donation-checkout-page-tribute-dedication-type-title {
   margin-top: var(--growfund-spacing-4);
 }
@@ -261,6 +285,7 @@
   color: var(--growfund-text-primary);
   margin-bottom: var(--growfund-spacing-4);
 }
+
 .growfund-donation-checkout-page-tribute-content {
   display: flex;
   flex-direction: column;
@@ -276,32 +301,38 @@
   .growfund-text-field-main-wrapper:nth-child(5) {
   flex: 1 1 100%;
 }
+
 .growfund-donation-checkout-page-tribute-details-content {
   display: flex;
   flex-wrap: wrap;
   gap: var(--growfund-spacing-5);
   width: 100%;
 }
+
 .growfund-donation-checkout-page-tribute-notification-type-label {
   font-size: var(--growfund-font-size-md);
   font-weight: var(--growfund-font-weight-normal);
   color: var(--growfund-text-primary);
 }
+
 .growfund-donation-checkout-page-tribute-message .growfund-textarea-label {
   font-size: var(--growfund-font-size-md);
   font-weight: var(--growfund-font-weight-normal);
   color: var(--growfund-text-primary);
 }
+
 .growfund-donation-checkout-page-tribute-notification-content {
   display: flex;
   flex-direction: column;
   gap: var(--growfund-spacing-2);
 }
+
 .growfund-donation-checkout-page-privacy-wrapper {
   display: flex;
   flex-direction: column;
   gap: var(--growfund-spacing-2);
 }
+
 .growfund-donation-checkout-page-tribute-recipient-address {
   margin-top: var(--growfund-spacing-4);
   display: flex;
@@ -318,6 +349,7 @@
     font-size: var(--growfund-font-size-lg);
     padding: var(--growfund-spacing-3) var(--growfund-spacing-4);
   }
+
   .growfund-donation-checkout-page-donation-tittle {
     font-size: var(--growfund-font-size-lg);
     line-height: 20px;
@@ -334,20 +366,25 @@
     font-size: var(--growfund-font-size-md);
     padding: 10px var(--growfund-spacing-3);
   }
+
   .growfund-donation-checkout-page-donation {
     display: flex;
     flex-direction: column;
   }
+
   .growfund-donation-checkout-page-donation-amount-text {
     font-size: var(--growfund-font-size-lg);
   }
+
   .growfund-donation-checkout-page-support-title {
     font-size: var(--growfund-font-size-lg);
     line-height: var(--growfund-font-size-xl);
   }
+
   .growfund-donation-checkout-page-contact-info-title {
     font-size: var(--growfund-font-size-lg);
   }
+
   .growfund-donation-checkout-page-total-due-wrapper {
     font-size: var(--growfund-font-size-xl);
     line-height: 122%;
@@ -364,17 +401,21 @@
     font-size: var(--growfund-font-size-xs);
     padding: var(--growfund-spacing-2) 10px;
   }
+
   .growfund-donation-checkout-page-tribute-details-content {
     gap: var(--growfund-spacing-4);
   }
+
   .growfund-donation-checkout-page-tribute-details-content .growfund-text-field-main-wrapper {
     flex: 1 1 100%;
   }
+
   .growfund-donation-checkout-page-tribute-dedication-type-options {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
+
   .growfund-donation-checkout-page-donation-input-wrapper .growfund-number-field-main-wrapper {
     max-width: 160px;
   }
@@ -399,6 +440,7 @@
   color: var(--growfund-text-primary);
   text-decoration: none;
 }
+
 .growfund-donation-checkout-page-back:hover {
   text-decoration: underline;
 }
@@ -409,6 +451,7 @@
   width: 100%;
   height: 100%;
 }
+
 .growfund-donation-checkout-page-donation-image .growfund-image-wrapper img {
   object-fit: cover !important;
 }
@@ -419,10 +462,12 @@
   height: 40px;
   box-sizing: border-box;
 }
+
 .growfund-donation-checkout-page-right-section-state-city-wrapper > * {
   flex: 1 1 0;
   min-width: 0;
 }
+
 .growfund-donation-checkout-page-contact-info-fname-lname > * {
   min-width: 0;
 }
@@ -443,7 +488,10 @@
     padding: var(--growfund-spacing-6) var(--growfund-spacing-5);
     border-radius: var(--growfund-radius-xl);
   }
-  .growfund-donation-checkout-page .growfund-donation-checkout-page-donation-input-wrapper .growfund-number-field-main-wrapper {
+
+  .growfund-donation-checkout-page
+    .growfund-donation-checkout-page-donation-input-wrapper
+    .growfund-number-field-main-wrapper {
     max-width: none;
   }
 }
@@ -459,9 +507,11 @@
 }
 
 /* An amount picked on the campaign page: one line, with a way back to the choices. */
-.growfund-donation-checkout-page-donation-wrapper.is-collapsed > :not(.growfund-donation-checkout-page-chosen):not(.growfund-form-error) {
+.growfund-donation-checkout-page-donation-wrapper.is-collapsed
+  > :not(.growfund-donation-checkout-page-chosen):not(.growfund-form-error) {
   display: none;
 }
+
 .growfund-donation-checkout-page-chosen {
   display: flex;
   align-items: center;
@@ -471,10 +521,12 @@
   border-radius: var(--growfund-radius-md);
   background: var(--growfund-bg-surface);
 }
+
 .growfund-donation-checkout-page-chosen strong {
   margin-left: auto;
   font-size: var(--growfund-font-size-xl);
 }
+
 .growfund-donation-checkout-page-chosen button {
   padding: 0;
   border: 0;
@@ -494,74 +546,109 @@
   border-radius: var(--growfund-radius-xl);
   margin-block: var(--growfund-spacing-5);
 }
+
 .growfund-donation-checkout-page-donation {
   flex-direction: row;
   align-items: center;
   gap: var(--growfund-spacing-4);
 }
+
 .growfund-donation-checkout-page-donation-image {
   width: 72px;
   min-width: 72px;
   height: 72px;
   border-radius: var(--growfund-radius-md);
 }
+
 .growfund-donation-checkout-page-donation-tittle-wrapper {
   gap: 2px;
 }
+
 .growfund-donation-checkout-page-donation-text {
   font-size: var(--growfund-font-size-md);
 }
+
 .growfund-donation-checkout-page-donation-tittle {
   font-size: var(--growfund-font-size-xl);
 }
+
 .growfund-donation-checkout-page-donation-wrapper {
   gap: var(--growfund-spacing-3);
   padding-bottom: var(--growfund-spacing-5);
 }
+
 .growfund-donation-checkout-page-donation-wrapper.is-collapsed {
   padding-bottom: 0;
   border-bottom: 0;
 }
+
 .growfund-donation-checkout-page-tribute-wrapper {
   padding: var(--growfund-spacing-3) var(--growfund-spacing-4);
 }
+
 .growfund-donation-checkout-page-contact-info {
   gap: var(--growfund-spacing-4);
 }
+
 .growfund-donation-checkout-page-contact-info-title {
   font-size: var(--growfund-font-size-xl);
   font-weight: var(--growfund-font-weight-semibold);
 }
+
 .growfund-donation-checkout-page-address {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
   gap: var(--growfund-spacing-4) var(--growfund-spacing-3);
 }
+
 /* Street first, then country and state, then city and postcode. */
-.growfund-donation-checkout-page-address > :nth-child(2) { order: 1; }
-.growfund-donation-checkout-page-address > :nth-child(3) { order: 2; }
-.growfund-donation-checkout-page-address > :nth-child(1) { order: 3; }
-.growfund-donation-checkout-page-address .growfund-donation-checkout-page-right-section-state-city-wrapper {
+.growfund-donation-checkout-page-address > :nth-child(2) {
+  order: 1;
+}
+
+.growfund-donation-checkout-page-address > :nth-child(3) {
+  order: 2;
+}
+
+.growfund-donation-checkout-page-address > :nth-child(1) {
+  order: 3;
+}
+
+.growfund-donation-checkout-page-address
+  .growfund-donation-checkout-page-right-section-state-city-wrapper {
   display: contents;
 }
-.growfund-donation-checkout-page-address .growfund-donation-checkout-page-right-section-state-city-wrapper > * { order: 4; }
-.growfund-donation-checkout-page-address > :nth-child(5) { order: 5; }
+
+.growfund-donation-checkout-page-address
+  .growfund-donation-checkout-page-right-section-state-city-wrapper
+  > * {
+  order: 4;
+}
+
+.growfund-donation-checkout-page-address > :nth-child(5) {
+  order: 5;
+}
+
 .growfund-donation-checkout-page-donate-main-wrapper {
   padding-top: var(--growfund-spacing-3);
   gap: var(--growfund-spacing-4);
 }
+
 .growfund-donation-checkout-page-donate-wrapper,
 .growfund-donation-checkout-page-total-due-wrapper {
   padding-bottom: var(--growfund-spacing-3);
 }
+
 .growfund-donation-checkout-page-total-due-wrapper {
   font-size: var(--growfund-font-size-xl);
 }
+
 @media (max-width: 480px) {
   .growfund-donation-checkout-page {
     padding: var(--growfund-spacing-5) var(--growfund-spacing-4);
   }
+
   .growfund-donation-checkout-page-address {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -571,9 +658,11 @@
 main:has(.growfund-donation-checkout-page) .wp-block-post-title {
   display: none;
 }
+
 main:has(.growfund-donation-checkout-page) .wp-block-post-content {
   margin-block-start: 0;
 }
+
 /* White with a hairline frame, like the campaign cards, so the fields are the only boxes. */
 .growfund-donation-checkout-page {
   margin-block: var(--growfund-spacing-6);
@@ -581,9 +670,13 @@ main:has(.growfund-donation-checkout-page) .wp-block-post-content {
   border: 1px solid var(--growfund-border-border);
   border-radius: 16px;
 }
-main:has(.growfund-donation-checkout-page) > .wp-block-group:has(> .wp-block-post-title) {
+
+/* Only a group that holds just the title: in some themes (Twenty Twenty-Five) the form sits in the same group. */
+main:has(.growfund-donation-checkout-page)
+  > .wp-block-group:has(> .wp-block-post-title):not(:has(.growfund-donation-checkout-page)) {
   display: none;
 }
+
 main:has(.growfund-donation-checkout-page) {
   margin-block-start: 0;
 }
