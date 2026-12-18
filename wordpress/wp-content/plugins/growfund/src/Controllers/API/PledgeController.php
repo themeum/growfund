@@ -325,6 +325,8 @@ class PledgeController
      */
     public function charge_backer(Request $request)
     {
+        $this->policy->authorize_admin_only();
+
         $pledge_id = $request->get_int('id');
 
         $is_charged = $this->service->charge_pledged_backer($pledge_id);
@@ -343,6 +345,8 @@ class PledgeController
      */
     public function retry_failed_payment(Request $request)
     {
+        $this->policy->authorize_admin_only();
+
         $pledge_id = $request->get_int('id');
         $is_retried = $this->service->retry_failed_payment($pledge_id);
 

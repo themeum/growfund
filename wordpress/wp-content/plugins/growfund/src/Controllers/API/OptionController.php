@@ -7,6 +7,7 @@ defined( 'ABSPATH' ) || exit;
 use Growfund\Constants\HookNames;
 use Growfund\Constants\OptionKeys;
 use Growfund\Contracts\Request;
+use Growfund\Exceptions\AuthorizationException;
 use Growfund\Exceptions\ValidationException;
 use Growfund\Http\Response;
 use Growfund\Supports\Option;
@@ -33,6 +34,18 @@ class OptionController
 
         if ($validator->is_failed()) {
             throw ValidationException::with_errors($validator->get_errors()); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- validation exception intentionally ignored
+        }
+
+        // These hold secrets (mail login, the key that signs download links, gateway settings) or internal state.
+        $admin_only_keys = [
+            OptionKeys::SMTP_SETTINGS,
+            OptionKeys::DOWNLOAD_HASH_KEY,
+            OptionKeys::PAYMENT_GATEWAY_CONFIG_PREFIX,
+            OptionKeys::DATABASE_MIGRATION_TRACKER,
+        ];
+
+        if (in_array($key, $admin_only_keys, true) && !growfund_user()->is_admin()) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
         }
 
         $option_data = Option::get($key, []);

@@ -22,7 +22,10 @@ class BackerPolicy extends BasePolicy
 {
     public function paginated($user_id = null)
     {
-        if (!growfund_user($user_id)->can(BackerCapabilities::READ)) {
+        // The full list shows other people's names, emails and phone numbers: administrators and fundraisers only.
+        $user = growfund_user($user_id);
+
+        if (!$user->is_admin() && !$user->can(BackerCapabilities::READ_OTHERS)) {
             throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
         }
     }

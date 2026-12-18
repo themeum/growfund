@@ -229,6 +229,10 @@ class CheckoutService {
         $create_dto = CreateDonationDTO::from_array($sanitized_data);
         $create_dto->user_id = $user_id;
         $create_dto->is_manual = false;
+        // A donor never chooses the status: the service starts it as pending, and a gateway confirms it.
+        $create_dto->status = null;
+        $create_dto->payment_status = null;
+        $create_dto->transaction_id = null;
         $create_dto->payment_method = !empty($sanitized_data['payment_method']) 
             ? Payment::get_payment_method_by_name($sanitized_data['payment_method']) 
             :  null;

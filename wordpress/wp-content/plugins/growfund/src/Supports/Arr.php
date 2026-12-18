@@ -578,7 +578,8 @@ class Arr implements ArrayAccess, IteratorAggregate
      *
      * @since 1.0.0
      */
-    public function offsetGet($key): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($key)
     {
         return $this->get($key);
     }
