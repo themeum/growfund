@@ -29,7 +29,17 @@ defined( 'ABSPATH' ) || exit;
     <?php endif; ?>
     <div class="growfund-payment-method-card-wrapper">
         <?php
-		foreach ($payment_method_card->payment_methods as $growfund_index => $growfund_payment_method) {
+        // A disabled radio is not submitted, so pre-select the first method that is configured, not simply the first one.
+        $growfund_default_method = null;
+
+        foreach ($payment_method_card->payment_methods as $growfund_candidate) {
+            if (Payment::is_configured_payment_method($growfund_candidate->name)) {
+                $growfund_default_method = $growfund_candidate->name;
+                break;
+            }
+        }
+
+		foreach ($payment_method_card->payment_methods as $growfund_payment_method) {
             $growfund_payment_gateway_is_configured = Payment::is_configured_payment_method($growfund_payment_method->name);
             $growfund_payment_label = $growfund_payment_method->config['label'] ?? $growfund_payment_method->config['title'];
 
@@ -38,7 +48,7 @@ defined( 'ABSPATH' ) || exit;
 			$growfund_payment_radio->classname = 'growfund-payment-method-card-radio-input';
 			$growfund_payment_radio->label   = $growfund_payment_label;
 			$growfund_payment_radio->value   = $growfund_payment_method->name;
-			$growfund_payment_radio->checked = $growfund_index === 0;
+			$growfund_payment_radio->checked = $growfund_payment_method->name === $growfund_default_method;
 			$growfund_payment_radio->disabled = !$growfund_payment_gateway_is_configured;
             $growfund_payment_radio->wrapper_class = !$growfund_payment_gateway_is_configured ? 'growfund-item-disabled' : '';
 
