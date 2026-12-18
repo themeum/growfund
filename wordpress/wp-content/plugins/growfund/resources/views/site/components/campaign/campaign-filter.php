@@ -57,6 +57,7 @@ $growfund_campaign_sort_options = [
             $growfund_filter_button = new Button();
             $growfund_filter_button->classname = 'growfund-campaign-mobile-filter-button';
             $growfund_filter_button->svg_icon = 'assets/site/icon/filter.svg'; 
+            $growfund_filter_button->aria_label = __('Filters', 'growfund');
             growfund_render($growfund_filter_button);
             ?>
         </div>
