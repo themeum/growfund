@@ -99,7 +99,7 @@ const useDeletePledgeMutation = () => {
 };
 
 const emptyPledgesTrash = () => {
-  return apiClient.post(endpoints.EMPTY_PLEDGES_TRASH);
+  return apiClient.delete(endpoints.EMPTY_PLEDGES_TRASH);
 };
 
 const useEmptyPledgesTrashMutation = () => {

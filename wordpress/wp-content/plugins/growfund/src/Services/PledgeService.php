@@ -15,6 +15,7 @@ use Growfund\Constants\Status\PledgeStatus;
 use Growfund\Constants\Tables;
 use Growfund\DTO\Pledge\CreatePledgeDTO;
 use Growfund\Constants\MetaKeys\Campaign as MetaKeysCampaign;
+use Growfund\Constants\PaymentEngine;
 use Growfund\Constants\Pledge\PledgeOption;
 use Growfund\Constants\Reward\QuantityType;
 use Growfund\Constants\Reward\TimeLimitType;
@@ -62,6 +63,12 @@ class PledgeService
     public function paginated(PledgeFilterParamsDTO $params)
     {
         $query = $this->get_query($params);
+
+        // Drafts are awaiting the gateway confirmation. Only the people who manage pledges see them,
+        // so they can clean up the abandoned ones.
+        if (empty($params->status) && growfund_user()->is_backer()) {
+            $query->where('pledges.status', '!=', PledgeStatus::DRAFT);
+        }
 
         $overall_query_conditions = [];
 
@@ -853,15 +860,76 @@ class PledgeService
         $dto->updated_at = $dto->updated_at ?? Date::current_sql_safe();
         $dto->updated_by = growfund_user()->get_id();
 
+        $dto->payment_engine = growfund_payment_engine();
+
+        if ($this->requires_confirmation($dto)) {
+            $dto->status = PledgeStatus::DRAFT;
+        }
+
         $dto->payment_status = $this->get_payment_status($dto->status, $is_manual);
         $dto->payment_method = wp_json_encode($dto->payment_method);
-        $dto->payment_engine = growfund_payment_engine();
 
         $pledge_id = QueryBuilder::query()->table(Tables::PLEDGES)->create($dto->to_array());
 
         if ($pledge_id === false) {
             throw new Exception(esc_html__('Failed to create the pledge', 'growfund'));
         }
+
+        // An online pledge stays a draft until the payment gateway confirms it.
+        // The created events are fired then. See PledgeService::confirm_draft()
+        if ($dto->status === PledgeStatus::DRAFT) {
+            return $pledge_id;
+        }
+
+        $this->handle_created($pledge_id, $dto);
+
+        return $pledge_id;
+    }
+
+    /**
+     * Whether the pledge has to be confirmed by a payment gateway before it counts.
+     * That is the case for an online payment of the native engine, and for every
+     * pledge of the WooCommerce engine (confirmed by its order). Such a pledge is created as a draft.
+     *
+     * @param CreatePledgeDTO $dto
+     * @return bool
+     * @since 1.1.3
+     */
+    protected function requires_confirmation(CreatePledgeDTO $dto)
+    {
+        if ($dto->is_manual === true) {
+            return false;
+        }
+
+        if ($dto->payment_engine === PaymentEngine::WOOCOMMERCE) {
+            return true;
+        }
+
+        $payment_method = $dto->payment_method;
+
+        if ($payment_method instanceof PaymentMethodDTO) {
+            return $payment_method->type === PaymentGatewayType::ONLINE;
+        }
+
+        $payment_method = is_array($payment_method) ? $payment_method : (array) $payment_method;
+
+        return ($payment_method['type'] ?? null) === PaymentGatewayType::ONLINE;
+    }
+
+    /**
+     * Fire the events that follow a new pledge, and update the campaign goal milestones.
+     *
+     * @param int $pledge_id
+     * @param CreatePledgeDTO $dto
+     * @return void
+     * @since 1.1.3
+     */
+    protected function handle_created(int $pledge_id, CreatePledgeDTO $dto)
+    {
+        $campaign_service = new CampaignService();
+
+        // Loaded after the pledge was saved, so the totals already include it (a draft is never counted).
+        $campaign = $campaign_service->get_by_id((int) $dto->campaign_id);
 
         growfund_event(new PledgeCreatedEvent($pledge_id, $dto, $campaign));
 
@@ -870,25 +938,120 @@ class PledgeService
             growfund_event(new PledgeStatusUpdateEvent($pledge, PledgeStatus::PENDING));
         }
 
-        if ($campaign->status !== CampaignStatus::FUNDED && CampaignGoal::is_reached($campaign, $dto)) {
+        if ($campaign->status !== CampaignStatus::FUNDED && CampaignGoal::is_reached($campaign)) {
             $is_campaign_funded = $campaign_service->update_status($campaign->id, CampaignStatus::FUNDED);
 
             if ($is_campaign_funded) {
                 $campaign->status = CampaignStatus::FUNDED;
                 growfund_event(new GoalReachedEvent($campaign));
             }
-            
         }
 
-        if (!$campaign->is_half_goal_achieved_already && CampaignGoal::is_half_goal_achieved($campaign, $dto)) {
+        if (!$campaign->is_half_goal_achieved_already && CampaignGoal::is_half_goal_achieved($campaign)) {
             $is_marked_as_half_goal_achieved = $campaign_service->marked_as_half_goal_achieved($campaign->id);
-            
+
             if ($is_marked_as_half_goal_achieved) {
                 growfund_event(new CampaignHalfMilestoneReachedEvent($campaign->id));
             }
         }
+    }
 
-        return $pledge_id;
+    /**
+     * Confirm a draft pledge once the gateway resolved its setup.
+     * Moves it to pending (or the given status) and fires the events that were skipped at creation.
+     * Does nothing if the pledge is not a draft, so repeated webhooks are safe.
+     *
+     * @param int $pledge_id
+     * @param array $data Additional columns to save with the confirmation.
+     * @return bool
+     * @since 1.1.3
+     */
+    public function confirm_draft(int $pledge_id, array $data = [])
+    {
+        $pledge = $this->get_by_id($pledge_id);
+
+        if ($pledge->status !== PledgeStatus::DRAFT) {
+            return false;
+        }
+
+        $data['status'] = $data['status'] ?? PledgeStatus::PENDING;
+        $data['updated_at'] = Date::current_sql_safe();
+
+        $is_updated = QueryBuilder::query()
+            ->table(Tables::PLEDGES)
+            ->where('ID', $pledge_id)
+            ->where('status', PledgeStatus::DRAFT)
+            ->update($data);
+
+        if (empty($is_updated)) {
+            return false;
+        }
+
+        $dto = CreatePledgeDTO::from_array([
+            'campaign_id' => (int) $pledge->campaign->id,
+            'user_id' => !empty($pledge->backer->id) ? (int) $pledge->backer->id : null,
+            'status' => PledgeStatus::PENDING,
+            'is_manual' => (bool) $pledge->is_manual,
+            'amount' => $pledge->payment->amount,
+            'bonus_support_amount' => $pledge->payment->bonus_support_amount,
+            'shipping_cost' => $pledge->payment->shipping_cost,
+        ]);
+
+        $this->handle_created($pledge_id, $dto);
+
+        // The pledge reached its final status together with the confirmation (e.g. backed),
+        // so the status emails and listeners must run, with the draft as the old status.
+        if ($data['status'] !== PledgeStatus::PENDING) {
+            growfund_event(new PledgeStatusUpdateEvent($pledge, $data['status']));
+        }
+
+        return true;
+    }
+
+    /**
+     * Cancel a draft pledge the gateway never confirmed (e.g. an expired checkout session).
+     * Skips the status update event, as the backer was never told about the pledge.
+     *
+     * @param int $pledge_id
+     * @return bool
+     * @since 1.1.3
+     */
+    public function cancel_draft(int $pledge_id)
+    {
+        $result = QueryBuilder::query()
+            ->table(Tables::PLEDGES)
+            ->where('ID', $pledge_id)
+            ->where('status', PledgeStatus::DRAFT)
+            ->update([
+                'status' => PledgeStatus::CANCELLED,
+                'payment_status' => PaymentStatus::UNPAID,
+                'updated_at' => Date::current_sql_safe(),
+            ]);
+
+        return !empty($result);
+    }
+
+    /**
+     * Mark a draft pledge as failed when its payment failed before it was ever confirmed.
+     * Skips the status update event, as the backer was never told about the pledge.
+     *
+     * @param int $pledge_id
+     * @return bool
+     * @since 1.1.3
+     */
+    public function fail_draft(int $pledge_id)
+    {
+        $result = QueryBuilder::query()
+            ->table(Tables::PLEDGES)
+            ->where('ID', $pledge_id)
+            ->where('status', PledgeStatus::DRAFT)
+            ->update([
+                'status' => PledgeStatus::FAILED,
+                'payment_status' => PaymentStatus::FAILED,
+                'updated_at' => Date::current_sql_safe(),
+            ]);
+
+        return !empty($result);
     }
 
     /**
@@ -1270,7 +1433,7 @@ class PledgeService
     {
         if (!empty($user_id)) {
             return QueryBuilder::query()
-                ->table(Tables::PLEDGES . ' as donations')
+                ->table(Tables::PLEDGES . ' as pledges')
                 ->left_join(WP::POSTS_TABLE . ' as campaigns', 'pledges.campaign_id', 'campaigns.ID')
                 ->where('pledges.status', PledgeStatus::TRASHED)
                 ->where('campaigns.post_author', $user_id)
@@ -1571,10 +1734,11 @@ class PledgeService
 
     public function get_count_of_pledges_by_rewards(int $reward_id)
     {
+        // A cancelled or failed pledge (e.g. an expired checkout) gives the reward back.
         return QueryBuilder::query()
             ->table(Tables::PLEDGES)
             ->where('reward_id', $reward_id)
-            ->where('status', '!=', PledgeStatus::TRASHED)
+            ->where_not_in('status', [PledgeStatus::TRASHED, PledgeStatus::CANCELLED, PledgeStatus::FAILED])
             ->count();
     }
 

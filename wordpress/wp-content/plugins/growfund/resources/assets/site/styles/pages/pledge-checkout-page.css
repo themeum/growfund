@@ -5,6 +5,12 @@
   margin: auto;
 }
 
+.growfund-pledge-checkout-page-wrapper {
+  display: flex;
+  gap: 57px;
+  justify-content: center;
+}
+
 /* The two columns sit side by side while there is room for both, and stack when there is not. */
 .growfund-pledge-checkout-page-wrapper {
   display: flex;
@@ -25,7 +31,6 @@
 main:has(.growfund-pledge-checkout-page) .wp-block-post-title {
   display: none;
 }
-
 
 /* left-section */
 
@@ -475,7 +480,8 @@ main:has(.growfund-pledge-checkout-page) .wp-block-post-title {
 
 /* Text boxes and dropdowns share a height, so the state and city line up. */
 .growfund-pledge-checkout-page-right-section-shipping-address .growfund-text-field-wrapper,
-.growfund-pledge-checkout-page-right-section-shipping-address .growfund-select-dropdown-label-wrapper {
+.growfund-pledge-checkout-page-right-section-shipping-address
+  .growfund-select-dropdown-label-wrapper {
   height: 40px;
   box-sizing: border-box;
 }

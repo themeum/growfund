@@ -3,9 +3,9 @@ Contributors: themeum
 Donate link: https://growfund.com
 Tags: crowdfunding, donation, fundraising, charity, rewards
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -378,6 +378,17 @@ order details (campaign_id, amount, currency, and transaction ID) to PayPal's AP
 
 
 == Changelog ==
+
+= 1.1.3 - Dec 15, 2026 =
+New: Draft status for pledges and donations awaiting confirmation from the payment gateway.
+Improvement: Synchronization of pledge and donation statuses with WooCommerce order statuses, including email notifications.
+Fix: Pledge and donation amounts being counted toward campaign goals before payment confirmation.
+Fix: Incorrect success message displayed after a cancelled Stripe payment.
+Fix: WooCommerce purchase error during checkout.
+Fix: Login, registration, and checkout form submission issues with block themes.
+Fix: Undefined array key error when resolving block templates on Growfund pages.
+Fix: Unable to empty the pledges trash.
+Fix: Checkout page layout issues.
 
 = 1.1.2 - Nov 23, 2026 =
 * Resolved multilingual translation issues.

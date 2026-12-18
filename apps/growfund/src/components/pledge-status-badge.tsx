@@ -11,6 +11,7 @@ interface PledgeStatusBadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 export const PledgeStatusBadge = React.forwardRef<HTMLDivElement, PledgeStatusBadgeProps>(
   ({ status, ...props }, ref) => {
     const statusMap = new Map<Pledge['status'], { label: string; variant: BadgeVariant }>([
+      ['draft', { label: __('Draft', 'growfund'), variant: 'secondary' }],
       ['pending', { label: __('Pending', 'growfund'), variant: 'warning' }],
       ['backed', { label: __('Backed', 'growfund'), variant: 'info' }],
       ['completed', { label: __('Completed', 'growfund'), variant: 'primary' }],

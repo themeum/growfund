@@ -37,6 +37,8 @@ use Growfund\Supports\Date;
 use Growfund\Supports\MediaAttachment;
 use Growfund\Supports\Money;
 use Growfund\Core\AppSettings;
+use Growfund\Constants\PaymentEngine;
+use Growfund\Payments\Constants\PaymentGatewayType;
 use Growfund\Payments\DTO\PaymentMethodDTO;
 use DateTime;
 use Exception;
@@ -57,6 +59,11 @@ class DonationService
     public function paginated(DonationFilterParamsDTO $params)
     {
         $query = $this->get_query($params);
+
+        // Drafts await the gateway confirmation. Only the people who manage donations see them.
+        if (empty($params->status) && growfund_user()->is_donor()) {
+            $query->where('donations.status', '!=', DonationStatus::DRAFT);
+        }
 
         if (!empty($params->orderby)) {
             $query->order_by('donations.' . $params->orderby, $params->order);
@@ -323,14 +330,79 @@ class DonationService
             ? Payment::get_payment_method_by_name($dto->payment_method ?? '') 
             : wp_json_encode($dto->payment_method->to_array());
 
+        // A donation paid through a gateway stays a draft until the gateway confirms it.
+        if ($dto->status === DonationStatus::PENDING && $this->requires_confirmation($dto)) {
+            $dto->status = DonationStatus::DRAFT;
+            $dto->payment_status = $this->get_payment_status($dto->status);
+        }
+
         $donation_id = QueryBuilder::query()->table(Tables::DONATIONS)->create($dto->to_array());
 
         if ($donation_id === false) {
             throw new Exception(esc_html__('Failed to create the donation', 'growfund'));
         }
 
-        if ($campaign->status !== CampaignStatus::FUNDED && CampaignGoal::is_reached($campaign, $dto)) {
-            $is_campaign_funded =$campaign_service->update_status($campaign->id, CampaignStatus::FUNDED);
+        // The created events are fired once the gateway confirms it. See DonationService::confirm_draft()
+        if ($dto->status === DonationStatus::DRAFT) {
+            return $donation_id;
+        }
+
+        $this->handle_created($donation_id, $dto);
+
+        return $donation_id;
+    }
+
+    /**
+     * Whether the donation has to be confirmed by a payment gateway before it counts.
+     * That is the case for an online payment of the native engine, and for every
+     * donation of the WooCommerce engine (confirmed by its order).
+     *
+     * @param CreateDonationDTO $dto
+     * @return bool
+     * @since 1.1.3
+     */
+    protected function requires_confirmation(CreateDonationDTO $dto)
+    {
+        if ($dto->is_manual === true) {
+            return false;
+        }
+
+        if ($dto->payment_engine === PaymentEngine::WOOCOMMERCE) {
+            return true;
+        }
+
+        $payment_method = $dto->payment_method;
+
+        if (is_string($payment_method)) {
+            $payment_method = json_decode($payment_method, true);
+        }
+
+        if ($payment_method instanceof PaymentMethodDTO) {
+            return $payment_method->type === PaymentGatewayType::ONLINE;
+        }
+
+        $payment_method = is_array($payment_method) ? $payment_method : (array) $payment_method;
+
+        return ($payment_method['type'] ?? null) === PaymentGatewayType::ONLINE;
+    }
+
+    /**
+     * Update the goal milestones and fire the events that follow a new donation.
+     *
+     * @param int $donation_id
+     * @param CreateDonationDTO $dto
+     * @return void
+     * @since 1.1.3
+     */
+    protected function handle_created(int $donation_id, CreateDonationDTO $dto)
+    {
+        $campaign_service = new CampaignService();
+
+        // Loaded after the donation was saved, so the totals already include it (a draft is never counted).
+        $campaign = $campaign_service->get_by_id((int) $dto->campaign_id);
+
+        if ($campaign->status !== CampaignStatus::FUNDED && CampaignGoal::is_reached($campaign)) {
+            $is_campaign_funded = $campaign_service->update_status($campaign->id, CampaignStatus::FUNDED);
 
             if ($is_campaign_funded) {
                 $campaign->status = CampaignStatus::FUNDED;
@@ -338,7 +410,7 @@ class DonationService
             }
         }
 
-        if (!$campaign->is_half_goal_achieved_already && CampaignGoal::is_half_goal_achieved($campaign, $dto)) {
+        if (!$campaign->is_half_goal_achieved_already && CampaignGoal::is_half_goal_achieved($campaign)) {
             $campaign_service->marked_as_half_goal_achieved($campaign->id);
             growfund_event(new CampaignHalfMilestoneReachedEvent($campaign->id));
         }
@@ -349,8 +421,102 @@ class DonationService
             $donation = $this->get_by_id($donation_id);
             growfund_event(new DonationStatusUpdateEvent($donation, $donation->status));
         }
+    }
 
-        return $donation_id;
+    /**
+     * Confirm a draft donation once the gateway resolved its payment.
+     * Moves it to the given status (pending by default) and fires the events skipped at creation.
+     * Does nothing if the donation is not a draft, so repeated webhooks are safe.
+     *
+     * @param int $donation_id
+     * @param array $data Columns to save with the confirmation, may include the status.
+     * @return bool
+     * @since 1.1.3
+     */
+    public function confirm_draft(int $donation_id, array $data = [])
+    {
+        $donation = $this->get_by_id($donation_id);
+
+        if ($donation->status !== DonationStatus::DRAFT) {
+            return false;
+        }
+
+        $data['status'] = $data['status'] ?? DonationStatus::PENDING;
+        $data['updated_at'] = Date::current_sql_safe();
+
+        $is_updated = QueryBuilder::query()
+            ->table(Tables::DONATIONS)
+            ->where('ID', $donation_id)
+            ->where('status', DonationStatus::DRAFT)
+            ->update($data);
+
+        if (empty($is_updated)) {
+            return false;
+        }
+
+        $dto = CreateDonationDTO::from_array([
+            'campaign_id' => (int) $donation->campaign->id,
+            'user_id' => !empty($donation->donor->id) ? (int) $donation->donor->id : null,
+            'status' => DonationStatus::PENDING,
+            'is_manual' => (bool) $donation->is_manual,
+            'amount' => $donation->amount,
+        ]);
+
+        $this->handle_created($donation_id, $dto);
+
+        // The donation reached its final status together with the confirmation (e.g. completed),
+        // so the status emails and listeners must run, with the draft as the old status.
+        if ($data['status'] !== DonationStatus::PENDING) {
+            growfund_event(new DonationStatusUpdateEvent($donation, $data['status']));
+        }
+
+        return true;
+    }
+
+    /**
+     * Cancel a draft donation the gateway never confirmed (e.g. an expired checkout session).
+     * Skips the status update event, as the donor was never told about the donation.
+     *
+     * @param int $donation_id
+     * @return bool
+     * @since 1.1.3
+     */
+    public function cancel_draft(int $donation_id)
+    {
+        $result = QueryBuilder::query()
+            ->table(Tables::DONATIONS)
+            ->where('ID', $donation_id)
+            ->where('status', DonationStatus::DRAFT)
+            ->update([
+                'status' => DonationStatus::CANCELLED,
+                'payment_status' => PaymentStatus::FAILED,
+                'updated_at' => Date::current_sql_safe(),
+            ]);
+
+        return !empty($result);
+    }
+
+    /**
+     * Mark a draft donation as failed when its payment failed before it was ever confirmed.
+     * Skips the status update event, as the donor was never told about the donation.
+     *
+     * @param int $donation_id
+     * @return bool
+     * @since 1.1.3
+     */
+    public function fail_draft(int $donation_id)
+    {
+        $result = QueryBuilder::query()
+            ->table(Tables::DONATIONS)
+            ->where('ID', $donation_id)
+            ->where('status', DonationStatus::DRAFT)
+            ->update([
+                'status' => DonationStatus::FAILED,
+                'payment_status' => PaymentStatus::FAILED,
+                'updated_at' => Date::current_sql_safe(),
+            ]);
+
+        return !empty($result);
     }
 
     /**

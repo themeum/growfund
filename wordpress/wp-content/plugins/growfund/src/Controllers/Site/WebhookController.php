@@ -58,23 +58,46 @@ class WebhookController
         if (Utils::is_donation_mode()) {
             $id = $webhook_response->order_id ?? null;
 
+            // An expired checkout session has no payment intent, so its donation is found by the session id.
+            if (!$id && $webhook_response->status === PaymentEventStatus::CANCELLED && !empty($webhook_response->transaction_id)) {
+                try {
+                    $id = $this->donation_service->get_by_transaction_id($webhook_response->transaction_id)->id;
+                } catch (\Exception $error) {
+                    return false;
+                }
+            }
+
             if (!$id) {
                 return false;
             }
 
-            $this->donation_service->partial_update(
-                $id,
-                [
-                    'transaction_id' => $webhook_response->transaction_id ?? null,
-                    'processing_fee' => $webhook_response->fee ?? 0,
-                    'status' => $webhook_response->status === PaymentEventStatus::SUCCESS
-                        ? DonationStatus::COMPLETED
-                        : DonationStatus::FAILED,
-                    'payment_status' => PaymentEventStatus::SUCCESS
-                        ? PaymentStatus::PAID
-                        : PaymentStatus::FAILED
-                ]
-            );
+            // A draft donation is cancelled silently, as the donor was never told about it.
+            if ($webhook_response->status === PaymentEventStatus::CANCELLED && $this->donation_service->cancel_draft((int) $id)) {
+                return true;
+            }
+
+            $is_success = $webhook_response->status === PaymentEventStatus::SUCCESS;
+
+            $data = [
+                'transaction_id' => $webhook_response->transaction_id ?? null,
+                'processing_fee' => $webhook_response->fee ?? 0,
+                'status' => $is_success ? DonationStatus::COMPLETED : DonationStatus::FAILED,
+                'payment_status' => $is_success ? PaymentStatus::PAID : PaymentStatus::FAILED
+            ];
+
+            if ($this->is_draft_donation($id)) {
+                // A failed attempt can be retried in the same checkout session, so the draft stays until it is paid or expires.
+                if (!$is_success) {
+                    return true;
+                }
+
+                // Confirming also fires the events skipped at creation. Repeated webhooks do nothing.
+                $this->donation_service->confirm_draft((int) $id, $data);
+
+                return true;
+            }
+
+            $this->donation_service->partial_update($id, $data);
 
             return true;
         }
@@ -93,13 +116,26 @@ class WebhookController
                 'status' => $webhook_response->status === PaymentEventStatus::SUCCESS
                     ? PledgeStatus::BACKED
                     : PledgeStatus::FAILED,
-                'payment_status' => PaymentEventStatus::SUCCESS
+                'payment_status' => $webhook_response->status === PaymentEventStatus::SUCCESS
                     ? PaymentStatus::PAID
                     : PaymentStatus::FAILED
             ]
         );
 
         return true;
+    }
+
+    /**
+     * @param int|string $id
+     * @return bool
+     */
+    protected function is_draft_donation($id)
+    {
+        try {
+            return $this->donation_service->get_by_id((int) $id)->status === DonationStatus::DRAFT;
+        } catch (\Exception $error) {
+            return false;
+        }
     }
 
     public function handle_setup_webhook(WebhookResponseDTO $webhook_response)
@@ -111,13 +147,24 @@ class WebhookController
         }
 
         if (empty($id) && !empty($webhook_response->transaction_id)) {
-            $pledge = $this->pledge_service->get_by_transaction_id($webhook_response->transaction_id);
+            // The pledge may not hold this transaction id yet (PayPal confirms the pledge itself when the backer
+            // returns, which can finish after this webhook). That path confirms the draft, so there is nothing to do here.
+            try {
+                $pledge = $this->pledge_service->get_by_transaction_id($webhook_response->transaction_id);
+            } catch (\Exception $error) {
+                return false;
+            }
 
             if (!$pledge) {
                 return false;
             }
 
             $id = $pledge->id;
+        }
+
+        // The checkout session was abandoned or expired, so the card was never saved.
+        if ($webhook_response->status === PaymentEventStatus::CANCELLED) {
+            return $this->pledge_service->cancel_draft((int) $id);
         }
 
         $data = [
@@ -132,6 +179,12 @@ class WebhookController
             if ($pledge && !empty($pledge->backer->id)) {
                 UserMeta::update($pledge->backer->id, $webhook_response->payment_gateway . '_customer_id', $webhook_response->customer_id);
             }
+        }
+
+        // A draft pledge is confirmed here, which also fires the events skipped at creation.
+        // Repeated setup webhooks for the same pledge do nothing.
+        if ($webhook_response->status === PaymentEventStatus::SUCCESS && $this->pledge_service->confirm_draft((int) $id, $data)) {
+            return true;
         }
 
         $this->pledge_service->partial_update($id, $data);

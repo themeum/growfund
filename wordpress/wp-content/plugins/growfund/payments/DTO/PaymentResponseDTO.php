@@ -12,6 +12,7 @@ class PaymentResponseDTO extends DTO
     public $redirect_url;
     public $transaction_id;
     public $previous_transaction_id;
+    public $customer_id;
     public $payment_form;
     public $raw;
 }

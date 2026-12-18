@@ -53,6 +53,8 @@ class CampaignMigrationService
      */
     public function migrate()
     {
+        $this->reset_stale_progress();
+
         $offset = $this->get_offset(0);
         $campaigns = $this->get_campaigns($offset);
         $total = $this->get_total();
@@ -65,22 +67,49 @@ class CampaignMigrationService
             return $response;
         }
 
+        if (function_exists('set_time_limit')) {
+            set_time_limit(0); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+        }
+
         foreach ($campaigns as $campaign) {
             try {
-                $this->migrate_campaign($campaign);
+                // A retry after an interrupted run must not rewrite a finished campaign: its old data is gone.
+                if (!get_post_meta($campaign['id'], growfund_with_prefix('goal_type'), true)) {
+                    $this->migrate_campaign($campaign);
+                }
             } catch (Exception $e) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
                 // @todo: implement failed campaign tracking later to keep track if needed
             }
 
             ++$offset;
+            $this->set_offset($offset);
         }
-
-        $this->set_offset($offset);
 
         $response->total = $total;
         $response->completed = $offset;
 
         return $response;
+    }
+
+    /**
+     * Progress is kept in options so an interrupted run can resume. If no campaign carries Growfund data,
+     * nothing has been migrated (e.g. the site was restored or rolled back), so any saved progress is stale
+     * and would make this run skip records while still reporting success.
+     */
+    protected function reset_stale_progress()
+    {
+        $has_migrated_campaign = $this->get_all_campaign_query()
+            ->inner_join('postmeta as migrated_meta', 'posts.ID', 'migrated_meta.post_id')
+            ->where('migrated_meta.meta_key', growfund_with_prefix('goal_type'))
+            ->count();
+
+        if ($has_migrated_campaign) {
+            return;
+        }
+
+        $this->remove_migration_data();
+        (new PledgeMigrationService())->remove_migration_data();
+        (new DonationMigrationService())->remove_migration_data();
     }
 
     public function change_post_type()
@@ -173,6 +202,13 @@ class CampaignMigrationService
             $start_date = get_post_meta($campaign_id, '_nf_duration_start', true);
             $start_date = !empty($start_date) && strtotime($start_date) ? $start_date : $post->post_date;
             $end_date = get_post_meta($campaign_id, '_nf_duration_end', true);
+            $end_method = get_post_meta($campaign_id, 'wpneo_campaign_end_method', true);
+            $goal = (float) get_post_meta($campaign_id, '_nf_funding_goal', true);
+            $is_ended = $status === CampaignStatus::COMPLETED || $this->has_ended($campaign_id, $end_method, $goal, $end_date);
+
+            if ($end_method === 'never_end') {
+                $end_date = null;
+            }
 
             $campaign = [
                 'id'                         => $campaign_id,
@@ -193,10 +229,10 @@ class CampaignMigrationService
                 'status'                     => $status,
                 'has_goal'                   => true,
                 'goal_type'                  => GoalType::RAISED_AMOUNT,
-                'goal_amount'                => Money::prepare_for_storage(get_post_meta($campaign_id, '_nf_funding_goal', true) ?? 0),
+                'goal_amount'                => Money::prepare_for_storage($goal),
                 'reaching_action'            => ReachingAction::CLOSE,
                 'author_id'                  => $post->post_author,
-                'is_ended'                   => $status === CampaignStatus::COMPLETED,
+                'is_ended'                   => $is_ended,
             ];
 
             if (growfund_app()->is_donation_mode()) {
@@ -239,12 +275,15 @@ class CampaignMigrationService
 
                 if (!empty($reward_items) && is_array($reward_items) && count($reward_items) > 0) {
                     $campaign['rewards'] = array_map(function ($reward) {
+                        $limit = (int) ($reward['wpneo_rewards_item_limit'] ?? 0);
+
                         return [
                             'amount' => (int) round(((float) $reward['wpneo_rewards_pladge_amount']) * 100, 0),
                             'image' => $reward['wpneo_rewards_image_field'],
                             'description' => $reward['wpneo_rewards_description'],
-                            'quantity_type' => QuantityType::UNLIMITED,
-                            'quantity' => $reward['wpneo_rewards_item_limit'] ?? 1,
+                            'quantity_type' => $limit > 0 ? QuantityType::LIMITED : QuantityType::UNLIMITED,
+                            'quantity_limit' => $limit > 0 ? $limit : null,
+                            'quantity' => $limit > 0 ? $limit : 1,
                             'time_limit_type' => TimeLimitType::NO_LIMIT,
                             'reward_type' => RewardType::PHYSICAL_GOODS,
                             'estimated_delivery_date' => $this->get_first_date_by_month_year($reward['wpneo_rewards_endmonth'], $reward['wpneo_rewards_endyear']),
@@ -267,6 +306,30 @@ class CampaignMigrationService
         }
 
         return $campaigns;
+    }
+
+    /**
+     * The same rule WP Crowdfunding uses to close a campaign: the goal is reached, or the end date has passed.
+     * Campaigns that never end, or have no end method, stay open.
+     */
+    protected function has_ended($campaign_id, $end_method, $goal, $end_date)
+    {
+        if (!in_array($end_method, ['target_goal', 'target_date', 'target_goal_and_date'], true)) {
+            return false;
+        }
+
+        if ($goal > 0 && function_exists('wpcf_function') && (float) wpcf_function()->get_total_fund($campaign_id) >= $goal) {
+            return true;
+        }
+
+        if ($end_method === 'target_goal' || empty($end_date)) {
+            return false;
+        }
+
+        $end = strtotime($end_date);
+
+        // The end date is inclusive.
+        return $end && ($end + DAY_IN_SECONDS - 1) < time();
     }
 
     protected function get_campaign_status($post_status) {
@@ -360,8 +423,7 @@ class CampaignMigrationService
 
     protected function insert_rewards($campaign_id, $author_id, $rewards)
     {
-        QueryBuilder::begin_transaction();
-
+        // Runs inside migrate_campaign()'s transaction.
         try {
             $posts = Arr::make($rewards)->map(function ($reward, $key) use ($campaign_id, $author_id) {
                 return [
@@ -402,7 +464,7 @@ class CampaignMigrationService
                 ];
 
                 foreach ($reward as $meta_key => $meta_value) {
-                    if (in_array($meta_key, ['description', 'image'], true)) {
+                    if (in_array($meta_key, ['description', 'image', 'quantity'], true)) {
                         continue;
                     }
 
@@ -419,17 +481,14 @@ class CampaignMigrationService
                     'meta_value' => maybe_serialize([ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
                         [
                             'id' => $first_item_id + $key,
-                            'quantity' => $reward['quantity']
+                            'quantity' => 1
                         ]
                     ])
                 ];
             }
 
             QueryBuilder::query()->table('postmeta')->insert($metas);
-            QueryBuilder::commit();
         } catch (Exception $e) {
-            QueryBuilder::rollback();
-
             throw $e;
         }
     }
@@ -552,7 +611,7 @@ class CampaignMigrationService
     {
         $table = QueryBuilder::prefix('posts');
 
-        QueryBuilder::raw("UPDATE {$table} SET guid = CONCAT(:home_url, '/?p=', ID)", [
+        QueryBuilder::raw("UPDATE {$table} SET guid = CONCAT(:home_url, '/?p=', ID) WHERE guid = ''", [
             'home_url' => get_home_url()
         ]);
     }

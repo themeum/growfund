@@ -26,7 +26,7 @@ function prepareActionOptions({ donation, isAdmin }: { donation: Donation; isAdm
       value: 'cancel',
       icon: <X />,
       proceed: () => {
-        if (['completed', 'cancelled'].includes(donation.status)) {
+        if (['draft', 'completed', 'cancelled'].includes(donation.status)) {
           return false;
         }
         return true;
@@ -36,7 +36,7 @@ function prepareActionOptions({ donation, isAdmin }: { donation: Donation; isAdm
       label: '---',
       value: 'separator',
       proceed: () => {
-        if (['completed', 'cancelled'].includes(donation.status)) {
+        if (['draft', 'completed', 'cancelled'].includes(donation.status)) {
           return false;
         }
         return true;
@@ -58,6 +58,10 @@ function prepareActionOptions({ donation, isAdmin }: { donation: Donation; isAdm
 
 function getActionHeaderText() {
   return new Map<MessageKey, { label: string; variant: ActionVariant }>([
+    [
+      'draft',
+      { label: __('Draft: payment not confirmed by the gateway', 'growfund'), variant: 'in-progress' },
+    ],
     ['created', { label: __('Donation Created', 'growfund'), variant: 'success' }],
     ['completed', { label: __('Donation Successful', 'growfund'), variant: 'completed' }],
     ['in-progress', { label: __('In Progress', 'growfund'), variant: 'in-progress' }],
@@ -67,7 +71,7 @@ function getActionHeaderText() {
 }
 
 function prepareMessageKey(donation: Donation): MessageKey | null {
-  const allowed: Donation['status'][] = ['pending', 'completed', 'failed', 'cancelled'];
+  const allowed: Donation['status'][] = ['draft', 'pending', 'completed', 'failed', 'cancelled'];
   if (!allowed.includes(donation.status)) {
     return null;
   }

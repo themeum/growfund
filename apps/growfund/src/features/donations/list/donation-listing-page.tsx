@@ -412,6 +412,7 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
         cell: (props) => {
           const variants = new Map<DonationStatus, BadgeProps['variant']>([
             ['completed', 'primary'],
+            ['draft', 'outline'],
             ['pending', 'secondary'],
             ['failed', 'destructive'],
             ['cancelled', 'destructive'],
@@ -419,6 +420,7 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
           ]);
           const statusTexts = new Map<DonationStatus, string>([
             ['completed', __('Completed', 'growfund')],
+            ['draft', __('Draft', 'growfund')],
             ['pending', __('Pending', 'growfund')],
             ['failed', __('Failed', 'growfund')],
             ['cancelled', __('Cancelled', 'growfund')],
@@ -456,7 +458,7 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
                   })
                   .map((action) => ({
                     ...action,
-                    disabled: action.value === 'trash' && status !== 'pending',
+                    disabled: action.value === 'trash' && !['pending', 'draft'].includes(status),
                   }))}
                 onOptionSelect={(action) => {
                   handleActionSelect(action, donationId);
@@ -625,6 +627,7 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
                             name="status"
                             placeholder={__('All Statuses', 'growfund')}
                             options={[
+                              { value: 'draft', label: __('Draft', 'growfund') },
                               { value: 'pending', label: __('Pending', 'growfund') },
                               { value: 'completed', label: __('Completed', 'growfund') },
                               { value: 'cancelled', label: __('Cancelled', 'growfund') },

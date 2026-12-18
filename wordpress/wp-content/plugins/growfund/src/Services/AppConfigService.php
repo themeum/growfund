@@ -38,6 +38,10 @@ class AppConfigService
         }
 
         if (isset($config[AppConfigKeys::PAYMENT])) {
+            if (is_array($config[AppConfigKeys::PAYMENT]) && isset($config[AppConfigKeys::PAYMENT]['currency'])) {
+                $config[AppConfigKeys::PAYMENT]['currency'] = growfund_html_utf8_decode($config[AppConfigKeys::PAYMENT]['currency']);
+            }
+
             $new_payment_data = array_merge(
                 $config[AppConfigKeys::PAYMENT],
                 [

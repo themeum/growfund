@@ -53,14 +53,34 @@ class RegisterCustomBlockTemplates extends BaseHook
         if (!$template_name) {
             return $templates;
         }
-        
-        if (!empty($query['slug__in']) && !in_array($slug, (array) $query['slug__in'], true)) {
-            return $templates;
-        }
 
-        foreach ($templates as $existing) {
-            if (isset($existing->slug) && $existing->slug === $slug) {
+        $is_site_route = SiteRouter::is_valid_route();
+        $slug_in       = !empty($query['slug__in']) ? array_values((array) $query['slug__in']) : [];
+        
+        if ($is_site_route) {
+            /**
+             * Custom routes have no slug in the core template hierarchy, so the
+             * resolver never asks for "growfund-page-*". Core's resolve_block_template()
+             * sorts results with $slug_priorities[$template->slug], which raises
+             * "Undefined array key" for any slug outside slug__in. Take the highest
+             * priority requested slug instead and replace the theme's template for it,
+             * so ours is resolved first.
+             */
+            if (!empty($slug_in)) {
+                $slug      = $slug_in[0];
+                $templates = array_values(array_filter($templates, static function ($existing) use ($slug) {
+                    return !isset($existing->slug) || $existing->slug !== $slug;
+                }));
+            }
+        } else {
+            if (!empty($slug_in) && !in_array($slug, $slug_in, true)) {
                 return $templates;
+            }
+
+            foreach ($templates as $existing) {
+                if (isset($existing->slug) && $existing->slug === $slug) {
+                    return $templates;
+                }
             }
         }
 
@@ -87,7 +107,11 @@ class RegisterCustomBlockTemplates extends BaseHook
         $block->content        = $content;
         $block->post_types     = [Campaign::NAME];
 
-        $templates[] = $block;
+        if ($is_site_route) {
+            array_unshift($templates, $block);
+        } else {
+            $templates[] = $block;
+        }
 
         return $templates;
     }

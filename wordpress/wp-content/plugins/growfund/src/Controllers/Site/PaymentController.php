@@ -4,9 +4,11 @@ namespace Growfund\Controllers\Site;
 
 defined( 'ABSPATH' ) || exit;
 
+use Growfund\Constants\Status\PaymentStatus;
 use Growfund\Contracts\Request;
 use Growfund\Services\DonationService;
 use Growfund\Services\PledgeService;
+use Growfund\Supports\UserMeta;
 
 class PaymentController
 {
@@ -52,9 +54,21 @@ class PaymentController
 				} else {
 					$pledge = $this->pledge_service->get_by_transaction_id($response->previous_transaction_id);
 					$uid = $pledge->uid;
-					$this->pledge_service->partial_update($pledge->id, [
-						'transaction_id' => $response->transaction_id ?? null
-					]);
+					$data = ['transaction_id' => $response->transaction_id ?? null];
+
+					// The payment method was just saved, so the draft pledge is confirmed here. This does not
+					// wait for the gateway webhook, which can arrive before the new transaction id is stored.
+					$is_confirmed = $this->pledge_service->confirm_draft((int) $pledge->id, array_merge($data, [
+						'payment_status' => PaymentStatus::UNPAID,
+					]));
+
+					if (!$is_confirmed) {
+						$this->pledge_service->partial_update($pledge->id, $data);
+					}
+
+					if (!empty($response->customer_id) && !empty($pledge->backer->id)) {
+						UserMeta::update($pledge->backer->id, $request->get_string('payment_method') . '_customer_id', $response->customer_id);
+					}
 				}
                 growfund_flash_set_message('contribution_confirmed', ['uid' => $uid]);
 			}

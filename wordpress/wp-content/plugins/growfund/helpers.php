@@ -1367,3 +1367,18 @@ if (!function_exists('growfund_is_plugin_activated')) {
         return file_exists($plugin_path) && is_plugin_active($plugin_file);
     }
 }
+
+if (!function_exists('growfund_html_utf8_decode')) {
+    /**
+     * Decode string to html entity utf8 format
+     * 
+     * @param string $value
+     * 
+     * @return string
+     * 
+     * @since 1.1.3
+     */
+    function growfund_html_utf8_decode($value) {
+        return html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+}

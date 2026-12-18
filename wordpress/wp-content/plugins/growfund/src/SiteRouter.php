@@ -97,6 +97,11 @@ class SiteRouter
         $this->regex = [];
     }
 
+    public static function get_method()
+    {
+        return wp_unslash(growfund_input_server('REQUEST_METHOD', ''));
+    }
+
     /**
      * Bootstrap the router.
      *
@@ -108,6 +113,19 @@ class SiteRouter
         add_filter('query_vars', [static::class, 'add_query_var']);
 
         if (growfund_is_block_theme()) {
+            /**
+             * Block themes resolve routes through the growfund/site-page block,
+             * which only lives in templates injected for GET requests. Non-GET
+             * handlers (login, register, checkout...) only redirect and exit,
+             * so dispatch them early on template_redirect instead. HEAD is
+             * left to the block path, as no route is registered for it.
+             */
+            add_action('template_redirect', function () {
+                if (!in_array(strtoupper(static::get_method()), ['GET', 'HEAD'], true)) {
+                    static::resolve();
+                }
+            });
+
 			add_action('init', function() {
                 register_block_type('growfund/site-page', [
                     'render_callback' => [static::class, 'resolve'],
@@ -200,8 +218,7 @@ class SiteRouter
             return null;
         }
 
-        $request_method = wp_unslash(growfund_input_server('REQUEST_METHOD', ''));
-        $route = static::find_route($request_method, $query);
+        $route = static::find_route($query);
 
         if (empty($route)) {
             return null;
@@ -234,8 +251,7 @@ class SiteRouter
             return false;
         }
 
-        $request_method = wp_unslash(growfund_input_server('REQUEST_METHOD', ''));
-        $route = static::find_route($request_method, $query);
+        $route = static::find_route($query);
 
         if (empty($route)) {
             return false;
@@ -255,8 +271,7 @@ class SiteRouter
             return;
         }
 
-        $request_method = wp_unslash(growfund_input_server('REQUEST_METHOD', ''));
-        $route = static::find_route($request_method, $query);
+        $route = static::find_route($query);
 
         if (empty($route)) {
             wp_die('Route not found.');
@@ -302,7 +317,7 @@ class SiteRouter
 
         array_unshift($params, $request);
 
-        $request_method = wp_unslash(growfund_input_server('REQUEST_METHOD', ''));
+        $request_method = static::get_method();
 
         try {
             if ($request_method === $route->method) {
@@ -516,10 +531,12 @@ class SiteRouter
     }
 
     /**
-     * Find a route by method and pattern key.
+     * Find a route by pattern key.
+     * @param string $key
      */
-    protected static function find_route($method, $key)
+    protected static function find_route($key)
     {
+        $method = static::get_method();
         $pattern = static::key_to_pattern($key);
 
         foreach (static::$routes as $route) {
@@ -533,6 +550,7 @@ class SiteRouter
 
     /**
      * Attach a name to the route.
+     * @param string $name
      */
     public function name($name)
     {

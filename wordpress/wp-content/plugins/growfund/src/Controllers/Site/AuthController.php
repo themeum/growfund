@@ -76,7 +76,7 @@ class AuthController
         $validator = Validator::make($raw_data, LoginDTO::validation_rules());
 
         if ($validator->is_failed()) {
-            growfund_flash_set_message('login_form_old', $raw_data);
+            growfund_flash_set_message('login_form_old', $this->without_passwords($raw_data));
             growfund_flash_set_message('login_form_errors', $validator->get_errors());
             growfund_redirect(growfund_login_url());
             return;
@@ -89,20 +89,21 @@ class AuthController
         try {
 			$redirect_url = $this->auth_service->login($login_dto);
         } catch (ValidationException $error) {
-            growfund_flash_set_message('login_form_old', $raw_data);
+            growfund_flash_set_message('login_form_old', $this->without_passwords($raw_data));
             growfund_flash_set_message('login_form_errors', $error->get_errors());
             growfund_redirect(growfund_login_url());
             return;
         } catch (Exception $error) {
-            growfund_flash_set_message('login_form_old', $raw_data);
+            growfund_flash_set_message('login_form_old', $this->without_passwords($raw_data));
 			growfund_flash_set_message('login_error', $error->getMessage());
             growfund_redirect(growfund_login_url());
             return;
         }
         
-        $redirect_to = $request->get_string('redirect_to');
+        // Only addresses on this site: a link with someone else's address in it must not send a visitor there after login.
+        $redirect_to = wp_validate_redirect($request->get_string('redirect_to'), '');
 
-        if (!empty($redirect_to) && growfund_is_valid_url($redirect_to)) {
+        if (!empty($redirect_to)) {
             growfund_redirect($redirect_to);
         }
 
@@ -151,7 +152,7 @@ class AuthController
         $validator = Validator::make($raw_data, RegisterDTO::validation_rules());
 
         if ($validator->is_failed()) {
-            growfund_flash_set_message('registration_form_old', $raw_data);
+            growfund_flash_set_message('registration_form_old', $this->without_passwords($raw_data));
             growfund_flash_set_message('registration_form_errors', $validator->get_errors());
             Url::redirect_back();
             return;
@@ -164,12 +165,12 @@ class AuthController
         try {
 			$is_registered = $this->auth_service->register($register_dto);
         } catch (ValidationException $validator) {
-            growfund_flash_set_message('registration_form_old', $raw_data);
+            growfund_flash_set_message('registration_form_old', $this->without_passwords($raw_data));
 			growfund_flash_set_message('registration_form_errors', $validator->get_errors());
             Url::redirect_back();
             return;
         } catch (Exception $e) {
-            growfund_flash_set_message('registration_form_old', $raw_data);
+            growfund_flash_set_message('registration_form_old', $this->without_passwords($raw_data));
             growfund_flash_set_message('registration_error', $e->getMessage());
             Url::redirect_back();
             return;
@@ -181,7 +182,7 @@ class AuthController
             return;
         }
 
-        growfund_flash_set_message('registration_form_old', $raw_data);
+        growfund_flash_set_message('registration_form_old', $this->without_passwords($raw_data));
         growfund_flash_set_message('registration_error', esc_html__('Registration failed!', 'growfund'));
         Url::redirect_back();
     }
@@ -363,5 +364,17 @@ class AuthController
 			'key' => $raw_data['key'],
 			'login' => urlencode($raw_data['login'])
 		]));
+    }
+
+    /**
+     * Form values worth showing again after a failed attempt. Passwords are never kept, since the
+     * flash message travels in a cookie.
+     *
+     * @param array $data
+     * @return array
+     */
+    protected function without_passwords(array $data)
+    {
+        return array_diff_key($data, array_flip(['password', 'password_confirmation']));
     }
 }

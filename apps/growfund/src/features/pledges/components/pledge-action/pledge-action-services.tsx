@@ -83,7 +83,7 @@ function prepareActionOptions({ pledge, isAdmin }: { pledge: Pledge; isAdmin: bo
       value: 'cancel',
       icon: <X />,
       proceed: () => {
-        if (['completed', 'cancelled', 'backed'].includes(pledge.status)) {
+        if (['draft', 'completed', 'cancelled', 'backed'].includes(pledge.status)) {
           return false;
         }
         return true;
@@ -93,7 +93,7 @@ function prepareActionOptions({ pledge, isAdmin }: { pledge: Pledge; isAdmin: bo
       label: '---',
       value: 'separator',
       proceed: () => {
-        if (pledge.status !== 'completed' && pledge.status !== 'cancelled') {
+        if (!['draft', 'completed', 'cancelled'].includes(pledge.status)) {
           return true;
         }
         return false;
@@ -115,6 +115,10 @@ function prepareActionOptions({ pledge, isAdmin }: { pledge: Pledge; isAdmin: bo
 
 function getActionHeaderText() {
   return new Map<MessageKey, { label: string; variant: ActionVariant }>([
+    [
+      'draft',
+      { label: __('Draft: payment not confirmed by the gateway', 'growfund'), variant: 'in-progress' },
+    ],
     ['created', { label: __('Pledge Created', 'growfund'), variant: 'success' }],
     ['completed', { label: __('Commitment Fulfilled ', 'growfund'), variant: 'completed' }],
     ['in-progress', { label: __('In Progress', 'growfund'), variant: 'in-progress' }],
@@ -126,6 +130,7 @@ function getActionHeaderText() {
 
 function prepareMessageKey(pledge: Pledge): MessageKey | null {
   const allowed: Pledge['status'][] = [
+    'draft',
     'pending',
     'completed',
     'backed',

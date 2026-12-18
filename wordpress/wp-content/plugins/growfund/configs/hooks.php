@@ -36,6 +36,8 @@ use Growfund\Hooks\Actions\VerifyEmail;
 use Growfund\Hooks\Actions\RestrictUserFromLogin;
 use Growfund\Hooks\Actions\RolesInit;
 use Growfund\Hooks\Actions\ShowAdminNotice;
+use Growfund\Hooks\Actions\RedirectLegacyCrowdfunding;
+use Growfund\Hooks\Actions\LegacyCrowdfundingShortcodes;
 use Growfund\Hooks\Actions\UpdateUserByAdmin;
 use Growfund\Hooks\Actions\Woocommerce\AddToCartValidation;
 use Growfund\Hooks\Actions\Woocommerce\BeforeCalculateTotal;
@@ -64,6 +66,7 @@ use Growfund\Hooks\Filters\Woocommerce\BlockCustomCheckoutFields;
 use Growfund\Hooks\Filters\Woocommerce\ClassicCustomCheckoutFields;
 use Growfund\Hooks\Filters\Woocommerce\CustomSuccessPage;
 use Growfund\Hooks\Filters\Woocommerce\DisableCoupon;
+use Growfund\Hooks\Filters\Woocommerce\MakeGrowfundProductPurchasable;
 use Growfund\Hooks\Filters\Woocommerce\RemoveGrowfundProductQuantityField;
 use Growfund\Hooks\Filters\Woocommerce\RemoveTaxFromGrowfundProduct;
 use Growfund\Hooks\Scheduler\ChargeBackersScheduler;
@@ -93,6 +96,8 @@ return [
         ClearFlashMessage::class,
         AuthRedirect::class,
         ShowAdminNotice::class,
+        RedirectLegacyCrowdfunding::class,
+        LegacyCrowdfundingShortcodes::class,
         RegisterCampaignBlocks::class,
         RegisterAjaxRouter::class,
         OnboardingCompleted::class,
@@ -143,6 +148,7 @@ return [
         RemoveTaxFromGrowfundProduct::class,
         DisableCoupon::class,
         BlockCustomCheckoutFields::class,
+        MakeGrowfundProductPurchasable::class,
     ],
     'schedulers' => [
         ChargeBackersScheduler::class,

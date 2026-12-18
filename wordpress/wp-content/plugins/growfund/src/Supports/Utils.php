@@ -93,6 +93,19 @@ class Utils
     }
 
     /**
+     * Returns the URL a gateway sends the backer to when the payment is cancelled.
+     * The confirm route shows the failed message and redirects to the campaign.
+     *
+     * @param string $payment_method
+     * @param int $campaign_id
+     * @return string
+     */
+    public static function get_payment_cancel_url($payment_method, $campaign_id)
+    {
+        return site_url('payment/confirm/?payment_method=' . $payment_method . '&campaign_id=' . $campaign_id . '&failed=1');
+    }
+
+    /**
      * Returns the checkout URL for a campaign.
      * First tries to get from settings, then falls back to default pattern.
      *
@@ -266,6 +279,11 @@ class Utils
     public static function is_migration_available_from_crowdfunding()
     {
         if (!is_plugin_active('wp-crowdfunding/wp-crowdfunding.php') || !growfund_user()->is_admin()) {
+            return false;
+        }
+
+        // WP Crowdfunding ships its own migration and screens, so do not offer a second one.
+        if (class_exists('WPCF\\Growfund_Migration\\Loader')) {
             return false;
         }
 

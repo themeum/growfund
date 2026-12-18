@@ -114,7 +114,7 @@ class Woocommerce
     }
 
     /**
-     * @return int
+     * @return WC_Product_Simple|\WC_Product
      * @throws Exception
      */
     public static function create_growfund_product()
@@ -146,7 +146,7 @@ class Woocommerce
 
         if (static::$product_id) {
             Option::update(OptionKeys::WC_PRODUCT_ID, static::$product_id);
-            return static::$product_id;
+            return $product;
         }
 
         throw new Exception(esc_html__('Failed to create Growfund product in WooCommerce.', 'growfund'));
@@ -165,11 +165,14 @@ class Woocommerce
 
         static::empty_cart();
 
-        $product_id = static::get_growfund_product_id();
+        $product = static::get_growfund_product();
 
-        if (empty($product_id)) {
-            $product_id = static::create_growfund_product();
-            static::$product_id = $product_id;
+        if (empty($product)) {
+            $product = static::create_growfund_product();
+
+            if (empty($product)) {
+                return false;
+            }
         }
 
         $quantity = 1;
@@ -180,7 +183,7 @@ class Woocommerce
         ];
 
         $is_added = WC()->cart->add_to_cart(
-            $product_id,
+            $product->get_id(),
             $quantity,
             $variation_id,
             $variation,
@@ -243,7 +246,7 @@ class Woocommerce
 
         list($country_code) = explode(':', Option::get('woocommerce_default_country', 'US'));
         $currency_code = get_woocommerce_currency();
-		$currency_symbol = get_woocommerce_currency_symbol($currency_code);
+		$currency_symbol = growfund_html_utf8_decode(get_woocommerce_currency_symbol($currency_code));
         $currency_position = Option::get('woocommerce_currency_pos', 'left');
 
         return [
@@ -417,12 +420,8 @@ class Woocommerce
             return false;
         }
 
-        if (is_int($product)) {
-            $product = function_exists('wc_get_product') ? wc_get_product($product) : null;
-
-            if (empty($product)) {
-				return false;
-			}
+        if (is_numeric($product)) {
+            return $product === static::get_growfund_product_id();
         }
         
         return $product->get_id() === static::get_growfund_product_id();

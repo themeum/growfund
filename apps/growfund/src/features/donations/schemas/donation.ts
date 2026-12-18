@@ -8,6 +8,7 @@ import { AddressSchema } from '@/schemas/address';
 import { isDefined } from '@/utils';
 
 const DonationStatusSchema = z.enum([
+  'draft',
   'pending',
   'completed',
   'failed',

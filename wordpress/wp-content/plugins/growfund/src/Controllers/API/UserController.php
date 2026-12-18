@@ -11,6 +11,7 @@ use Growfund\DTO\Backer\UpdateBackerNotificationsDTO;
 use Growfund\DTO\Donor\UpdateDonorNotificationsDTO;
 use Growfund\DTO\Fundraiser\UpdateFundraiserNotificationsDTO;
 use Growfund\DTO\User\UpdatePasswordDTO;
+use Growfund\Exceptions\AuthorizationException;
 use Growfund\Exceptions\ValidationException;
 use Growfund\Http\Request;
 use Growfund\Http\Response;
@@ -132,6 +133,12 @@ class UserController
     public function update_notifications(Request $request)
     {
         $id = $request->get_int('id');
+
+        // Your own notification settings, or any user's if you are an administrator.
+        if ($id !== growfund_user()->get_id() && !growfund_user()->is_admin()) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
+        }
+
         $data = $request->all();
         $user = growfund_user($id);
 
