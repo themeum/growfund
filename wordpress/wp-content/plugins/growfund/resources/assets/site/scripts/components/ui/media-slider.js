@@ -7,7 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const prevBtn = document.querySelector(
     '.growfund-media-slider-btn.growfund-media-slider-btn-prev',
   );
-  const thumbs = document.querySelectorAll('.growfund-media-slider-thumb');
+  // Dots and thumbnails both point at slides, each list in slide order.
+  const pickers = [
+    ...document.querySelectorAll('.growfund-media-slider-thumb, .growfund-media-slider-dot'),
+  ].reduce((lists, el) => {
+    const key = el.classList.contains('growfund-media-slider-dot') ? 0 : 1;
+    lists[key].push(el);
+    return lists;
+  }, [[], []]);
 
   if (!container || slides.length === 0) return;
 
@@ -16,31 +23,24 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateSlide() {
     container.style.transform = `translateX(-${index * 100}%)`;
 
-    prevBtn?.classList.remove('hidden');
-    nextBtn?.classList.remove('hidden');
-
     slides.forEach((slide, i, slides) => {
       slide.classList.toggle('growfund-media-slider-item-active-item', i === index);
 
       if (index === 0) {
         prevBtn?.setAttribute('disabled', 'disabled');
-        prevBtn?.classList.add('hidden');
       } else {
         prevBtn?.removeAttribute('disabled');
-        prevBtn?.classList.remove('hidden');
       }
 
       if (index === slides.length - 1) {
         nextBtn?.setAttribute('disabled', 'disabled');
-        nextBtn?.classList.add('hidden');
       } else {
         nextBtn?.removeAttribute('disabled');
-        nextBtn?.classList.remove('hidden');
       }
     });
 
-    thumbs.forEach((thumb, i) => {
-      thumb.classList.toggle('active', i === index);
+    pickers.forEach((list) => {
+      list.forEach((el, i) => el.classList.toggle('active', i === index));
     });
 
     const videoContainers = document.querySelectorAll('[data-video-container]');
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const videoId = videoContainer.getAttribute('data-video-container');
       if (videoId) {
         const video = document.getElementById(videoId);
-        if (video && !video.paused) {
+        if (video && typeof video.pause === 'function' && !video.paused) {
           video.pause();
         }
       }
@@ -65,10 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSlide();
   });
 
-  thumbs.forEach((thumb, i) => {
-    thumb.addEventListener('click', () => {
-      index = i;
-      updateSlide();
+  pickers.forEach((list) => {
+    list.forEach((el, i) => {
+      el.addEventListener('click', () => {
+        index = i;
+        updateSlide();
+      });
     });
   });
 
