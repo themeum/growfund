@@ -1,158 +1,148 @@
-.growfund-campaign-pledge-modal-btn-wrapper {
+/* The "Back this campaign" pop-up: one list to choose from, one button under it. */
+#growfund_pledge_modal .growfund-modal-content {
+  width: min(640px, calc(100vw - 32px));
+  padding: 0;
+  overflow: hidden;
+  background: var(--growfund-bg-surface);
+  border-radius: 16px;
+}
+#growfund_pledge_modal .growfund-modal-header {
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-5);
+}
+#growfund_pledge_modal .growfund-modal-body {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 47px;
-  width: 100%;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
 }
-
-.growfund-campaign-pledge-modal-btn {
-  flex: 1 1 39%;
-  background-color: var(--growfund-bg-fill-brand);
-  margin-top: auto;
-  color: var(--growfund-text-surface);
-  width: 100%;
-  height: 100%;
-  padding: var(--growfund-spacing-3) 0;
-  border-radius: var(--growfund-radius-md);
-  font-weight: var(--growfund-font-weight-medium);
-  font-size: var(--growfund-font-size-md);
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--growfund-spacing-1);
-  text-align: center;
-  justify-content: center;
-  line-height: 20px;
-}
-
-.growfund-campaign-pledge-modal-btn:hover {
-  background-color: var(--growfund-bg-brand-hover);
-}
-.growfund-campaign-pledge-modal {
-  padding: var(--growfund-spacing-4);
-  border-radius: var(--growfund-radius-xl);
-  min-width: 787px;
-  max-width: 787px;
-}
-.growfund-campaign-pledge-modal-reward-section-title {
-  font-weight: var(--growfund-font-weight-semibold);
-  font-size: var(--growfund-font-size-lg);
-  line-height: 20px;
-  color: var(--growfund-text-primary);
-}
-.growfund-campaign-pledge-form {
-  margin-bottom: var(--growfund-spacing-5);
+.growfund-pledge-choose {
   display: flex;
   flex-direction: column;
-  background-color: var(--growfund-bg-surface);
-  padding: var(--growfund-spacing-4);
-  border-radius: var(--growfund-radius-lg);
-  gap: var(--growfund-spacing-4);
+  width: 100%;
+  min-height: 0;
+  margin: 0;
 }
-.growfund-campaign-pledge-modal-form {
-  max-width: 737px;
-}
-.growfund-campaign-pledge-modal-form-wrapper {
-  align-items: end;
+.growfund-pledge-choose-list {
   display: flex;
-  gap: var(--growfund-spacing-4);
-  margin-bottom: var(--growfund-spacing-5);
-}
-.growfund-campaign-pledge-modal-form-title {
-  font-weight: var(--growfund-font-weight-semibold);
-  font-size: var(--growfund-font-size-xl);
-  line-height: 24px;
-  color: var(--growfund-text-primary);
-}
-.growfund-campaign-pledge-modal-rewards-collection {
-  display: flex;
-  gap: var(--growfund-spacing-4);
   flex-direction: column;
-  max-width: 787px;
+  gap: var(--growfund-spacing-3);
+  overflow-y: auto;
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-5);
 }
-.growfund-campaign-pledge-modal-reward-card {
+.growfund-pledge-option {
+  position: relative;
   display: flex;
+  flex: none;
   align-items: flex-start;
   gap: var(--growfund-spacing-4);
-  background-color: var(--growfund-bg-surface);
-  border-radius: var(--growfund-radius-md);
-  flex: 1;
-  padding: var(--growfund-spacing-4);
+  margin: 0;
+  padding: var(--growfund-spacing-4) 48px var(--growfund-spacing-4) var(--growfund-spacing-4);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
 }
-.growfund-campaign-pledge-modal-reward-card-image-wrapper {
+.growfund-pledge-option > input[type="radio"] {
+  position: absolute;
+  top: var(--growfund-spacing-4);
+  right: var(--growfund-spacing-4);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: hsla(var(--growfund-brand-bg, 145, 47%, 37%, 1));
+}
+.growfund-pledge-option:has(> input:checked) {
+  border-color: hsla(var(--growfund-brand-bg, 145, 47%, 37%, 1));
+  box-shadow: 0 0 0 1px hsla(var(--growfund-brand-bg, 145, 47%, 37%, 1));
+}
+.growfund-pledge-option:has(> input:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+.growfund-pledge-option img {
+  flex: none;
+  width: 112px;
+  height: 84px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.growfund-pledge-option-text {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: stretch;
-  gap: var(--growfund-spacing-3);
-  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--growfund-font-size-sm);
+  line-height: 1.5;
+  color: var(--growfund-text-secondary);
+}
+.growfund-pledge-option-text strong {
+  font-size: var(--growfund-font-size-xl);
+  font-weight: var(--growfund-font-weight-semibold);
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-pledge-option-text b {
+  font-size: var(--growfund-font-size-lg);
+  font-weight: var(--growfund-font-weight-semibold);
+  color: var(--growfund-text-primary);
+}
+.growfund-pledge-option-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.growfund-pledge-option-items em {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--growfund-bg-surface-secondary);
+  color: var(--growfund-text-primary);
+  font-style: normal;
+}
+.growfund-pledge-option-text small {
+  margin-top: 4px;
+  font-size: var(--growfund-font-size-xs, 12px);
+}
+.growfund-pledge-option input.growfund-pledge-option-amount {
   width: 100%;
+  max-width: 220px;
+  height: 44px;
+  margin-top: var(--growfund-spacing-2);
+  padding: 0 12px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 8px;
+  font-size: 16px; /* anything smaller and iPhones zoom in on focus */
 }
-.growfund-campaign-pledge-modal-reward-card-image {
-  flex: 1;
+.growfund-pledge-option input.growfund-pledge-option-amount:disabled {
+  display: none;
+}
+.growfund-pledge-choose-foot {
+  flex: none;
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-5);
+  border-top: 1px solid var(--growfund-border-border);
+}
+.growfund-pledge-choose-foot button {
   width: 100%;
-  aspect-ratio: var(--growfund-aspect-ratio-1-17);
-  border-radius: var(--growfund-radius-sm);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-.growfund-campaign-pledge-modal-reward-card-image img {
-  height: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
-  .growfund-campaign-pledge-modal {
-    max-width: 700px;
-    min-width: 650px;
-    padding: var(--growfund-spacing-3);
-    border-radius: var(--growfund-radius-lg);
+@media (max-width: 599px) {
+  #growfund_pledge_modal.is-active {
+    align-items: flex-end;
   }
-}
-
-@media (min-width: 577px) and (max-width: 768px) {
-  .growfund-campaign-pledge-modal {
-    max-width: 700px;
-    min-width: 650px;
-    padding: var(--growfund-spacing-3);
-    border-radius: var(--growfund-radius-lg);
+  #growfund_pledge_modal .growfund-modal-content {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 16px 16px 0 0;
   }
-  .growfund-campaign-pledge-modal-rewards-collection {
-    max-width: 700px;
+  .growfund-pledge-option {
+    gap: var(--growfund-spacing-3);
   }
-  .growfund-campaign-pledge-modal-form {
-    max-width: 700px;
-  }
-  .growfund-campaign-pledge-modal-reward-card {
-    max-width: 700px;
-  }
-
-  .growfund-campaign-pledge-modal-reward-card-image img {
-    max-width: 700px;
-  }
-}
-@media (max-width: 576px) {
-  .growfund-campaign-pledge-modal {
-    max-width: 314px;
-    min-width: auto;
-    padding: var(--growfund-spacing-2);
-    border-radius: var(--growfund-radius-md);
-  }
-
-  .growfund-campaign-pledge-modal-rewards-collection {
-    max-width: 400px;
-  }
-
-  .growfund-campaign-pledge-modal-form {
-    max-width: 400px;
-  }
-
-  .growfund-campaign-pledge-modal-reward-card {
-    max-width: 400px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .growfund-campaign-pledge-modal-reward-card-image img {
-    max-width: 400px;
+  .growfund-pledge-option img {
+    width: 64px;
+    height: 64px;
   }
 }

@@ -172,3 +172,185 @@
   inset: 0;
   opacity: 0.2;
 }
+
+/* Rounded like the cards, with small round arrows that do not cover the picture. */
+.growfund-media-slider-item,
+.growfund-media-slider-container-wrapper {
+  border-radius: 12px;
+}
+
+.growfund-media-slider-btn,
+.growfund-media-slider-btn:hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--growfund-bg-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.growfund-media-slider-btn.growfund-media-slider-btn-prev {
+  justify-content: center;
+  align-items: center;
+  left: var(--growfund-spacing-3);
+}
+
+.growfund-media-slider-btn.growfund-media-slider-btn-next {
+  justify-content: center;
+  align-items: center;
+  right: var(--growfund-spacing-3);
+}
+
+.growfund-media-slider-btn svg path {
+  fill: var(--growfund-text-primary);
+}
+
+.growfund-media-slider-btn:disabled {
+  opacity: 0;
+}
+
+.growfund-media-slider-btn.hidden,
+.growfund-media-slider-btn.growfund-video-play {
+  display: none;
+}
+
+.growfund-media-slider-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--growfund-radius-lg);
+}
+
+.growfund-media-slider-thumb:hover {
+  transform: none;
+  opacity: 0.85;
+}
+
+.growfund-media-slider-thumb.active {
+  border-color: var(--growfund-border-fill-brand);
+}
+
+/* The arrow answers the pointer: green button, white arrow. */
+.growfund-media-slider-btn:not(:disabled):hover,
+.growfund-media-slider-btn:not(:disabled):focus-visible {
+  background: var(--growfund-bg-fill-brand);
+}
+
+.growfund-media-slider-btn:not(:disabled):hover svg path,
+.growfund-media-slider-btn:not(:disabled):focus-visible svg path {
+  fill: var(--growfund-text-surface);
+}
+
+/* A photo that does not fill the frame sits on a soft, blurred copy of itself. */
+.growfund-media-slider-item.has-backdrop {
+  position: relative;
+  isolation: isolate;
+}
+
+.growfund-media-slider-item.has-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: -60px;
+  z-index: -1;
+  background: var(--growfund-slide-image) center / cover no-repeat;
+  filter: blur(40px) brightness(0.7);
+}
+
+.growfund-media-slider-item.has-backdrop .growfund-media-slider-image,
+.growfund-media-slider-item.has-backdrop .growfund-media-slider-image img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dark arrows, so they read on any picture. */
+.growfund-media-slider-btn,
+.growfund-media-slider-btn:not(:disabled):hover,
+.growfund-media-slider-btn:not(:disabled):focus-visible {
+  background: rgba(0, 0, 0, 0.6);
+}
+.growfund-media-slider-btn:not(:disabled):hover,
+.growfund-media-slider-btn:not(:disabled):focus-visible {
+  background: rgba(0, 0, 0, 0.85);
+}
+.growfund-media-slider-btn svg path,
+.growfund-media-slider-btn:not(:disabled):hover svg path,
+.growfund-media-slider-btn:not(:disabled):focus-visible svg path {
+  fill: #fff;
+}
+
+/* The video's thumbnail is the same size as the photos', with a clear play mark over it. */
+.growfund-media-slider-thumb {
+  box-sizing: border-box;
+}
+.growfund-media-slider-video-thumb {
+  background: var(--growfund-bg-black);
+}
+.growfund-media-slider-video-thumb::after {
+  opacity: 0.25;
+  background: #000;
+  pointer-events: none;
+}
+.growfund-media-slider-video-thumb .growfund-video-play-icon {
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+}
+.growfund-media-slider-video-thumb .growfund-video-play-icon svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Arrows sit on the photo; at either end the one that cannot go further stays, greyed out. */
+.growfund-media-slider-btn:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.7);
+}
+.growfund-media-slider-btn:disabled svg path {
+  fill: #a9b1ad;
+}
+
+/* Thumbnails are squares: crop each photo to fill instead of leaving bands. */
+.growfund-media-slider-thumb .growfund-image,
+.growfund-media-slider-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+}
+
+/* More compact: smaller thumbnails, tighter spacing, smaller arrows. */
+.growfund-media-slider-thumbnails {
+  margin-top: var(--growfund-spacing-2);
+  gap: 8px;
+  padding: 4px 2px;
+}
+.growfund-media-slider-thumb {
+  width: 56px;
+  height: 56px;
+}
+.growfund-media-slider-thumb .growfund-video-play-icon,
+.growfund-media-slider-video-thumb .growfund-video-play-icon {
+  width: 22px;
+  height: 22px;
+}
+.growfund-media-slider-video-thumb .growfund-video-play-icon svg {
+  width: 12px;
+  height: 12px;
+}
+.growfund-media-slider-btn,
+.growfund-media-slider-btn:hover {
+  width: 32px;
+  height: 32px;
+}
+.growfund-media-slider-btn svg {
+  width: 14px;
+  height: 12px;
+}

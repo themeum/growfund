@@ -167,6 +167,15 @@
     if (isLoading) return;
     isLoading = true;
 
+    // Placeholders hold the space on the first load; later pages only mark the button.
+    const skeleton = container.querySelector('.growfund-update-skeleton');
+    const errorMessage = container.querySelector('.growfund-update-error');
+    const moreButton = container.querySelector('.growfund-update-load-more');
+    errorMessage?.classList.add('growfund-hidden');
+    if (!currentPage) skeleton?.classList.remove('growfund-hidden');
+    moreButton?.classList.add('is-loading');
+    let loaded = false;
+
     growfundAjaxClient
       .get('growfund_ajax_get_paginated_campaign_post_updates', {
         campaign_id: campaignId,
@@ -174,6 +183,8 @@
       })
       .then((response) => {
         if (response.success && response.data?.data?.results) {
+          loaded = true;
+          skeleton?.classList.add('growfund-hidden');
           const hasData = response.success && response.data?.data?.results?.length > 0;
           if (hasData) {
             if (cardWrapper) cardWrapper.classList.remove('growfund-hidden');
@@ -201,10 +212,15 @@
             }
             if (response.success && response.data?.html) {
               cardWrapper.insertAdjacentHTML('beforeend', response.data.html);
+              // Cards arrive with the server's date; show the visitor's, as the timeline does.
+              cardWrapper.querySelectorAll('.growfund-update-tab-content-date[data-growfund-datetime]').forEach((el) => {
+                el.textContent = growfundGetDateTime(el.dataset.growfundDatetime, false, { month: 'short', day: 'numeric' });
+              });
               generateTimelinePoints();
               cardWrapper.dataset.currentPage = response.data.data.current_page;
             }
-          } else {
+          } else if (currentPage === 0) {
+            // Only an empty first page means the campaign has no updates.
             if (cardWrapper) cardWrapper.classList.add('growfund-hidden');
             if (timelineContainer) {
               timelineContainer.classList.add('growfund-hidden');
@@ -215,13 +231,19 @@
       })
       .finally(() => {
         isLoading = false;
+        skeleton?.classList.add('growfund-hidden');
+        moreButton?.classList.remove('is-loading');
+        if (!loaded) errorMessage?.classList.remove('growfund-hidden');
       });
   }
 
   document.addEventListener('growfund:tab-trigger', function (e) {
     if (e.detail && e.detail.key === 'updates') {
       const list = document.querySelector('.growfund-update-tab-content-card-container');
-      if (list) {
+      const wrapper = list?.querySelector('.growfund-update-tab-content-card-wrapper');
+
+      // Opening the tab again keeps what is already there; "Load more" fetches further pages.
+      if (wrapper && !parseInt(wrapper.dataset.currentPage || 0)) {
         fetchUpdates(list);
       }
     }

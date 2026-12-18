@@ -7,11 +7,17 @@ defined( 'ABSPATH' ) || exit;
 
 
 class CommentFilterDTO {
+    /** Comments shown at first and added by each "Load more". */
+    const PER_PAGE = 10;
+
+    /** The same for the replies under one comment. */
+    const REPLIES_PER_PAGE = 5;
+
     /** @var int */
     public $page = 1;
 
     /** @var int */
-    public $limit = 2;
+    public $limit = self::PER_PAGE;
 
     /** @var int */
     public $parent = 0;

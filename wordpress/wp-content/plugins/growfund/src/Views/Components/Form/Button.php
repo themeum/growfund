@@ -16,6 +16,9 @@ class Button extends View {
     /** @var string */
     public $label;
 
+    /** @var string Accessible name, for a button that shows only an icon */
+    public $aria_label;
+
     /** @var string svg file path */
     public $svg_icon;
 

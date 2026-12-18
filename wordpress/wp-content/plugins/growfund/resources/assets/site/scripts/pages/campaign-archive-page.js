@@ -9,38 +9,49 @@
 
     hasMore = currentList.getAttribute('data-has-more') === 'true' ? true : false;
 
-    function fetchCampaigns(params, reset = false) {
-      if ((!reset && !hasMore) || isLoading) return;
+    const emptyState = document.querySelector('#growfund_archive_page_campaigns_empty');
+    let requestId = 0;
+    let timer = null;
 
+    // A new search or sort replaces whatever is still loading, so the list always matches what was
+    // chosen last. Loading further pages waits its turn.
+    function fetchCampaigns(params, reset = false) {
+      if (!reset && (!hasMore || isLoading)) return;
+
+      if (reset) {
+        clearTimeout(timer);
+        requestId += 1;
+      }
+
+      const id = requestId;
       isLoading = true;
 
-      const debounced = growfundDebounce(function () {
+      timer = setTimeout(function () {
         growfundAjaxClient
           .get('growfund_ajax_get_paginated_campaigns', params)
           .then((response) => {
-            if (response.success && response.data && response.data.html) {
-              page = response.data.data.current_page;
-              hasMore = response.data.data.has_more;
+            if (id !== requestId || !response.success || !response.data) return;
 
-              const temp = document.createElement('div');
-              temp.innerHTML = response.data.html;
+            page = response.data.data.current_page;
+            hasMore = response.data.data.has_more;
 
-              const newList = temp.querySelector('.growfund-ajax-campaign-list');
-              if (!newList) return;
+            const temp = document.createElement('div');
+            temp.innerHTML = response.data.html || '';
 
-              if (reset) {
-                currentList.innerHTML = newList.innerHTML;
-              } else {
-                currentList.insertAdjacentHTML('beforeend', newList.innerHTML);
-              }
+            const newList = temp.querySelector('.growfund-ajax-campaign-list');
+            const html = newList ? newList.innerHTML : '';
+
+            if (reset) {
+              currentList.innerHTML = html;
+              emptyState?.classList.toggle('growfund-hidden', !!currentList.firstElementChild);
+            } else {
+              currentList.insertAdjacentHTML('beforeend', html);
             }
           })
           .finally(() => {
-            isLoading = false;
+            if (id === requestId) isLoading = false;
           });
-      }, 500);
-
-      debounced();
+      }, 400);
     }
 
     document.addEventListener('growfund:filter-campaigns', function (event) {

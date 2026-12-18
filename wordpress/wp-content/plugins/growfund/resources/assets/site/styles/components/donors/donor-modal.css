@@ -63,3 +63,174 @@
 .growfund-donor-modal-wrapper .growfund-infinite-scroll {
   margin: 1rem 0;
 }
+
+/* The pop-up in the same frame as the donation card: white, roomy rows, amounts in a column. */
+.growfund-donor-list-initial {
+  display: none;
+}
+.growfund-donor-modal .growfund-modal-content {
+  width: min(440px, calc(100vw - 32px));
+  padding: var(--growfund-spacing-5);
+  border-radius: 16px;
+  background: var(--growfund-bg-surface);
+}
+.growfund-donor-modal .growfund-modal-body {
+  width: 100%;
+}
+.growfund-donor-modal-wrapper {
+  width: 100%;
+  padding: 0;
+}
+.growfund-donor-modal-summary {
+  margin: var(--growfund-spacing-4) 0 0;
+  color: var(--growfund-text-secondary);
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donor-modal-summary strong {
+  margin-right: 4px;
+  color: var(--growfund-bg-fill-brand);
+  font-size: var(--growfund-font-size-2xl);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donor-modal-actions {
+  gap: 4px;
+  margin-top: var(--growfund-spacing-3);
+  margin-bottom: var(--growfund-spacing-2);
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--growfund-bg-surface-secondary);
+}
+.growfund-donor-modal-actions button {
+  flex: 1;
+  width: auto;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--growfund-text-secondary);
+}
+.growfund-donor-modal-actions button.selected {
+  background: var(--growfund-bg-surface);
+  color: var(--growfund-text-primary);
+  font-weight: var(--growfund-font-weight-semibold);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.growfund-donor-modal-collection {
+  height: min(360px, calc(90vh - 300px));
+  /* The last row fades out, so it reads as "more below" instead of being cut. */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+}
+.growfund-donor-modal .growfund-modal-donor-list {
+  gap: 0;
+}
+.growfund-donor-modal .growfund-donor-list-item {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--growfund-border-secondary);
+}
+.growfund-donor-modal .growfund-donor-list-item-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-3);
+}
+.growfund-donor-modal .growfund-donor-list-icon-container {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--growfund-green-percentage);
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-donor-modal .growfund-donor-list-icon-container svg {
+  width: 18px;
+  height: 18px;
+}
+.growfund-donor-modal .growfund-donor-list-icon-container:has(.growfund-donor-list-initial) svg {
+  display: none;
+}
+.growfund-donor-modal .growfund-donor-list-initial {
+  display: block;
+  font-weight: var(--growfund-font-weight-semibold);
+}
+/* Name over time on the left, the amount on the right. */
+.growfund-donor-modal .growfund-donor-list-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--growfund-spacing-3);
+  flex: 1;
+  min-width: 0;
+}
+.growfund-donor-modal .growfund-donor-list-info-top,
+.growfund-donor-modal .growfund-donor-list-info-bottom {
+  display: contents;
+}
+.growfund-donor-modal .growfund-donor-list-name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+}
+.growfund-donor-modal .growfund-donor-list-time {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: var(--growfund-font-size-sm);
+  color: var(--growfund-text-secondary);
+}
+.growfund-donor-modal .growfund-donor-list-amount {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--growfund-text-primary);
+  font-size: var(--growfund-font-size-lg);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donor-modal .growfund-donor-list-dot {
+  display: none;
+}
+.growfund-donor-modal .growfund-infinite-scroll {
+  margin: var(--growfund-spacing-3) 0;
+}
+.growfund-donor-modal .growfund-donor-modal-donation-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin-top: var(--growfund-spacing-3);
+}
+.growfund-donor-modal .growfund-donor-modal-donation-button::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15.4 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.400-9 12-9 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15.4 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.400-9 12-9 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.growfund-donor-modal .growfund-donor-list-item,
+.growfund-donor-modal .growfund-donor-list-item-wrapper,
+.growfund-donor-modal .growfund-donor-list-details {
+  width: 100%;
+  box-sizing: border-box;
+}
+.growfund-donor-modal .growfund-modal-body {
+  margin-top: var(--growfund-spacing-3);
+}
+.growfund-donor-modal p.growfund-donor-modal-summary {
+  margin: 0;
+}
+/* The line under the title runs from edge to edge of the pop-up. */
+.growfund-donor-modal .growfund-modal-header {
+  margin-inline: calc(-1 * var(--growfund-spacing-5));
+  padding-inline: var(--growfund-spacing-5);
+}
+
+/* Neutral circles here too, to match the card. */
+.growfund-donor-modal .growfund-donor-list-icon-container {
+  background: var(--growfund-bg-surface-secondary);
+  color: var(--growfund-text-primary);
+}

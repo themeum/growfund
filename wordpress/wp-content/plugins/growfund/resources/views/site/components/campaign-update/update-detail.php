@@ -27,12 +27,6 @@ $growfund_author_avatar  = !empty($update_detail->update->created_by_image['url'
         $growfund_updates_button->icon_position = "left";
         growfund_render($growfund_updates_button);
         ?>
-        <span class="growfund-update-detail-update-no">
-            <?php 
-            /* translators: %s: Update id */
-            printf(esc_html__('Update #%s', 'growfund'), esc_html($update_detail->update->id));  
-            ?>
-        </span>
     </div>
 
     <div class="growfund-update-detail-title-wrapper">
@@ -50,11 +44,21 @@ $growfund_author_avatar  = !empty($update_detail->update->created_by_image['url'
                     <span class="growfund-update-detail-author-name" id="growfund_update_detail_author_name">
                         <?php echo esc_html($update_detail->update->created_by_name); ?>
                     </span>
+                    <?php
+                    // The stored value is a role's internal name, so it is shown in words.
+                    $growfund_role_names = [
+                        'growfund_fundraiser' => __('Creator', 'growfund'),
+                        'administrator'       => __('Admin', 'growfund'),
+                    ];
+                    $growfund_role_name = $growfund_role_names[$update_detail->update->created_by_role] ?? '';
+                    ?>
+                    <?php if ($growfund_role_name) : ?>
                     <span class="growfund-update-detail-author-designation" id="growfund_update_detail_author_role">
-                        <?php echo esc_html($update_detail->update->created_by_role); ?>
+                        <?php echo esc_html($growfund_role_name); ?>
                     </span>
+                    <?php endif; ?>
                 </div>
-                <span class="growfund-update-detail-create-date">
+                <span class="growfund-update-detail-create-date" data-growfund-datetime="<?php echo esc_attr($update_detail->update->created_at); ?>">
                     <?php echo esc_html(Date::format($update_detail->update->created_at, DateTimeFormats::HUMAN_READABLE_DATE)); ?>
                 </span>
             </div>
@@ -96,7 +100,8 @@ $growfund_author_avatar  = !empty($update_detail->update->created_by_image['url'
 
     <?php if (!is_user_logged_in()) : ?>
     <div class="growfund-update-detail-login">
-        <?php esc_html_e('Only backers can post comments.', 'growfund'); ?> <span class="growfund-update-detail-login-text"><?php esc_html_e('Login', 'growfund'); ?></span>
+        <span><?php esc_html_e('Only backers can post comments.', 'growfund'); ?></span>
+        <a class="growfund-update-detail-login-text" href="<?php echo esc_url(growfund_login_url(get_permalink((int) $update_detail->update->campaign_id) . '#updates')); ?>"><?php esc_html_e('Log in', 'growfund'); ?></a>
     </div>
     <?php endif; ?>
 
@@ -106,6 +111,7 @@ $growfund_author_avatar  = !empty($update_detail->update->created_by_image['url'
         $growfund_comment_container->id = "growfund_update_detail_comment_container";
         $growfund_comment_container->comment_type = CampaignPost::COMMENT_TYPE;
         $growfund_comment_container->post_id = $update_detail->update->id; 
+        $growfund_comment_container->has_comment_box = is_user_logged_in();
         growfund_render($growfund_comment_container);
         ?>
     </div>

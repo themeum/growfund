@@ -8,7 +8,8 @@ defined('ABSPATH') || exit;
 use Growfund\Core\AppSettings;
 use Growfund\Views\Components\Form\Button;
 
-$growfund_is_allowed_to_comment = true;
+// Signed-out visitors can read comments, not write them.
+$growfund_is_allowed_to_comment = is_user_logged_in();
 
 if (growfund_user()->is_backer() || growfund_user()->is_donor()) {
     $growfund_is_allowed_to_comment = growfund_settings(AppSettings::PERMISSIONS)->allow_contributor_comments();

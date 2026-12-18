@@ -29,6 +29,17 @@ defined('ABSPATH') || exit;
                 $growfund_campaign_update_list->campaign_id = $update_container->campaign_id;
                 growfund_render($growfund_campaign_update_list);
             ?>
+            <div class="growfund-update-skeleton growfund-hidden" role="status" aria-label="<?php esc_attr_e('Loading updates', 'growfund'); ?>">
+                <?php for ($growfund_placeholder = 0; $growfund_placeholder < 2; $growfund_placeholder++) : ?>
+                    <div class="growfund-update-skeleton-card" aria-hidden="true">
+                        <span class="is-date"></span>
+                        <span class="is-title"></span>
+                        <span></span>
+                        <span class="is-short"></span>
+                        <span class="is-footer"></span>
+                    </div>
+                <?php endfor; ?>
+            </div>
         </div>
         <div class="growfund-update-tab-content-wrapper">
             <div class="growfund-update-tab-content-timeline growfund-hidden">
@@ -51,6 +62,7 @@ defined('ABSPATH') || exit;
             </div>
         </div>
     </div>
+    <p class="growfund-update-error growfund-hidden"><?php esc_html_e('Updates could not be loaded. Open the tab again to retry.', 'growfund'); ?></p>
     <div class="growfund-update-load-more growfund-hidden">
         <?php esc_html_e('Load more updates...', 'growfund'); ?>
     </div>   

@@ -128,6 +128,49 @@
     calculateTotalAmount();
   }
 
+  // Lets browsers fill the address in one go, and names each field for screen readers.
+  function setUpFieldHints() {
+    const hints = {
+      address_1: 'address-line1',
+      address_2: 'address-line2',
+      city: 'address-level2',
+      postal_code: 'postal-code',
+    };
+
+    ['shipping', 'billing'].forEach(function (type) {
+      Object.keys(hints).forEach(function (key) {
+        const input = document.getElementById(type + '_' + key);
+        if (!input) return;
+        input.setAttribute('autocomplete', type + ' ' + hints[key]);
+        input.setAttribute('aria-label', input.placeholder);
+      });
+    });
+
+    document
+      .getElementById('growfund-pledge-checkout-page-left-section-arrow-button')
+      ?.setAttribute('aria-label', 'Back');
+  }
+
+  // The button stays usable so that pressing it says what is missing, rather than sitting greyed
+  // out without a reason. It is only disabled when there is no way to pay.
+  function setUpSubmit() {
+    const button = document.getElementById('growfund_checkout_page_pledge_button');
+    const terms = document.getElementById('terms_agreement_checkbox');
+    const payment = document.querySelector('.growfund-payment-method-card');
+    const canPay = !payment || !!payment.querySelector('input[name="payment_method"]:not(:disabled)');
+
+    if (terms) terms.required = true;
+    button.disabled = !canPay;
+
+    // One pledge per press: a second click while the page is still loading must not send another.
+    button.form.addEventListener('submit', function () {
+      button.disabled = true;
+    });
+    window.addEventListener('pageshow', function () {
+      button.disabled = !canPay;
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     const pledgeAmountInput = document.getElementById('growfund_pledge_amount_input');
 
@@ -204,10 +247,7 @@
       }
     });
 
-    const termsAgreementCheckbox = document.getElementById('terms_agreement_checkbox');
-    termsAgreementCheckbox.addEventListener('click', function (event) {
-      const pledgeButton = document.getElementById('growfund_checkout_page_pledge_button');
-      pledgeButton.disabled = !event.target.checked;
-    });
+    setUpFieldHints();
+    setUpSubmit();
   });
 })();

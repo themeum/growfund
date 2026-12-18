@@ -27,12 +27,39 @@ use Growfund\Views\Components\PaymentMethodCard;
 use Growfund\Views\Components\UI\Badge;
 use Growfund\Views\Components\UI\Image;
 
-$growfund_default_donation_amount = 0;
-
 $growfund_user = growfund_user();
 $growfund_billing_address = $growfund_user->get_meta('billing_address');
 
 $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_text();
+
+// Signed-in donors should not have to type what the site already knows.
+$growfund_account = wp_get_current_user();
+
+// A campaign with no suggested amounts still needs somewhere to type one.
+$growfund_custom_allowed = $donation_checkout_page->campaign->allow_custom_donation
+    || empty($donation_checkout_page->campaign->suggested_options);
+
+// Choices already made on the campaign page. They only preset the form; the server checks what is sent.
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
+$growfund_chosen_amount = 0;
+foreach (['other_amount', 'amount'] as $growfund_key) {
+    if (!$growfund_chosen_amount && isset($_GET[$growfund_key]) && is_numeric($_GET[$growfund_key])) {
+        $growfund_chosen_amount = max(0, (float) sanitize_text_field(wp_unslash($_GET[$growfund_key])));
+    }
+}
+$growfund_chosen_fund = isset($_GET['fund_id']) ? absint($_GET['fund_id']) : 0;
+$growfund_chosen_tribute = !empty($_GET['tribute']);
+// phpcs:enable
+
+$growfund_is_suggested = Arr::make($donation_checkout_page->campaign->suggested_options ?? [])->some(function ($option) use ($growfund_chosen_amount) {
+    return (float) $option['amount'] === $growfund_chosen_amount;
+});
+
+if ($growfund_chosen_amount && !$growfund_is_suggested && !$growfund_custom_allowed) {
+    $growfund_chosen_amount = 0;
+}
+
+$growfund_default_donation_amount = $growfund_chosen_amount;
 ?>
 
 
@@ -40,7 +67,9 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
     <?php growfund_nonce_field(); ?>
     <input type="hidden" name="campaign_id" value="<?php echo esc_attr($donation_checkout_page->campaign->id); ?>" />
 
-    <div class="growfund-donation-checkout-page">
+    <div class="growfund-donation-checkout-page"
+        data-donate="<?php /* translators: %s: donation amount */ esc_attr_e('Donate %s', 'growfund'); ?>"
+        data-donate-empty="<?php esc_attr_e('Donate Now', 'growfund'); ?>">
         <?php 
 
         $growfund_error_badge = new Badge();
@@ -50,6 +79,9 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
         growfund_render($growfund_error_badge);
 
         ?>
+        <a class="growfund-donation-checkout-page-back" href="<?php echo esc_url(growfund_campaign_url($donation_checkout_page->campaign->slug)); ?>">
+            &larr; <?php esc_html_e('Back to campaign', 'growfund'); ?>
+        </a>
         <div class="growfund-donation-checkout-page-donation">
             <div class="growfund-donation-checkout-page-donation-image">
             <?php
@@ -61,17 +93,30 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
             ?>
             </div>
             <div class="growfund-donation-checkout-page-donation-tittle-wrapper">
-                <span class="growfund-donation-checkout-page-donation-text"><?php esc_html_e('Choose your donation amount for', 'growfund'); ?></span>
+                <span class="growfund-donation-checkout-page-donation-text"><?php $growfund_chosen_amount ? esc_html_e('You are donating to', 'growfund') : esc_html_e('Choose your donation amount for', 'growfund'); ?></span>
                 <span class="growfund-donation-checkout-page-donation-tittle"><?php echo esc_html($donation_checkout_page->campaign->title); ?></span>
             </div>
         </div>
 
-        <div class="growfund-donation-checkout-page-donation-wrapper">
+        <?php
+        // Picked on the campaign page: say so instead of asking again, unless the amount was rejected.
+        $growfund_collapsed = $growfund_chosen_amount && empty(growfund_flash_get_message('checkout_form_errors')['amount'][0]);
+        ?>
+        <div class="growfund-donation-checkout-page-donation-wrapper<?php echo $growfund_collapsed ? ' is-collapsed' : ''; ?>">
+            <?php if ($growfund_collapsed) : ?>
+                <div class="growfund-donation-checkout-page-chosen">
+                    <span><?php esc_html_e('Your donation', 'growfund'); ?></span>
+                    <strong id="growfund_chosen_amount"><?php echo esc_html(preg_replace('/[.,]00(?!\d)/', '', Currency::format($growfund_chosen_amount))); ?></strong>
+                    <button type="button" id="growfund_change_amount"><?php esc_html_e('Change', 'growfund'); ?></button>
+                </div>
+            <?php endif; ?>
             <span class="growfund-donation-checkout-page-donation-amount-text"><?php esc_html_e('Enter your donation', 'growfund'); ?></span>
             <div class="growfund-donation-checkout-page-donation-amount-wrapper">
                 <?php
-                foreach ($donation_checkout_page->campaign->suggested_options as $growfund_suggestion) {
-                    $growfund_is_default = (bool) ($growfund_suggestion['is_default'] ?? false);
+                foreach ($donation_checkout_page->campaign->suggested_options ?? [] as $growfund_suggestion) {
+                    $growfund_is_default = $growfund_chosen_amount
+                        ? (float) $growfund_suggestion['amount'] === $growfund_chosen_amount
+                        : (bool) ($growfund_suggestion['is_default'] ?? false);
 
                     if ($growfund_is_default) {
                         $growfund_default_donation_amount = $growfund_suggestion['amount'] ?? 0;
@@ -90,15 +135,15 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                 }
                 ?>
             </div>
-            <?php if ($donation_checkout_page->campaign->allow_custom_donation) : ?>
+            <?php if ($growfund_custom_allowed) : ?>
                 <span class="growfund-donation-checkout-page-donation-input-wrapper">
                     <?php
                     $growfund_field = new NumberField();
                     $growfund_field->classname   = 'growfund-donation-checkout-page-donation-input';
-                    $growfund_field->placeholder = __('Enter your custom amount', 'growfund');
+                    $growfund_field->placeholder = __('Enter an amount', 'growfund');
                     $growfund_field->name        = 'amount';
                     $growfund_field->id          = 'growfund_donation_custom_amount';
-                    $growfund_field->value       = $growfund_default_donation_amount;
+                    $growfund_field->value       = $growfund_default_donation_amount ? $growfund_default_donation_amount : '';
                     $growfund_field->show_currency = true;
                     growfund_render($growfund_field);
                     ?>
@@ -123,6 +168,12 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                     ];
                 })->toArray();
                 $growfund_select_field->error_msg = growfund_flash_get_message('checkout_form_errors')['fund_id'][0] ?? '';
+
+                foreach ($donation_checkout_page->funds ?? [] as $growfund_fund) {
+                    if ((int) $growfund_fund['id'] === $growfund_chosen_fund) {
+                        $growfund_select_field->default_value = $growfund_fund['id'];
+                    }
+                }
                 
                 growfund_render($growfund_select_field);
                 ?>
@@ -139,7 +190,7 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                     $growfund_checkbox->name        = 'dedicate_donation';
                     $growfund_checkbox->id          = 'growfund_tribute_checkbox';
                     $growfund_checkbox->label       = $donation_checkout_page->campaign->tribute_title ?? __('Dedicate this donation to a loved one', 'growfund');
-                    $growfund_checkbox->checked     = false;
+                    $growfund_checkbox->checked     = $growfund_chosen_tribute;
                     $growfund_checkbox->label_class = "growfund-donation-checkout-page-tribute-checkbox";
                     $growfund_checkbox->error_msg   = growfund_flash_get_message('checkout_form_errors')['dedicate_donation'][0] ?? '';
                     
@@ -151,7 +202,7 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                 }
                 
                 ?>
-                <div class="growfund-donation-checkout-page-tribute-content <?php echo esc_attr($donation_checkout_page->campaign->tribute_requirement === TributeRequirement::OPTIONAL ? 'growfund-hidden' : ''); ?>" id="growfund_tribute_content">
+                <div class="growfund-donation-checkout-page-tribute-content <?php echo esc_attr($donation_checkout_page->campaign->tribute_requirement === TributeRequirement::OPTIONAL && !$growfund_chosen_tribute ? 'growfund-hidden' : ''); ?>" id="growfund_tribute_content">
                     <div class="growfund-donation-checkout-page-tribute-dedication-type-section">
                         <div class="growfund-donation-checkout-page-tribute-dedication-type-title">
                             <?php esc_html_e('Dedication type', 'growfund'); ?>
@@ -347,11 +398,12 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
         <?php endif; ?>
 
         <div class="growfund-donation-checkout-page-contact-info">
-            <span class="growfund-donation-checkout-page-contact-info-title"><?php esc_html_e('Contact Information', 'growfund'); ?></span>
+            <span class="growfund-donation-checkout-page-contact-info-title"><?php esc_html_e('Contact information', 'growfund'); ?></span>
             <div class="growfund-donation-checkout-page-contact-info-fname-lname">
                 <?php
                 $growfund_first_name = new TextField();
-                $growfund_first_name->label       = 'First name*';
+                $growfund_first_name->label       = __('First name', 'growfund') . '*';
+                $growfund_first_name->value       = $growfund_account->first_name;
                 $growfund_first_name->name        = 'contact_info[first_name]';
                 $growfund_first_name->classname   = 'growfund-donation-checkout-page-contact-info-fname';
                 $growfund_first_name->placeholder = __('e.g. John', 'growfund');
@@ -360,7 +412,8 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                 growfund_render($growfund_first_name);
 
                 $growfund_last_name = new TextField();
-                $growfund_last_name->label       = 'Last name*';
+                $growfund_last_name->label       = __('Last name', 'growfund') . '*';
+                $growfund_last_name->value       = $growfund_account->last_name;
                 $growfund_last_name->name        = 'contact_info[last_name]';
                 $growfund_last_name->classname   = 'growfund-donation-checkout-page-contact-info-lname';
                 $growfund_last_name->placeholder = __('e.g. Steve', 'growfund');
@@ -372,7 +425,8 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
             <div class="growfund-donation-checkout-page-contact-info-email-wrapper">
                 <?php
                 $growfund_email_address = new TextField();
-                $growfund_email_address->label       = "Email address*";
+                $growfund_email_address->label       = __('Email address', 'growfund') . '*';
+                $growfund_email_address->value       = $growfund_account->user_email;
                 $growfund_email_address->name        = 'contact_info[email]';
                 $growfund_email_address->classname       = 'growfund-donation-checkout-page-contact-info-email';
                 $growfund_email_address->placeholder = __('e.g. johnsmith@yourmail.com', 'growfund');
@@ -381,6 +435,7 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                 growfund_render($growfund_email_address);
                 ?>
             </div>
+            <div class="growfund-donation-checkout-page-address">
             <div class="growfund-donation-checkout-page-billing-country">
                 <span class="growfund-donation-checkout-page-billing-country-label"><?php esc_html_e('Country*', 'growfund'); ?></span>
             <?php
@@ -437,7 +492,7 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                     $growfund_city_field->value       = $growfund_billing_address['city'] ?? null;
                     $growfund_city_field->id          = 'billing_city';
                     $growfund_city_field->classname   = 'growfund-donation-checkout-page-right-section-shipping-city';
-                    $growfund_city_field->placeholder = __('Select city', 'growfund');
+                    $growfund_city_field->placeholder = __('City', 'growfund');
                     $growfund_city_field->error_msg = growfund_flash_get_message('checkout_form_errors')['billing_address.city'][0] ?? '';
 
                     growfund_render($growfund_city_field);
@@ -454,6 +509,7 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
 
                 growfund_render($growfund_zip_code);
             ?>
+            </div>
         </div>
 
         <?php
@@ -495,7 +551,11 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                 $growfund_terms_agreement->name  = 'terms_agreement';
                 $growfund_terms_agreement->id    = 'terms_agreement_checkbox';
                 $growfund_terms_agreement->checked     = false;
-                $growfund_terms_agreement->label = $growfund_checkout_consent ? $growfund_checkout_consent : __('I have read and agree to the terms and conditions above.', 'growfund');
+                $growfund_terms_agreement->label = $growfund_checkout_consent ? $growfund_checkout_consent : sprintf(
+                    /* translators: %s: link to the terms and conditions */
+                    __('I have read and agree to the %s.', 'growfund'),
+                    '<a href="' . esc_url(growfund_terms_and_conditions_url()) . '" target="_blank">' . esc_html__('terms and conditions', 'growfund') . '</a>'
+                );
                 $growfund_terms_agreement->checked = false;
 
                 growfund_render($growfund_terms_agreement);
@@ -509,7 +569,12 @@ $growfund_checkout_consent = growfund_settings(AppSettings::GENERAL)->get_tnc_te
                 $growfund_donate_button->label = __('Donate Now', 'growfund');
                 $growfund_donate_button->type  = 'submit';
                 $growfund_donate_button->id   = "growfund_checkout_page_donation_button";
-                $growfund_donate_button->disabled = true;
+                $growfund_donate_button->disabled = false;
+
+                if ($growfund_default_donation_amount) {
+                    /* translators: %s: donation amount */
+                    $growfund_donate_button->label = sprintf(__('Donate %s', 'growfund'), preg_replace('/[.,]00(?!\d)/', '', Currency::format($growfund_default_donation_amount)));
+                }
 
                 growfund_render($growfund_donate_button);
                 ?>

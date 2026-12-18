@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
 		$growfund_pledge_button->label = sprintf(
             /* translators: %s: pledge amount */
             __( 'Pledge %s', 'growfund' ),
-            Currency::format($reward_pledge_button->reward->amount ?? 0)
+            preg_replace('/[.,]00(?!\d)/', '', Currency::format($reward_pledge_button->reward->amount ?? 0))
         );
         $growfund_pledge_button->disabled = !$reward_pledge_button->is_pledge_allowed_for_this_campaign() || !$reward_pledge_button->is_pledge_allowed_without_reward();
 		?>

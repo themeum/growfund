@@ -1,5 +1,4 @@
 .growfund-campaign-single-page {
-  max-width: 1350px;
   margin: 0 auto;
   padding: calc(var(--growfund-spacing-4) * 4) var(--growfund-spacing-4) 0;
 }
@@ -132,7 +131,19 @@
   border: 1px solid var(--growfund-border-border);
 }
 .growfund-campaign-bookmark-button.growfund-campaign-single-page-right-content-bookmark-button:hover {
-  background-color: var(--growfund-bg-gray-3);
+  background-color: var(--growfund-bg-surface-secondary);
+  border-color: var(--growfund-border-light);
+  color: var(--growfund-text-primary);
+}
+/* A filled bookmark means saved, so hovering must not fill it. */
+.growfund-campaign-single-page-right-content-bookmark-button:not(.growfund-campaign-is-bookmarked):hover .growfund-campaign-bookmark-icon path {
+  fill: none;
+  stroke: var(--growfund-icon-primary);
+}
+/* The shared button styles fade it on hover and once saved, which reads as disabled here. */
+.growfund-campaign-bookmark-button.growfund-campaign-single-page-right-content-bookmark-button:hover,
+.growfund-campaign-bookmark-button.growfund-campaign-single-page-right-content-bookmark-button.growfund-campaign-is-bookmarked {
+  opacity: 1;
 }
 .growfund-campaign-single-page-right-content-back-button-wrapper {
   display: flex;
@@ -176,6 +187,14 @@
   display: flex;
   gap: var(--growfund-spacing-2);
   align-items: start;
+}
+
+.growfund-campaign-single-page-right-content-creator-list-collapsed.is-single {
+  align-items: center;
+}
+
+.is-single .growfund-campaign-single-page-right-content-creator-list-names {
+  margin-bottom: 0;
 }
 
 .growfund-campaign-single-page-right-content-creator-list-expanded .growfund-campaign-creator-card {
@@ -353,6 +372,11 @@
   gap: var(--growfund-spacing-2);
   color: var(--growfund-text-primary);
 }
+/* Centre the icon on the first line of tags, also when they wrap. */
+.growfund-campaign-single-page-tags svg {
+  flex-shrink: 0;
+  margin-top: calc((1lh - 16px) / 2);
+}
 .growfund-campaign-single-page-ended-campaign-text {
   display: flex;
   align-items: center;
@@ -463,4 +487,2010 @@
   .growfund-campaign-single-page-growfund-recommendations-title {
     font-size: var(--growfund-font-size-3xl);
   }
+}
+
+/* Without this the stacked creator pictures are squeezed and run over the names. */
+.growfund-campaign-single-page-right-content-creator-list-image-stack {
+  flex-shrink: 0;
+}
+
+/* Recommendations: a compact panel with the same corners as the cards inside it. */
+.growfund-campaign-single-page-growfund-recommendations {
+  padding: calc(var(--growfund-spacing-4) * 2);
+  border-radius: 12px;
+  min-height: 0;
+}
+
+.growfund-campaign-single-page-growfund-recommendations-header {
+  margin-bottom: var(--growfund-spacing-5);
+}
+
+.growfund-campaign-single-page-growfund-recommendations-title {
+  margin: 0;
+  font-size: var(--growfund-font-size-3xl);
+}
+
+@media (max-width: 767px) {
+  .growfund-campaign-single-page-growfund-recommendations {
+    padding: var(--growfund-spacing-4);
+  }
+}
+
+/* "Explore more" and its arrow stay together on one line, centred on each other. */
+.growfund-campaign-single-page-growfund-recommendations-explore {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.growfund-campaign-single-page-growfund-explore-icon {
+  display: inline-flex;
+  margin: 0;
+}
+
+.growfund-campaign-single-page-growfund-explore-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Four recommendations: one row, then two by two, then stacked. Never three and one. */
+.growfund-campaign-single-page-growfund-recommendations .growfund-campaign-single-page-growfund-recommendations-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: var(--growfund-spacing-4);
+  padding: 0;
+  overflow: visible !important;
+}
+
+.growfund-campaign-single-page-growfund-recommendations .growfund-campaign-card-wrapper {
+  max-width: none;
+  min-width: 0;
+  width: 100%;
+}
+
+.growfund-campaign-single-page-growfund-recommendations .growfund-campaign-card {
+  min-width: 0;
+}
+
+/* On a narrow card the time left drops under the amount instead of squeezing it. */
+.growfund-campaign-single-page-growfund-recommendations .growfund-campaign-card-footer {
+  flex-wrap: wrap;
+  row-gap: var(--growfund-spacing-1);
+}
+
+@media (max-width: 1024px) {
+  .growfund-campaign-single-page-growfund-recommendations .growfund-campaign-single-page-growfund-recommendations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 599px) {
+  .growfund-campaign-single-page-growfund-recommendations .growfund-campaign-single-page-growfund-recommendations-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* ---- Header and funding panel, in the same frame and colours as the cards ---- */
+.growfund-campaign-single-page {
+  padding-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-campaign-single-page-title {
+  margin-top: 0;
+}
+
+.growfund-campaign-single-page-right-content-wrapper {
+  background: var(--growfund-bg-surface-secondary);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 12px;
+  padding: var(--growfund-spacing-5);
+}
+
+.growfund-campaign-single-page-right-content-raised-header {
+  margin-bottom: var(--growfund-spacing-5);
+}
+
+.growfund-campaign-single-page-right-content-raised-amount {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  color: var(--growfund-bg-fill-brand);
+}
+
+.growfund-campaign-single-page-right-content-goal {
+  margin: var(--growfund-spacing-1) 0 var(--growfund-spacing-3);
+  font-size: var(--growfund-font-size-md);
+  color: var(--growfund-text-secondary);
+}
+
+.growfund-campaign-single-page-right-content-raised-amount-progress-bar {
+  height: 8px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--growfund-green-percentage);
+}
+
+.growfund-campaign-single-page-right-content-raised-amount-progress-fill {
+  border-radius: 999px;
+  background: var(--growfund-bg-fill-brand);
+}
+
+.growfund-campaign-single-page-right-content-backer-count {
+  margin: var(--growfund-spacing-3) 0 0;
+  color: var(--growfund-text-secondary);
+}
+
+.growfund-campaign-single-page-right-content-backer-count strong {
+  color: var(--growfund-text-primary);
+}
+
+/* The countdown is one quiet strip, not four large boxes. */
+.growfund-campaign-single-page-right-content-countdown-container .growfund-countdown {
+  gap: 0;
+  margin-bottom: var(--growfund-spacing-5);
+  background: var(--growfund-bg-surface);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-lg);
+}
+
+.growfund-campaign-single-page-right-content-countdown-container .growfund-countdown__item {
+  min-height: 0;
+  padding: var(--growfund-spacing-3) var(--growfund-spacing-1);
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+
+.growfund-campaign-single-page-right-content-countdown-container .growfund-countdown__item + .growfund-countdown__item {
+  border-left: 1px solid var(--growfund-border-border);
+}
+
+.growfund-campaign-single-page-right-content-countdown-container .growfund-countdown__number {
+  margin: 0;
+  font-size: var(--growfund-font-size-2xl);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.growfund-campaign-single-page-right-content-countdown-container .growfund-countdown__label {
+  font-size: var(--growfund-font-size-sm);
+  line-height: 1.4;
+}
+
+.growfund-campaign-single-page-right-content-info {
+  margin-bottom: var(--growfund-spacing-4);
+  padding-bottom: var(--growfund-spacing-4);
+}
+
+.growfund-campaign-single-page-right-content-funding-type {
+  margin: var(--growfund-spacing-4) 0 0;
+}
+
+.growfund-campaign-single-page-right-content-info-bold {
+  text-decoration: none;
+}
+
+.growfund-campaign-single-page-right-content-location-wrapper {
+  margin-top: var(--growfund-spacing-3);
+}
+
+/* One size for the bookmark, saved or not. A white outline on the filled one used to eat into it. */
+.growfund-campaign-bookmark-button.growfund-campaign-single-page-right-content-bookmark-button .growfund-campaign-bookmark-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.growfund-campaign-bookmark-button.growfund-campaign-single-page-right-content-bookmark-button.growfund-campaign-is-bookmarked .growfund-campaign-bookmark-icon path {
+  fill: var(--growfund-bg-fill-brand);
+  stroke: var(--growfund-bg-fill-brand);
+  stroke-width: 2;
+}
+
+/* ---- Donation mode: one reading column with the giving card beside it ---- */
+.growfund-donation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  column-gap: 72px;
+  align-items: start;
+  margin: 0 auto;
+}
+.growfund-donation-intro,
+.growfund-donation-body {
+  grid-column: 1;
+  min-width: 0;
+}
+.growfund-donation-card {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: var(--growfund-spacing-5);
+  max-height: calc(100vh - 2 * var(--growfund-spacing-5));
+  overflow-y: auto;
+  padding: var(--growfund-spacing-5);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 12px;
+  background: var(--growfund-bg-surface-secondary);
+}
+.admin-bar .growfund-donation-card {
+  top: calc(32px + var(--growfund-spacing-4));
+  max-height: calc(100vh - 64px);
+}
+.growfund-donation-layout p:not(.growfund-campaign-single-page-description),
+.growfund-donation-layout h2 {
+  margin: 0;
+}
+.growfund-donation-layout .growfund-donation-raised {
+  color: var(--growfund-text-secondary);
+}
+.growfund-donation-raised strong {
+  margin-right: 4px;
+  color: var(--growfund-bg-fill-brand);
+  font-size: var(--growfund-font-size-3xl);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-bar {
+  height: 8px;
+  margin: var(--growfund-spacing-2) 0;
+  border-radius: 999px;
+  background: var(--growfund-green-percentage);
+  overflow: hidden;
+}
+.growfund-donation-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--growfund-bg-fill-brand);
+}
+.growfund-donation-give {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-3);
+  margin: var(--growfund-spacing-4) 0 var(--growfund-spacing-2);
+  padding-top: var(--growfund-spacing-4);
+  border-top: 1px solid var(--growfund-border-border);
+}
+.growfund-donation-give fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.growfund-donation-give legend {
+  margin-bottom: var(--growfund-spacing-2);
+  padding: 0;
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--growfund-spacing-2);
+}
+.growfund-donation-amounts label {
+  position: relative;
+  cursor: pointer;
+}
+.growfund-donation-amounts input {
+  position: absolute;
+  opacity: 0;
+}
+.growfund-donation-amounts span {
+  display: block;
+  padding: 10px 4px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface);
+  text-align: center;
+  font-weight: var(--growfund-font-weight-medium);
+}
+.growfund-donation-amounts input:checked + span {
+  border-color: var(--growfund-bg-fill-brand);
+  background: var(--growfund-bg-fill-brand);
+  color: var(--growfund-text-surface);
+}
+.growfund-donation-amounts input:focus-visible + span {
+  outline: 2px solid var(--growfund-bg-fill-brand);
+  outline-offset: 2px;
+}
+.growfund-donation-give .growfund-donation-other,
+.growfund-donation-fund select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background-color: var(--growfund-bg-surface);
+  font: inherit;
+}
+.growfund-donation-give .growfund-donation-other {
+  margin-top: var(--growfund-spacing-2);
+}
+.growfund-donation-layout p.growfund-donation-impact {
+  margin-top: var(--growfund-spacing-2);
+  padding-left: var(--growfund-spacing-3);
+  border-left: 3px solid var(--growfund-bg-fill-brand);
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donation-fund {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donation-fund > span {
+  color: var(--growfund-text-secondary);
+}
+.growfund-donation-tribute {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-2);
+  font-size: var(--growfund-font-size-md);
+  cursor: pointer;
+}
+.growfund-donation-tribute input {
+  margin: 0;
+  accent-color: var(--growfund-bg-fill-brand);
+}
+.growfund-donation-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--growfund-spacing-2);
+}
+.growfund-donation-meta,
+.growfund-donation-deadline,
+.growfund-donation-person span {
+  color: var(--growfund-text-secondary);
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donation-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-2);
+}
+.growfund-donation-layout .growfund-campaign-single-page-right-content-back-button {
+  height: 44px;
+}
+.growfund-donation-share {
+  height: 44px;
+  width: 100%;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface);
+  color: var(--growfund-text-primary);
+  font: inherit;
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+  cursor: pointer;
+}
+.growfund-donation-share:hover {
+  border-color: var(--growfund-bg-fill-brand);
+}
+.growfund-donation-card .growfund-campaign-single-page-right-content-donor-list-container {
+  margin-top: var(--growfund-spacing-5);
+}
+.growfund-donation-layout .growfund-donation-deadline {
+  margin-top: var(--growfund-spacing-4);
+}
+.growfund-donation-person {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-3);
+  padding: var(--growfund-spacing-4) 0;
+}
+.growfund-donation-person span {
+  display: block;
+}
+.growfund-donation-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.growfund-donation-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--growfund-spacing-2);
+  list-style: none;
+  margin: 0;
+  padding: var(--growfund-spacing-4) 0;
+  border-block: 1px solid var(--growfund-border-secondary);
+}
+.growfund-donation-chips li {
+  padding: 4px 10px;
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface-secondary);
+  font-size: var(--growfund-font-size-sm);
+}
+.growfund-donation-section {
+  padding: var(--growfund-spacing-6) 0;
+  border-bottom: 1px solid var(--growfund-border-secondary);
+  scroll-margin-top: 48px;
+}
+.growfund-donation-section[data-growfund-section="campaign"] {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.growfund-donation-section > h2 {
+  margin-bottom: var(--growfund-spacing-4);
+  font-size: var(--growfund-font-size-2xl);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-story-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--growfund-spacing-3);
+  padding: var(--growfund-spacing-5) 0 var(--growfund-spacing-6);
+  border-bottom: 1px solid var(--growfund-border-secondary);
+}
+/* The rewards list and side notes belong to the wide tabbed layout. */
+.growfund-donation-section .growfund-campaign-tab-content-rewards-sidebar,
+.growfund-donation-section .growfund-comment-tab-content-sidebar,
+.growfund-donation-section .growfund-update-tab-content-timeline,
+.growfund-donation-section .growfund-faq-tab-content-header {
+  display: none;
+}
+.growfund-donation-section .growfund-campaign-tab-content-campaign-container-layout,
+.growfund-donation-section .growfund-comment-tab-content-main {
+  width: 100%;
+  max-width: 100%;
+}
+
+.growfund-donation-section .growfund-campaign-tab-content-campaign-container,
+.growfund-donation-section .growfund-faq-tab-content-container,
+.growfund-donation-section .growfund-comment-tab-content-container {
+  display: block;
+  padding: 0;
+}
+.growfund-donation-section .growfund-faq-list,
+.growfund-donation-section .growfund-update-tab-content-card-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+.growfund-donation-section .growfund-campaign-tab-content-rich-text img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* The card: one rhythm, and everything about giving above everything about others. */
+.growfund-donation-give {
+  margin-bottom: var(--growfund-spacing-3);
+}
+.growfund-donation-layout p.growfund-donation-impact {
+  margin-top: var(--growfund-spacing-2);
+  padding: 8px 12px;
+  border-left: 0;
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-green-percentage);
+}
+.growfund-donation-layout p.growfund-donation-impact[hidden] {
+  display: none;
+}
+.growfund-donation-layout .growfund-donation-deadline {
+  margin: 0;
+  text-align: center;
+  font-size: var(--growfund-font-size-sm);
+  line-height: 1.5;
+}
+.growfund-donation-secondary {
+  align-items: stretch;
+}
+.growfund-donation-secondary .growfund-donation-share,
+.growfund-donation-secondary .growfund-campaign-bookmark-button.growfund-campaign-single-page-right-content-bookmark-button {
+  box-sizing: border-box;
+  height: 40px;
+  margin: 0;
+  padding-block: 0;
+  align-self: center;
+}
+.growfund-donation-secondary .growfund-campaign-bookmark-button {
+  color: var(--growfund-text-primary);
+}
+.growfund-donation-card .growfund-campaign-single-page-right-content-donor-list-container {
+  margin: var(--growfund-spacing-4) 0 0;
+  padding: var(--growfund-spacing-4) 0 0;
+  border-top: 1px solid var(--growfund-border-border);
+  border-bottom: 0;
+}
+.growfund-donation-layout h2.growfund-donation-recent {
+  margin-bottom: var(--growfund-spacing-3);
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-card .growfund-donor-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-3);
+  margin: 0;
+}
+.growfund-donation-card .growfund-donor-list-item {
+  margin: 0;
+  padding: 0;
+}
+.growfund-donation-card .growfund-donor-list-icon-container {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+}
+.growfund-donation-card .growfund-donor-list-icon-container svg {
+  width: 16px;
+  height: 16px;
+}
+.growfund-donation-card .growfund-donor-list-actions {
+  margin: var(--growfund-spacing-3) 0 0;
+}
+.growfund-donation-card .growfund-donor-list-button {
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--growfund-bg-fill-brand);
+  font-weight: var(--growfund-font-weight-medium);
+}
+.growfund-donation-card .growfund-donor-list-button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .growfund-donation-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .growfund-donation-card,
+  .admin-bar .growfund-donation-card {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+    max-height: none;
+    margin-top: var(--growfund-spacing-4);
+  }
+}
+
+/* A heart on the Donate buttons. Drawn in CSS, so it stays when the label changes with the amount. */
+.growfund-donation-layout .growfund-campaign-single-page-right-content-back-button {
+  gap: 8px;
+}
+.growfund-donation-layout .growfund-campaign-single-page-right-content-back-button::before {
+  content: '';
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15.4 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.400-9 12-9 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15.4 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.400-9 12-9 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The suggested amounts and "Other" share a row, however many there are. */
+.growfund-donation-give .growfund-donation-amounts {
+  display: flex;
+  flex-wrap: wrap;
+}
+.growfund-donation-amounts > * {
+  flex: 1 1 56px;
+}
+.growfund-donation-other-toggle {
+  padding: 0 4px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface);
+  color: var(--growfund-text-primary);
+  font: inherit;
+  font-weight: var(--growfund-font-weight-medium);
+  cursor: pointer;
+}
+.growfund-donation-other-toggle:hover {
+  border-color: var(--growfund-bg-fill-brand);
+}
+.growfund-donation-other-toggle.is-active {
+  border-color: var(--growfund-bg-fill-brand);
+  background: var(--growfund-bg-fill-brand);
+  color: var(--growfund-text-surface);
+}
+.growfund-donation-other-toggle[hidden],
+.growfund-donation-give .growfund-donation-other[hidden] {
+  display: none;
+}
+
+.growfund-donation-layout p.growfund-donation-impact {
+  position: relative;
+  margin-top: 10px;
+}
+.growfund-donation-impact::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: var(--growfund-point, 24px);
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--growfund-green-percentage);
+  transition: left 0.15s ease;
+}
+
+/* The title runs across the top, so the card starts level with the photo. */
+@media (min-width: 901px) {
+  .growfund-donation-intro {
+    display: contents;
+  }
+  .growfund-donation-intro > .growfund-campaign-single-page-title,
+  .growfund-donation-intro > .growfund-campaign-single-page-description {
+    grid-column: 1 / -1;
+  }
+  .growfund-donation-intro > .growfund-media-slider {
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
+  }
+  .growfund-donation-layout > .growfund-donation-card {
+    grid-row: 3 / span 2;
+  }
+  .growfund-donation-body {
+    grid-row: 4;
+  }
+}
+
+/* White like the checkout; the donor icons take the tint so they do not vanish. */
+.growfund-donation-layout > .growfund-donation-card {
+  background: var(--growfund-bg-surface);
+}
+.growfund-donation-card .growfund-donor-list-icon-container {
+  background: var(--growfund-bg-surface-secondary);
+}
+
+/* The share pop-up: the campaign, its link, then the networks. */
+.growfund-share-modal .growfund-modal-content {
+  width: min(420px, calc(100vw - 32px));
+  background: var(--growfund-bg-surface);
+  border-radius: 16px;
+}
+.growfund-share-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-4);
+  padding: 0 0 var(--growfund-spacing-2);
+}
+.growfund-share-sheet-campaign {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-3);
+}
+.growfund-share-sheet-campaign img {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--growfund-radius-md);
+  object-fit: cover;
+}
+.growfund-share-sheet-link {
+  display: flex;
+  gap: var(--growfund-spacing-2);
+}
+.growfund-share-sheet-link input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface-secondary);
+  font: inherit;
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-share-sheet-link button {
+  min-width: 100px;
+  border: 0;
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-fill-brand);
+  color: var(--growfund-text-surface);
+  font: inherit;
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+  cursor: pointer;
+}
+.growfund-share-sheet-networks {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--growfund-spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.growfund-share-sheet-networks li {
+  flex: 1;
+}
+.growfund-share-sheet-networks a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--growfund-text-primary);
+  font-size: var(--growfund-font-size-sm);
+  text-decoration: none;
+}
+.growfund-share-sheet-networks span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 50%;
+}
+.growfund-share-sheet-networks a:hover span {
+  border-color: var(--growfund-bg-fill-brand);
+}
+.growfund-share-sheet-networks svg {
+  width: 20px;
+  height: 20px;
+}
+.growfund-share-modal .growfund-modal-body,
+.growfund-share-sheet {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.growfund-share-sheet-networks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: var(--growfund-spacing-4);
+}
+.growfund-share-sheet-networks li[hidden] {
+  display: none;
+}
+.growfund-share-sheet-networks button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--growfund-text-primary);
+  font: inherit;
+  font-size: var(--growfund-font-size-sm);
+  cursor: pointer;
+}
+.growfund-share-sheet-networks button:hover span {
+  border-color: var(--growfund-bg-fill-brand);
+}
+.growfund-share-modal .growfund-modal-header {
+  margin-inline: calc(-1 * var(--growfund-spacing-4));
+  padding-inline: var(--growfund-spacing-4);
+}
+
+/* ---- One rhythm down the reading column: 24px around a section, 12px under its heading ---- */
+.growfund-donation-section {
+  padding-block: var(--growfund-spacing-6);
+}
+/* The tab panels brought their own outer margins, which stacked on the section's. */
+.growfund-donation-section > .growfund-campaign-tab-content-campaign-container,
+.growfund-donation-section .growfund-faq-tab-content-container,
+.growfund-donation-section .growfund-comment-tab-content-container,
+.growfund-donation-section .growfund-update-tab-content-main-wrapper,
+.growfund-donation-section .growfund-update-tab-content-card-wrapper {
+  margin-block: 0;
+  padding-block: 0;
+}
+.growfund-donation-layout .growfund-donation-section > h2,
+.growfund-donation-section .growfund-campaign-tab-content-title {
+  margin: 0 0 var(--growfund-spacing-3);
+  font-size: var(--growfund-font-size-xl);
+  font-weight: var(--growfund-font-weight-semibold);
+  line-height: 1.4;
+}
+.growfund-donation-person {
+  padding-block: var(--growfund-spacing-3);
+}
+.growfund-donation-chips {
+  padding-block: var(--growfund-spacing-3);
+}
+
+/* Story */
+.growfund-donation-section .growfund-campaign-tab-content-rich-text {
+  width: 100%;
+}
+.growfund-donation-section .growfund-rich-text-content > * {
+  margin-block: 0 var(--growfund-spacing-3);
+}
+.growfund-donation-section .growfund-rich-text-content > :is(h1, h2, h3, h4) {
+  margin-top: var(--growfund-spacing-5);
+  font-size: var(--growfund-font-size-lg);
+}
+.growfund-donation-section .growfund-rich-text-content > :first-child {
+  margin-top: 0;
+}
+.growfund-donation-section .growfund-rich-text-content > :last-child {
+  margin-bottom: 0;
+}
+.growfund-donation-story-actions {
+  padding-block: var(--growfund-spacing-4) var(--growfund-spacing-6);
+}
+
+/* FAQ: one framed list with hairlines, in place of a stack of boxes. */
+.growfund-donation-section .growfund-faq-list {
+  gap: 0;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.growfund-donation-section .growfund-faq-list .growfund-faq-list-item {
+  border: 0;
+  border-radius: 0;
+}
+.growfund-donation-section .growfund-faq-list .growfund-faq-list-item + .growfund-faq-list-item {
+  border-top: 1px solid var(--growfund-border-border);
+}
+.growfund-donation-section .growfund-faq-list-question-wrapper {
+  margin: 0;
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donation-section .growfund-faq-list-question-wrapper > * {
+  padding-block: 12px;
+}
+.growfund-donation-section .growfund-faq-item-answer-wrapper {
+  font-size: var(--growfund-font-size-md);
+}
+
+/* Updates: the full column, a shorter card, and "Read more" as a link. */
+.growfund-donation-section .growfund-update-tab-content-card-wrapper,
+.growfund-donation-section .growfund-update-tab-content-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.growfund-donation-section .growfund-update-tab-content-card {
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-5);
+  border-radius: 12px;
+}
+.growfund-donation-section .growfund-update-tab-content-header {
+  margin-bottom: 6px;
+}
+.growfund-donation-section .growfund-update-tab-content-title {
+  margin: 0;
+  font-size: var(--growfund-font-size-lg);
+}
+.growfund-donation-section .growfund-update-tab-content-content {
+  margin-bottom: var(--growfund-spacing-3);
+}
+.growfund-donation-section .growfund-update-tab-content-footer {
+  padding-top: 0;
+  border-top: 0;
+}
+.growfund-donation-section .growfund-update-tab-content-avatar,
+.growfund-donation-section .growfund-update-tab-content-avatar > * {
+  width: 24px;
+  height: 24px;
+}
+.growfund-donation-section .growfund-update-card-read-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-donation-section .growfund-update-card-read-more:hover {
+  text-decoration: underline;
+}
+
+/* Comments and the last block */
+.growfund-donation-section .growfund-comment-input-box {
+  margin-bottom: var(--growfund-spacing-3);
+}
+.growfund-donation-section .growfund-comment-content-list-wrapper {
+  padding-block: var(--growfund-spacing-3);
+  border-radius: 12px;
+}
+.growfund-donation-section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+/* The empty timeline column kept the cards narrow and left a gap below them. */
+.growfund-donation-section .growfund-update-tab-content-card-timeline-container {
+  display: block;
+  margin: 0;
+}
+.growfund-donation-section .growfund-update-tab-content-card-timeline-container > .growfund-update-tab-content-wrapper {
+  display: none;
+}
+
+/* ---- Updates: one timeline, each update with its own replies inside it ---- */
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card-wrapper {
+  position: relative;
+  padding-left: 24px;
+}
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 6px;
+  width: 2px;
+  background: var(--growfund-border-border);
+}
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card {
+  position: relative;
+}
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: -23px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--growfund-bg-fill-brand);
+  border-radius: 50%;
+  background: var(--growfund-bg-surface);
+}
+.growfund-update-replies-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--growfund-bg-fill-brand);
+  font: inherit;
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+  cursor: pointer;
+}
+.growfund-update-replies-toggle:hover {
+  text-decoration: underline;
+}
+.growfund-update-replies-toggle.is-loading {
+  opacity: 0.5;
+}
+.growfund-update-replies {
+  margin-top: var(--growfund-spacing-3);
+  padding: var(--growfund-spacing-3) 0 0 var(--growfund-spacing-4);
+  border-top: 1px solid var(--growfund-border-secondary);
+  border-left: 2px solid var(--growfund-green-percentage);
+}
+.growfund-update-replies[hidden] {
+  display: none;
+}
+.growfund-update-replies .growfund-comment-content-list-wrapper {
+  padding: 0;
+  border: 0;
+}
+.growfund-update-replies .growfund-empty-comment-div {
+  display: none;
+}
+.growfund-update-replies .growfund-comment-textarea {
+  min-height: 56px;
+}
+.growfund-update-replies .growfund-update-detail-login {
+  font-size: var(--growfund-font-size-md);
+}
+
+/* ---- Comments: name and time, the words, "Reply", and curved lines tying answers to them ---- */
+.growfund-donation-body .growfund-comment-reply-btn,
+.growfund-donation-body .growfund-v-line,
+.growfund-donation-body .growfund-reply-hook {
+  display: none;
+}
+.growfund-donation-body .growfund-comment-replies-thread-wrapper.growfund-hidden {
+  display: block !important;
+}
+.growfund-donation-body .growfund-comment-replies-thread {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.growfund-donation-body .growfund-comment-item {
+  position: relative;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.growfund-donation-body .growfund-comment-item.growfund-is-reply {
+  margin: 12px 0 0;
+}
+.growfund-donation-body .growfund-comment-details {
+  flex: 1;
+  min-width: 0;
+}
+.growfund-donation-body .growfund-comment-avatar,
+.growfund-donation-body .growfund-comment-avatar img {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  font-size: var(--growfund-font-size-sm);
+}
+.growfund-donation-body .growfund-comment-author-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+.growfund-donation-body .growfund-comment-author {
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-body .growfund-comment-time,
+.growfund-comment-is-author {
+  color: var(--growfund-text-secondary);
+  font-size: var(--growfund-font-size-sm);
+}
+.growfund-comment-is-author {
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-body p.growfund-comment-text {
+  margin: 0;
+  font-size: var(--growfund-font-size-md);
+  line-height: 1.45;
+}
+.growfund-mention {
+  color: var(--growfund-bg-fill-brand);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-meta-reply {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--growfund-text-secondary);
+  font: inherit;
+  font-size: var(--growfund-font-size-sm);
+  font-weight: var(--growfund-font-weight-semibold);
+  cursor: pointer;
+}
+.growfund-meta-reply:hover {
+  text-decoration: underline;
+}
+.growfund-donation-body .growfund-comment-reply-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.growfund-donation-body .growfund-comment-replies-thread-wrapper {
+  order: 1;
+}
+.growfund-donation-body .growfund-comment-reply-input-box {
+  order: 2;
+  margin-top: 12px;
+}
+.growfund-donation-body .growfund-comment-reply-input-box.growfund-hidden {
+  display: none;
+}
+
+/* The line leaves the comment's picture and curves into each answer, and into the open box. */
+.growfund-donation-body .growfund-comment-item:not(.growfund-is-reply):has(.growfund-is-reply, .growfund-comment-reply-input-box:not(.growfund-hidden))::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  bottom: 0;
+  left: 15px;
+  width: 2px;
+  background: var(--growfund-border-border);
+}
+.growfund-donation-body .growfund-comment-item.growfund-is-reply::before,
+.growfund-donation-body .growfund-comment-reply-input-box::after {
+  content: '';
+  position: absolute;
+  left: -25px;
+  top: -12px;
+  width: 19px;
+  height: 28px;
+  border: solid var(--growfund-border-border);
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 12px;
+}
+/* Below the last curve the line has nowhere left to go, so it is covered. */
+.growfund-donation-body .growfund-comment-reply-wrapper:not(:has(.growfund-comment-reply-input-box:not(.growfund-hidden))) .growfund-comment-item.growfund-is-reply:last-child::after {
+  content: '';
+  position: absolute;
+  left: -26px;
+  top: 17px;
+  bottom: -2px;
+  width: 4px;
+  background: var(--growfund-bg-surface);
+}
+.growfund-donation-body .growfund-comment-reply-input-box .growfund-comment-input-footer {
+  z-index: 1;
+}
+
+/* Boxes: your picture, a rounded line, and a send arrow once there is something to send. */
+.growfund-donation-body .growfund-comment-input-box {
+  position: relative;
+  padding: 0 0 0 40px;
+  border: 0;
+  background: none;
+}
+.growfund-donation-body .growfund-comment-input-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--growfund-me) center / cover;
+}
+.growfund-donation-body .growfund-comment-container > .growfund-comment-input-box {
+  margin: 0;
+}
+.growfund-donation-body .growfund-comment-input-box textarea.growfund-comment-textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  max-height: 140px;
+  padding: 9px 44px 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: var(--growfund-bg-surface-secondary);
+  font-size: var(--growfund-font-size-md);
+  line-height: 20px;
+  resize: none;
+  field-sizing: content;
+}
+.growfund-donation-body .growfund-comment-input-box textarea.growfund-comment-textarea:focus {
+  border-color: var(--growfund-border-border);
+  outline: 0;
+}
+.growfund-donation-body .growfund-comment-input-box .growfund-comment-input-footer {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  margin: 0;
+}
+.growfund-donation-body .growfund-comment-input-box:has(textarea:placeholder-shown) .growfund-comment-input-footer,
+.growfund-donation-body .growfund-comment-input-char-count,
+.growfund-donation-body .growfund-comment-input-footer .growfund-comment-cancel-btn {
+  display: none;
+}
+.growfund-donation-body .growfund-comment-input-footer button.growfund-comment-post-btn {
+  width: 28px;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0;
+  background-color: var(--growfund-bg-fill-brand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M3 3l19 9-19 9 3-9z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px;
+}
+.growfund-donation-body .growfund-comment-content-list-wrapper {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.growfund-update-replies .growfund-comment-container {
+  display: flex;
+  flex-direction: column;
+}
+.growfund-update-replies .growfund-comment-content-list-wrapper {
+  order: 1;
+}
+.growfund-update-replies .growfund-comment-container > .growfund-comment-input-box {
+  order: 2;
+}
+
+/* ---- Updates as a dated timeline: no boxes, the newest marked, older ones folded ---- */
+.growfund-donation-count {
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--growfund-bg-surface-secondary);
+  color: var(--growfund-text-secondary);
+  font-size: var(--growfund-font-size-sm);
+  vertical-align: middle;
+}
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card-wrapper::before {
+  content: none;
+}
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card {
+  overflow: visible;
+  margin: 0;
+  padding: 0 0 var(--growfund-spacing-6);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+/* Each entry draws its own stretch of the line, from its dot down to the next. */
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -23px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--growfund-bg-fill-brand);
+  border-radius: 50%;
+  background: var(--growfund-bg-surface);
+}
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  left: -18px;
+  width: 2px;
+  background: var(--growfund-border-secondary);
+}
+.growfund-donation-section[data-growfund-section="updates"]:not(.is-showing-all) .growfund-update-tab-content-card ~ .growfund-update-tab-content-card ~ .growfund-update-tab-content-card ~ .growfund-update-tab-content-card {
+  display: none;
+}
+.growfund-donation-section .growfund-update-tab-content-header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--growfund-spacing-2);
+  height: auto;
+}
+.growfund-donation-section .growfund-update-tab-content-date,
+.growfund-update-ago {
+  color: var(--growfund-text-secondary);
+  font-size: var(--growfund-font-size-sm);
+}
+.growfund-donation-section .growfund-update-tab-content-date {
+  color: var(--growfund-text-primary);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-update-ago::before {
+  content: '·';
+  margin-right: var(--growfund-spacing-2);
+}
+.growfund-update-new {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--growfund-green-percentage);
+  font-size: var(--growfund-font-size-xs);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-section .growfund-update-tab-content-title {
+  flex: 0 0 100%;
+}
+.growfund-donation-section .growfund-update-tab-content-content {
+  margin-bottom: var(--growfund-spacing-2);
+}
+/* One person writes them, named once under "Who runs this". */
+.growfund-donation-section .growfund-update-tab-content-author {
+  display: none;
+}
+.growfund-donation-section .growfund-update-tab-content-footer {
+  justify-content: flex-start;
+  padding: 0;
+}
+.growfund-update-replies-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.growfund-update-replies-toggle::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.growfund-update-replies {
+  padding: var(--growfund-spacing-3) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.growfund-updates-earlier {
+  margin: 0 0 var(--growfund-spacing-4) 24px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface);
+  font: inherit;
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+  cursor: pointer;
+}
+.growfund-donation-layout p.growfund-updates-start {
+  position: relative;
+  padding-left: 24px;
+  color: var(--growfund-text-secondary);
+  font-size: var(--growfund-font-size-sm);
+}
+.growfund-updates-start::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--growfund-border-border);
+}
+/* Centre each dot on its date line, and keep the box clear of the picture. */
+.growfund-donation-section[data-growfund-section="updates"] .growfund-update-tab-content-card::before {
+  top: 0;
+}
+.growfund-donation-body .growfund-comment-container div.growfund-comment-input-box {
+  padding-left: 40px;
+}
+/* No frame around the list: the box above it and the threads are structure enough. */
+.growfund-donation-body .growfund-comment-container div.growfund-comment-content-list-wrapper {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.growfund-donation-section[data-growfund-section="comments"] .growfund-comment-container > div.growfund-comment-input-box {
+  margin-bottom: var(--growfund-spacing-5);
+}
+.growfund-donation-body .growfund-comment-content-list > .growfund-comment-item:not(.growfund-is-reply) {
+  margin: 0 0 var(--growfund-spacing-4);
+}
+.growfund-donation-body .growfund-comment-content-list > .growfund-comment-item:last-child {
+  margin-bottom: 0;
+}
+.growfund-update-replies .growfund-comment-container div.growfund-comment-content-list-wrapper {
+  margin-bottom: var(--growfund-spacing-3);
+}
+/* An empty thread must take no room, so every comment is the same distance from the next. */
+.growfund-donation-body .growfund-comment-reply-wrapper > .growfund-comment-replies-thread-wrapper {
+  margin: 0;
+}
+
+/* FAQs as open as the sections around them: no frame, a hairline between, text on the same edge. */
+.growfund-donation-section .growfund-faq-list {
+  border: 0;
+  border-radius: 0;
+}
+.growfund-donation-section .growfund-faq-list .growfund-faq-list-item {
+  background: none;
+}
+.growfund-donation-section .growfund-faq-list-question-wrapper > * {
+  padding-inline: 0;
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-section .growfund-faq-item-answer-wrapper > * {
+  padding-inline: 0;
+  color: var(--growfund-text-primary);
+  font-size: var(--growfund-font-size-md);
+  line-height: 1.6;
+}
+.growfund-donation-section .growfund-faq-list-item:first-child .growfund-faq-list-question-wrapper > * {
+  padding-top: 0;
+}
+.growfund-donation-section .growfund-faq-list-item:last-child .growfund-faq-list-question-wrapper > * {
+  padding-bottom: 0;
+}
+.growfund-donation-section .growfund-faq-list-item.active:last-child .growfund-faq-list-question-wrapper > * {
+  padding-bottom: 12px;
+}
+.growfund-donation-section .growfund-faq-item-answer p {
+  padding-inline: 0;
+  color: var(--growfund-text-primary);
+  line-height: 1.6;
+}
+
+/* Section titles, 15% up from the step they were on, so they lead their sections clearly. */
+.growfund-donation-layout .growfund-donation-section > h2,
+.growfund-donation-section .growfund-campaign-tab-content-title {
+  font-size: calc(var(--growfund-font-size-xl) * 1.15);
+}
+.growfund-donation-section .growfund-rich-text-content > :is(h1, h2, h3, h4) {
+  font-size: calc(var(--growfund-font-size-xl) * 1.15);
+  font-weight: var(--growfund-font-weight-semibold);
+  line-height: 1.4;
+}
+.growfund-donation-layout .growfund-donation-section div.growfund-rich-text-content > :is(h1, h2, h3, h4) {
+  font-size: calc(var(--growfund-font-size-xl) * 1.15) !important;
+}
+
+/* The story opens with its own heading, so it needs no "Story" above it. Kept for screen readers. */
+.growfund-donation-section .growfund-campaign-tab-content-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Nothing said yet: one soft prompt and one quiet line, not two framed boxes. */
+.growfund-donation-body .growfund-comment-container p.growfund-comment-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--growfund-spacing-3);
+  margin: 0 0 var(--growfund-spacing-3);
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--growfund-bg-surface-secondary);
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donation-body .growfund-comment-content-list div.growfund-empty-comment-div {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.growfund-donation-body .growfund-empty-comment-div h3 {
+  margin: 0;
+  color: var(--growfund-text-secondary);
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-normal);
+}
+.growfund-donation-body .growfund-empty-comment-div p {
+  display: none;
+}
+.growfund-donation-body .growfund-empty-comment-div.growfund-hidden {
+  display: none;
+}
+
+/* ---- Phones and tablets ---- */
+
+/* The amounts keep their height and share one row for as long as they can. */
+.growfund-donation-amounts > * {
+  flex: 1 1 48px;
+  min-height: 42px;
+}
+.growfund-donation-amounts span {
+  padding-inline: 2px;
+}
+
+@media (max-width: 900px) {
+  /* Small text links get a finger-sized area without moving what is around them. */
+  .growfund-update-replies-toggle,
+  .growfund-meta-reply,
+  .growfund-donation-fund select,
+  .growfund-campaign-single-page-growfund-recommendations-explore {
+    min-height: 40px;
+  }
+  .growfund-meta-reply {
+    margin: -6px 0 -8px;
+    padding-right: var(--growfund-spacing-4);
+  }
+  .growfund-donation-section .growfund-faq-list-question-wrapper > * {
+    min-height: 48px;
+  }
+  .growfund-donation-tribute {
+    min-height: 36px;
+  }
+}
+
+/* A field under 16px makes an iPhone zoom the whole page when it is tapped. */
+@media (max-width: 900px) {
+  .growfund-donation-give .growfund-donation-other,
+  .growfund-donation-body .growfund-comment-input-box textarea.growfund-comment-textarea,
+  .growfund-share-sheet-link input {
+    font-size: 16px;
+  }
+}
+
+/* Tablets have the width for donors two to a row, so the story starts sooner. */
+@media (min-width: 600px) and (max-width: 900px) {
+  .growfund-donation-card .growfund-donor-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A short desktop window cannot hold five donors beside the story without scrolling the card. */
+@media (min-width: 901px) and (max-height: 860px) {
+  .growfund-donation-card .growfund-donor-list-item:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .growfund-campaign-single-page-growfund-recommendations-title {
+    font-size: var(--growfund-font-size-xl);
+  }
+}
+
+/* "Other" is a button among labels: same box, same line. */
+.growfund-donation-amounts > .growfund-donation-other-toggle {
+  margin: 0;
+  align-self: stretch;
+}
+.growfund-donation-amounts > label > span {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 359px) {
+  .growfund-donation-amounts {
+    column-gap: 4px;
+  }
+  .growfund-donation-amounts > * {
+    flex-basis: 40px;
+    font-size: var(--growfund-font-size-sm);
+  }
+  .growfund-donation-secondary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A phone on its side: the whole photo should fit on the screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .growfund-donation-layout .growfund-media-slider-container {
+    aspect-ratio: auto;
+    width: 100%;
+    height: 78vh;
+  }
+}
+
+/* ---- Reward mode: the donation layout, with compact rewards ---- */
+/* The heart means a gift; a pledge buys something. */
+.growfund-reward-layout .growfund-campaign-single-page-right-content-back-button::before {
+  content: none;
+}
+.growfund-reward-layout .growfund-donation-section {
+  scroll-margin-top: 48px;
+}
+
+
+/* Wide screens: one right column, the pledge card and then the rewards. It scrolls with the page,
+   since a card that stayed put would sit on top of them. */
+@media (min-width: 901px) {
+  .growfund-reward-layout {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .growfund-reward-side {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    min-width: 0;
+  }
+  .growfund-reward-side > .growfund-donation-section {
+    margin-top: var(--growfund-spacing-5);
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* The funding card keeps its own look inside the new layout. */
+.growfund-reward-side {
+  min-width: 0;
+}
+.growfund-reward-side > .growfund-campaign-single-page-right-content-wrapper {
+  width: 100%;
+}
+.growfund-reward-side .growfund-campaign-single-page-right-content-back-button-wrapper .growfund-donation-secondary {
+  width: 100%;
+}
+
+/* The reward cards as they are, one under another. */
+.growfund-reward-layout .growfund-reward-tab-content-grid,
+.growfund-reward-layout .growfund-reward-tab-content-grid > div:not(.growfund-campaign-reward-card) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-4);
+}
+.growfund-reward-layout .growfund-reward-tab-content-grid .growfund-campaign-reward-card {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+/* The layout clears paragraph margins, which the card's description relies on. */
+.growfund-reward-layout .growfund-reward-tab-content-grid p.growfund-campaign-reward-content-description {
+  margin-bottom: var(--growfund-spacing-3);
+}
+
+/* The layout clears paragraph margins, which the funding card relied on for its spacing. */
+.growfund-reward-side p.growfund-campaign-single-page-right-content-goal {
+  margin: 4px 0 var(--growfund-spacing-3);
+}
+.growfund-reward-side p.growfund-campaign-single-page-right-content-backer-count {
+  margin-top: var(--growfund-spacing-3);
+}
+.growfund-reward-side p.growfund-campaign-single-page-right-content-funding-type {
+  margin: var(--growfund-spacing-4) 0 var(--growfund-spacing-3);
+}
+
+/* Reward mode: three rewards until asked for more. */
+.growfund-reward-layout .growfund-donation-section:not(.is-showing-all) .growfund-reward-tab-content-grid .growfund-campaign-reward-card:nth-of-type(n + 4) {
+  display: none;
+}
+.growfund-rewards-more,
+.growfund-pledge-free {
+  width: 100%;
+  margin-top: var(--growfund-spacing-4);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 12px;
+  background: var(--growfund-bg-surface);
+}
+.growfund-rewards-more {
+  padding: var(--growfund-spacing-3);
+  font: inherit;
+  font-weight: var(--growfund-font-weight-semibold);
+  color: var(--growfund-text-primary);
+  cursor: pointer;
+}
+.growfund-pledge-free {
+  padding: var(--growfund-spacing-4);
+}
+.growfund-pledge-free label {
+  display: block;
+  margin-bottom: var(--growfund-spacing-2);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-pledge-free > div {
+  display: flex;
+  gap: var(--growfund-spacing-2);
+}
+.growfund-reward-layout .growfund-pledge-free input[type="number"] {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 8px;
+  font-size: 16px; /* anything smaller and iPhones zoom in on focus */
+}
+.growfund-pledge-free button {
+  min-width: 96px;
+  padding: 0 var(--growfund-spacing-4);
+  height: 44px;
+}
+
+/* The bar that follows the reader. Under the pop-ups, over the page. */
+.growfund-pledge-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  background: var(--growfund-bg-surface);
+  border-bottom: 1px solid var(--growfund-border-border);
+}
+.growfund-pledge-bar[hidden] {
+  display: none;
+}
+.admin-bar .growfund-pledge-bar {
+  top: 32px;
+}
+.growfund-pledge-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-5);
+  /* The side space sits outside the 1120px, so the bar's ends meet the columns'. */
+  box-sizing: border-box;
+  max-width: calc(1120px + 2 * var(--growfund-spacing-4));
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 0 var(--growfund-spacing-4);
+}
+.growfund-pledge-bar nav {
+  display: flex;
+  gap: var(--growfund-spacing-5);
+  margin-right: auto;
+}
+.growfund-pledge-bar nav a {
+  color: var(--growfund-text-secondary);
+  text-decoration: none;
+}
+.growfund-pledge-bar nav a:hover {
+  color: var(--growfund-text-primary);
+}
+.growfund-pledge-bar p {
+  margin: 0;
+  color: var(--growfund-text-secondary);
+  white-space: nowrap;
+}
+.growfund-pledge-bar p strong {
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-pledge-bar .growfund-pledge-bar-button {
+  min-height: 40px;
+  padding: 0 var(--growfund-spacing-4);
+  white-space: nowrap;
+}
+.growfund-reward-layout .growfund-donation-section {
+  scroll-margin-top: 108px;
+}
+@media (max-width: 900px) {
+  .growfund-pledge-bar,
+  .admin-bar .growfund-pledge-bar {
+    top: auto;
+    bottom: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--growfund-border-border);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .growfund-pledge-bar nav,
+  .growfund-pledge-bar.is-closed {
+    display: none;
+  }
+  .growfund-pledge-bar p {
+    margin-right: auto;
+  }
+  .growfund-reward-layout .growfund-donation-section {
+    scroll-margin-top: var(--growfund-spacing-4);
+  }
+  /* Room for the bar, so it never sits on the last thing on the page. */
+  .growfund-campaign-single-page:has(.growfund-pledge-bar) {
+    padding-bottom: 76px;
+  }
+}
+/* The tab panel's own margins would stack on the heading's and on what follows the cards. */
+.growfund-reward-layout .growfund-donation-section .growfund-reward-tab-content-grid {
+  margin-block: 0;
+}
+/* White, like the reward cards under it and the donation card. */
+.growfund-reward-layout .growfund-reward-side > .growfund-campaign-single-page-right-content-wrapper {
+  background: var(--growfund-bg-surface);
+}
+/* Same corners as the field and the other buttons; the bare button class leaves them square. */
+.growfund-reward-layout .growfund-pledge-free button,
+.growfund-pledge-bar .growfund-pledge-bar-button {
+  border: 0;
+  border-radius: 8px;
+}
+
+/* The funding notice is the last thing in the card now, so it needs no divider under it. */
+.growfund-reward-side .growfund-campaign-single-page-right-content-info {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.growfund-reward-side .growfund-campaign-single-page-right-content-info:empty {
+  display: none;
+}
+
+/* Backers and time left: a big figure over a small label, one under the other. */
+.growfund-reward-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-4);
+  margin: var(--growfund-spacing-5) 0 0;
+}
+.growfund-reward-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.growfund-reward-stats dd {
+  margin: 0;
+  font-size: var(--growfund-font-size-3xl, 28px);
+  font-weight: var(--growfund-font-weight-semibold);
+  line-height: 1.1;
+  color: var(--growfund-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.growfund-reward-stats dt {
+  margin-top: 2px;
+  font-size: var(--growfund-font-size-md);
+  color: var(--growfund-text-secondary);
+}
+.growfund-reward-stats {
+  margin-bottom: var(--growfund-spacing-5);
+}
+
+/* The description belongs to the title, so they sit close. */
+.growfund-donation-layout .growfund-campaign-single-page-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  line-height: 1.15;
+}
+.growfund-donation-layout .growfund-campaign-single-page-description {
+  margin-top: var(--growfund-spacing-2);
+}
+.growfund-donation-layout .growfund-campaign-single-page-description {
+  margin-bottom: var(--growfund-spacing-4);
+}
+.growfund-donation-layout .growfund-campaign-single-page-description {
+  margin-bottom: var(--growfund-spacing-6);
+}
+
+/* Counts beside the links, and an underline on the section being read. */
+.growfund-pledge-bar nav a {
+  position: relative;
+  padding: 6px 0;
+}
+.growfund-pledge-bar nav a sup {
+  margin-left: 2px;
+  font-size: 0.7em;
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-pledge-bar nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--growfund-bg-fill-brand);
+  transform: scaleX(0);
+  transition: transform 0.15s ease;
+}
+.growfund-pledge-bar nav a.is-active {
+  color: var(--growfund-text-primary);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-pledge-bar nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* In the card column, under the funding details, set off by a line. */
+.growfund-card-fundraiser {
+  margin-top: var(--growfund-spacing-4);
+  padding: var(--growfund-spacing-4) 0 0;
+  border-top: 1px solid var(--growfund-border-secondary);
+}
+.growfund-card-fundraiser p {
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-card-fundraiser {
+  padding-bottom: 0;
+}
+.growfund-card-fundraiser .growfund-donation-avatar {
+  margin-left: 0;
+}
+
+/* Recent donations in the card: a green initial, name over time, and the amount on the right. */
+.growfund-donation-card .growfund-donor-list {
+  gap: 0;
+}
+.growfund-donation-card .growfund-donor-list-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--growfund-border-secondary);
+}
+.growfund-donation-card .growfund-donor-list-item:last-child {
+  border-bottom: none;
+}
+.growfund-donation-card .growfund-donor-list-item,
+.growfund-donation-card .growfund-donor-list-item-wrapper,
+.growfund-donation-card .growfund-donor-list-details {
+  width: 100%;
+  box-sizing: border-box;
+}
+.growfund-donation-card .growfund-donor-list-item-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-3);
+}
+.growfund-donation-card .growfund-donor-list-icon-container,
+.growfund-donation-layout > .growfund-donation-card .growfund-donor-list-icon-container {
+  background: var(--growfund-green-percentage);
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-donation-card .growfund-donor-list-icon-container:has(.growfund-donor-list-initial) svg {
+  display: none;
+}
+.growfund-donation-card .growfund-donor-list-initial {
+  display: block;
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-card .growfund-donor-list-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--growfund-spacing-3);
+  flex: 1;
+  min-width: 0;
+}
+.growfund-donation-card .growfund-donor-list-info-top,
+.growfund-donation-card .growfund-donor-list-info-bottom {
+  display: contents;
+}
+.growfund-donation-card .growfund-donor-list-name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+}
+.growfund-donation-card .growfund-donor-list-time {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: var(--growfund-font-size-sm);
+  color: var(--growfund-text-secondary);
+}
+.growfund-donation-card .growfund-donor-list-amount {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--growfund-bg-fill-brand);
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-card .growfund-donor-list-dot {
+  display: none;
+}
+.growfund-donation-card .growfund-donor-list-time {
+  margin-top: 4px;
+}
+
+/* ---- Funding card: one type scale and one rhythm, for both modes ----
+   Figures 24/20, titles 14 semibold, body 14, labels 13, small print 12.
+   Sections are set 16px from their divider; a title sits 12px above what it names. */
+.growfund-donation-card .growfund-donation-raised,
+.growfund-donation-card .growfund-donation-raised span {
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donation-card .growfund-donation-raised strong,
+.growfund-campaign-single-page-right-content-raised-amount {
+  font-size: 24px;
+}
+.growfund-reward-stats {
+  gap: var(--growfund-spacing-3);
+  margin: var(--growfund-spacing-4) 0;
+}
+.growfund-reward-stats dd {
+  font-size: 20px;
+}
+.growfund-reward-stats dt {
+  margin-top: 0;
+  font-size: 13px;
+}
+.growfund-donation-give fieldset legend,
+.growfund-donation-card .growfund-donation-recent {
+  margin: 0 0 var(--growfund-spacing-3);
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-semibold);
+  color: var(--growfund-text-primary);
+}
+.growfund-donation-card .growfund-donation-fund span {
+  font-size: 13px;
+}
+.growfund-donation-card .growfund-donation-deadline,
+.growfund-donation-card .growfund-donor-list-time {
+  font-size: 12px;
+}
+.growfund-donation-card .growfund-donor-list-time {
+  margin-top: 4px;
+}
+.growfund-donation-card .growfund-donor-list-item:first-child {
+  padding-top: 0;
+}
+
+/* "See all" is a button like Share and Save, not a bare link. */
+.growfund-donation-card .growfund-donor-list-actions {
+  margin-top: var(--growfund-spacing-3);
+}
+.growfund-donation-card .growfund-donor-list-button {
+  height: 40px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface);
+  color: var(--growfund-text-primary);
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+  cursor: pointer;
+}
+.growfund-donation-card .growfund-donor-list-button:hover {
+  border-color: var(--growfund-bg-fill-brand);
+  color: var(--growfund-bg-fill-brand);
+  text-decoration: none;
+}
+
+/* Donor circles are neutral grey with a dark initial, so the amount is the only colour in a row. */
+.growfund-donation-card .growfund-donor-list-icon-container,
+.growfund-donation-layout > .growfund-donation-card .growfund-donor-list-icon-container {
+  background: var(--growfund-bg-surface-secondary);
+  color: var(--growfund-text-primary);
+}
+
+/* The select's arrow, drawn by us so it sits the same distance from the edge as the text does from the left. */
+.growfund-donation-fund select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+/* A heading in the story sits 12px above its text, the same as the Updates, FAQ and Comments titles. */
+.growfund-donation-layout .growfund-donation-section div.growfund-rich-text-content > :is(h1, h2, h3, h4) {
+  margin-bottom: var(--growfund-spacing-3);
 }

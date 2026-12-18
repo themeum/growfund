@@ -54,12 +54,64 @@
 
     const totalDonationAmount = document.getElementById('total_donation_amount');
 
-    if (totalDonationAmount) totalDonationAmount.textContent = growfundToCurrency(amount);
+    if (totalDonationAmount) totalDonationAmount.textContent = growfundToCurrency(amount || 0);
 
     const totalDueAmount = document.getElementById('total_due_amount');
 
-    if (totalDueAmount) totalDueAmount.textContent = growfundToCurrency(amount);
+    if (totalDueAmount) totalDueAmount.textContent = growfundToCurrency(amount || 0);
+
+    // The button says what pressing it will give.
+    const page = document.querySelector('.growfund-donation-checkout-page');
+    const button = document.getElementById('growfund_checkout_page_donation_button');
+
+    if (page && button) {
+      const shown = growfundToCurrency(amount || 0).replace(/[.,]00(?!\d)/, '');
+      button.textContent =
+        amount > 0 ? page.dataset.donate.replace('%s', shown) : page.dataset.donateEmpty;
+    }
   }
+  // Lets browsers fill the form in one go.
+  function setUpFieldHints() {
+    const hints = {
+      'contact_info[first_name]': 'given-name',
+      'contact_info[last_name]': 'family-name',
+      'contact_info[email]': 'email',
+      'billing_address[address]': 'billing address-line1',
+      'billing_address[address_2]': 'billing address-line2',
+      'billing_address[city]': 'billing address-level2',
+      'billing_address[zip_code]': 'billing postal-code',
+    };
+
+    Object.keys(hints).forEach(function (name) {
+      const input = document.querySelector('input[name="' + name + '"]');
+      if (!input) return;
+      input.setAttribute('autocomplete', hints[name]);
+      if (!input.getAttribute('aria-label') && !input.labels?.length) {
+        input.setAttribute('aria-label', input.placeholder);
+      }
+    });
+  }
+
+  // The button stays usable so that pressing it says what is missing, rather than sitting greyed
+  // out without a reason. It is only disabled when there is no way to pay.
+  function setUpSubmit() {
+    const button = document.getElementById('growfund_checkout_page_donation_button');
+    const terms = document.getElementById('terms_agreement_checkbox');
+    const payment = document.querySelector('.growfund-payment-method-card');
+    const canPay = !payment || !!payment.querySelector('input[name="payment_method"]:not(:disabled)');
+
+    if (terms) terms.required = true;
+    button.disabled = !canPay;
+
+    // One donation per press: a second click while the page is loading must not send another.
+    button.form.addEventListener('submit', function () {
+      button.disabled = true;
+    });
+    window.addEventListener('pageshow', function () {
+      button.disabled = !canPay;
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     const donationAmounts = document.querySelectorAll(
       '.growfund-donation-checkout-page-donation-amount',
@@ -125,11 +177,19 @@
       });
     }
 
-    const termsAgreementCheckbox = document.getElementById('terms_agreement_checkbox');
-    termsAgreementCheckbox.addEventListener('click', function (event) {
-      const donationButton = document.getElementById('growfund_checkout_page_donation_button');
-      donationButton.disabled = !event.target.checked;
-    });
+    const change = document.getElementById('growfund_change_amount');
+
+    if (change) {
+      change.addEventListener('click', function () {
+        const wrapper = change.closest('.growfund-donation-checkout-page-donation-wrapper');
+        wrapper.classList.remove('is-collapsed');
+        change.parentElement.remove();
+        wrapper.querySelector('input:checked, #growfund_donation_custom_amount')?.focus();
+      });
+    }
+
+    setUpFieldHints();
+    setUpSubmit();
 
     const billingCountry = document.getElementById('billing_country');
     if (billingCountry) {

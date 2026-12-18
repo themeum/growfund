@@ -20,34 +20,17 @@ $growfund_categories = Arr::make($campaign_filter->categories)
         ];
 	})->toArray();
 
-$growfund_sort_order = $campaign_filter->order === 'asc' ? 'desc' : 'asc';
-$growfund_selected_order = !empty($campaign_filter->orderby) ? $campaign_filter->orderby . ':' . $growfund_sort_order : null;
+$growfund_selected_order = !empty($campaign_filter->orderby)
+    ? $campaign_filter->orderby . ':' . ($campaign_filter->order === 'asc' ? 'asc' : 'desc')
+    : null;
 
 $growfund_campaign_sort_options = [
-	[
-		'value' => 'created_date:asc',
-		'label' => __('Created Date (A to Z)', 'growfund')
-	],
-    [
-		'value' => 'created_date:desc',
-		'label' => __('Created Date (Z to A)', 'growfund')
-	],
-	[
-		'value' => 'start_date:asc',
-		'label' => __('Start Date (A to Z)', 'growfund')
-	],
-    [
-		'value' => 'start_date:desc',
-		'label' => __('Start Date (Z to A)', 'growfund')
-	],
-	[
-		'value' => 'end_date:asc',
-		'label' => __('End Date (A to Z)', 'growfund')
-    ],
-    [
-		'value' => 'end_date:desc',
-		'label' => __('End Date (Z to A)', 'growfund')
-	],
+    ['value' => 'created_date:desc', 'label' => __('Newest first', 'growfund')],
+    ['value' => 'created_date:asc', 'label' => __('Oldest first', 'growfund')],
+    ['value' => 'start_date:desc', 'label' => __('Start date: latest first', 'growfund')],
+    ['value' => 'start_date:asc', 'label' => __('Start date: earliest first', 'growfund')],
+    ['value' => 'end_date:asc', 'label' => __('End date: earliest first', 'growfund')],
+    ['value' => 'end_date:desc', 'label' => __('End date: latest first', 'growfund')],
 ];
 
 ?>
@@ -74,6 +57,7 @@ $growfund_campaign_sort_options = [
             $growfund_filter_button = new Button();
             $growfund_filter_button->classname = 'growfund-campaign-mobile-filter-button';
             $growfund_filter_button->svg_icon = 'assets/site/icon/filter.svg'; 
+            $growfund_filter_button->aria_label = __('Filters', 'growfund');
             growfund_render($growfund_filter_button);
             ?>
         </div>
@@ -117,7 +101,7 @@ $growfund_campaign_sort_options = [
                         <path d="M18.3337 3H1.66699L8.33366 10.8833V16.3333L11.667 18V10.8833L18.3337 3Z" stroke="#4D4D4D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg>
                 </div>
-                <h2 class="growfund-filter-modal-title">Filter</h2>
+                <h2 class="growfund-filter-modal-title"><?php esc_html_e('Filter', 'growfund'); ?></h2>
             </div>
 
             <div class="growfund-campaign-filter-modal-close-icon growfund-campaign-filter-modal-close" style="color: currentColor; width: 20px; height: 20px;">
@@ -132,12 +116,12 @@ $growfund_campaign_sort_options = [
                 <?php 
     
                 $growfund_filter_groups = [
-                    'Categories' => [
+                    __('Categories', 'growfund') => [
                         'name' => 'category_slug',
                         'selected_value' => $campaign_filter->category_slug,
                         'options' => $growfund_categories
                     ],
-                    'Sort By' => [
+                    __('Sort By', 'growfund') => [
                         'name' => 'orderby',
                         'selected_value' => $growfund_selected_order,
                         'options' => $growfund_campaign_sort_options

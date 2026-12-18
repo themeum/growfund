@@ -162,11 +162,8 @@ class Date
      */
     public static function human_readable_time_diff(string $date)
     {
-        $suffix = 'ago';
-
-        if (static::is_date_in_future_or_present($date)) {
-            $suffix = ' left';
-        }
+        // Only a moment still to come is time left; this very second has already happened.
+        $suffix = strtotime($date) > time() ? 'left' : 'ago';
 
         return human_time_diff(strtotime($date), time()) . ' ' . $suffix; 
     }

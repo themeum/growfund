@@ -121,3 +121,37 @@
     font-size: calc(var(--growfund-font-size-md) + 1px);
   }
 }
+
+.growfund-faq-tab-content-container {
+  gap: calc(var(--growfund-spacing-4) * 3);
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-faq-tab-content-header {
+  flex: 0 0 240px;
+}
+
+.growfund-faq-tab-content-title {
+  font-size: var(--growfund-font-size-2xl);
+  line-height: 1.3;
+  margin: var(--growfund-spacing-3) 0 0;
+}
+
+@media (max-width: 1024px) {
+  .growfund-faq-tab-content-header {
+    flex-basis: auto;
+  }
+
+  .growfund-faq-tab-content-title {
+    margin-top: 0;
+  }
+
+  .growfund-faq-tab-content-container .growfund-faq-list {
+    width: 100%;
+  }
+}
+
+/* Every tab starts the same distance below the tab bar. */
+.growfund-faq-tab-content-container {
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}

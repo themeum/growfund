@@ -25,6 +25,5 @@ AjaxRouter::add_action('growfund_ajax_bookmark_campaign', [CampaignController::c
     ->with_nonce(growfund_with_prefix('site_nonce'))
     ->for_authenticated();
 
-AjaxRouter::add_action('growfund_ajax_donor_list', [DonorController::class, 'get_public_list'])
-    ->with_nonce(growfund_with_prefix('site_nonce'))
-    ->for_authenticated();
+// Open to visitors too: the list only holds what the campaign settings make public.
+AjaxRouter::add_action('growfund_ajax_donor_list', [DonorController::class, 'get_public_list'])->with_nonce(growfund_with_prefix('site_nonce'));

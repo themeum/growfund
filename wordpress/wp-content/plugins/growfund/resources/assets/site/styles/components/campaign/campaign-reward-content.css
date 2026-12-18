@@ -138,3 +138,49 @@
     line-height: 20px;
   }
 }
+
+.growfund-campaign-reward-content-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-2);
+  margin: 0;
+  padding: var(--growfund-spacing-3) 0;
+  border-top: 1px solid var(--growfund-border-border);
+  list-style: none;
+  font-size: var(--growfund-font-size-md);
+  color: var(--growfund-text-primary);
+}
+
+.growfund-campaign-reward-content-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--growfund-spacing-2);
+  line-height: 20px;
+}
+
+/* The icon box is one line tall, so it stays level with the text even if the text wraps. */
+.growfund-campaign-reward-content-facts svg {
+  width: 16px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.growfund-campaign-reward-content-included-section .growfund-campaign-reward-content-item-pill {
+  padding: var(--growfund-spacing-1);
+  padding-right: var(--growfund-spacing-3);
+  gap: var(--growfund-spacing-2);
+}
+
+.growfund-campaign-reward-content-included-section .growfund-campaign-reward-content-item-pill img {
+  width: 32px;
+  height: 32px;
+}
+
+.growfund-campaign-reward-content-item-pill .growfund-campaign-reward-content-item-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.growfund-campaign-reward-content-item-pill .growfund-campaign-reward-content-item-quantity {
+  color: var(--growfund-text-secondary);
+}

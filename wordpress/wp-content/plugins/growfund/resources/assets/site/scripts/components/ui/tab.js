@@ -16,7 +16,10 @@
       const tabButtons = wrapper.querySelectorAll('[data-growfund-tab-contents-trigger]');
       const tabPanels = wrapper.querySelectorAll('[data-growfund-tab-contents-panel]');
 
-      function activateTab(key) {
+      const firstKey = tabButtons[0]?.dataset.growfundTabContentsTrigger;
+
+      // updateUrl is for tabs the visitor picks, so that loading a page leaves its address alone.
+      function activateTab(key, updateUrl = false) {
         dispatchTabTrigger(key);
         tabButtons.forEach((btn) => {
           if (btn.dataset.growfundTabContentsTrigger === key) {
@@ -38,9 +41,11 @@
           }
         });
 
-        // Update URL hash
-        if (window.location.hash.slice(1) !== key) {
-          window.history.pushState(null, null, `#${key}`);
+        // The first tab is the page itself, so it needs no hash.
+        const hash = key === firstKey ? '' : `#${key}`;
+
+        if (updateUrl && window.location.hash !== hash) {
+          window.history.pushState(null, '', hash || window.location.pathname + window.location.search);
         }
       }
 
@@ -49,7 +54,7 @@
         button.addEventListener('click', (e) => {
           e.preventDefault();
           const key = button.dataset.growfundTabContentsTrigger;
-          activateTab(key);
+          activateTab(key, true);
         });
       });
 
@@ -60,17 +65,16 @@
         wrapper.querySelector(`[data-growfund-tab-contents-trigger="${initialHash}"]`)
       ) {
         activateTab(initialHash);
-      } else if (tabButtons.length > 0) {
-        activateTab(tabButtons[0].dataset.growfundTabContentsTrigger);
+      } else if (firstKey) {
+        activateTab(firstKey);
       }
 
       // Handle back/forward browser buttons
       window.addEventListener('popstate', () => {
         const currentHash = window.location.hash.slice(1);
-        if (
-          currentHash &&
-          wrapper.querySelector(`[data-growfund-tab-contents-trigger="${currentHash}"]`)
-        ) {
+        if (!currentHash && firstKey) {
+          activateTab(firstKey);
+        } else if (wrapper.querySelector(`[data-growfund-tab-contents-trigger="${currentHash}"]`)) {
           activateTab(currentHash);
         }
       });

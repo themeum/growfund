@@ -56,3 +56,53 @@
   margin-bottom: calc(var(--growfund-spacing-4) * 3);
   align-items: start;
 }
+
+/* The page title above a campaign grid lines up with the grid, not the narrow reading column. */
+main:has(.growfund-campaign-archive-page) .wp-block-post-title {
+  max-width: var(--growfund-max-width);
+}
+
+.growfund-campaign-archive-page-content {
+  padding: 0 0 var(--growfund-spacing-4);
+}
+
+.growfund-campaign-filter {
+  margin-bottom: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-campaign-archive-page-campaigns-list-section {
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-campaign-archive-page-campaigns-listing-header {
+  margin: 0;
+}
+
+/* Three across by default. Each card keeps at least 280px, so narrower windows drop to two, then one. */
+.growfund-archive-page-campaign-list {
+  --growfund-columns: 3;
+  --growfund-list-gap: calc(var(--growfund-spacing-1) * 6);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(280px, calc((100% - (var(--growfund-columns) - 1) * var(--growfund-list-gap)) / var(--growfund-columns))), 1fr)
+  );
+  align-items: stretch;
+}
+
+.growfund-archive-page-campaign-list .growfund-campaign-card-wrapper {
+  max-width: none;
+}
+
+.growfund-archive-page-empty {
+  padding: calc(var(--growfund-spacing-4) * 3) var(--growfund-spacing-4);
+  border: 1px dashed var(--growfund-border-border);
+  border-radius: var(--growfund-radius-xl);
+  text-align: center;
+  color: var(--growfund-text-primary);
+}
+.growfund-archive-page-empty a {
+  display: inline-block;
+  margin-top: var(--growfund-spacing-3);
+  text-decoration: underline;
+}
+

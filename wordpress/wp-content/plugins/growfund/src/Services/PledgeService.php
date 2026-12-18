@@ -786,6 +786,12 @@ class PledgeService
 
         $reward_service = new RewardService();
 
+        if (!empty($dto->reward_id) && !$reward_service->belongs_to_campaign($dto->reward_id, $dto->campaign_id)) {
+            throw ValidationException::with_errors([
+                'reward_id' => [esc_html__('This reward is not part of this campaign', 'growfund')]
+            ]);
+        }
+
         if ($dto->pledge_option === PledgeOption::WITH_REWARDS) {
             $reward = $reward_service->get_by_id($dto->reward_id);
             $this->check_reward_constraints($reward);

@@ -88,6 +88,16 @@ $growfund_input_amount = growfund_input_get('amount', 0, Sanitizer::FLOAT);
                     <span class="growfund-pledge-checkout-page-left-section-title"><?php esc_html_e('Checkout', 'growfund'); ?></span>
                 </div>
 
+                <p class="growfund-pledge-checkout-page-campaign">
+                    <?php
+                    growfund_echo_safe_html(sprintf(
+                        /* translators: %s: campaign title */
+                        esc_html__('You are backing %s', 'growfund'),
+                        '<strong>' . esc_html($pledge_checkout_page->campaign->title) . '</strong>'
+                    ));
+                    ?>
+                </p>
+
                 <?php if ($growfund_checkout_has_reward) : ?>
                     <div class="growfund-pledge-checkout-page-left-section-rewards">
                         <div class="growfund-pledge-checkout-page-left-section-rewards-title">
@@ -149,7 +159,7 @@ $growfund_input_amount = growfund_input_get('amount', 0, Sanitizer::FLOAT);
                 <div class="growfund-pledge-checkout-page-left-section-bonus-support-shipping-fee">
                     <div class="growfund-pledge-checkout-page-left-section-bonus-support">
                         <span class="growfund-pledge-checkout-page-left-section-bonus-support-text">
-                            <?php $growfund_checkout_has_reward ? esc_html_e('Bonus Support', 'growfund') : esc_html_e('Pledge without Amount', 'growfund'); ?>
+                            <?php $growfund_checkout_has_reward ? esc_html_e('Bonus Support', 'growfund') : esc_html_e('Pledge without a reward', 'growfund'); ?>
                         </span>
                         <span class="growfund-pledge-checkout-page-left-section-bonus-support-amount">
                             <?php
@@ -289,7 +299,7 @@ $growfund_input_amount = growfund_input_get('amount', 0, Sanitizer::FLOAT);
                                     $growfund_city_field->value       = $growfund_shipping_address['city'] ?? null;
                                     $growfund_city_field->id          = 'shipping_city';
                                     $growfund_city_field->classname       = 'growfund-pledge-checkout-page-right-section-shipping-city';
-                                    $growfund_city_field->placeholder = __('Select city', 'growfund');
+                                    $growfund_city_field->placeholder = __('City', 'growfund');
                                     $growfund_city_field->error_msg = growfund_flash_get_message('checkout_form_errors')['shipping_address.city'][0] ?? '';
 
                                     growfund_render($growfund_city_field);
@@ -376,7 +386,7 @@ $growfund_input_amount = growfund_input_get('amount', 0, Sanitizer::FLOAT);
                                 $growfund_city_field->value       = $growfund_billing_address['city'] ?? null;
                                 $growfund_city_field->id          = 'billing_city';
                                 $growfund_city_field->classname   = 'growfund-pledge-checkout-page-right-section-shipping-city';
-                                $growfund_city_field->placeholder = __('Select city', 'growfund');
+                                $growfund_city_field->placeholder = __('City', 'growfund');
                                 $growfund_city_field->error_msg = growfund_flash_get_message('checkout_form_errors')['billing_address.city'][0] ?? '';
 
                                 growfund_render($growfund_city_field);
@@ -412,7 +422,11 @@ $growfund_input_amount = growfund_input_get('amount', 0, Sanitizer::FLOAT);
                         $growfund_terms_agreement = new CheckboxField();
                         $growfund_terms_agreement->name  = 'terms_agreement';
                         $growfund_terms_agreement->id    = 'terms_agreement_checkbox';
-                        $growfund_terms_agreement->label = $growfund_checkout_consent ? $growfund_checkout_consent : __('I have read and agree to the terms and conditions above.', 'growfund');
+                        $growfund_terms_agreement->label = $growfund_checkout_consent ? $growfund_checkout_consent : sprintf(
+                            /* translators: %s: link to the terms and conditions */
+                            __('I have read and agree to the %s.', 'growfund'),
+                            '<a href="' . esc_url(growfund_terms_and_conditions_url()) . '" target="_blank">' . esc_html__('terms and conditions', 'growfund') . '</a>'
+                        );
                         $growfund_terms_agreement->checked = false;
 
                         growfund_render($growfund_terms_agreement);
@@ -425,7 +439,7 @@ $growfund_input_amount = growfund_input_get('amount', 0, Sanitizer::FLOAT);
                             $growfund_pledge_button->classname = 'growfund-pledge-checkout-page-right-section-pledge-button growfund-branding-btn';
                             $growfund_pledge_button->label = __('Pledge Now', 'growfund');
                             $growfund_pledge_button->type  = 'submit';
-                            $growfund_pledge_button->disabled = true;
+                            $growfund_pledge_button->disabled = false;
 
                             growfund_render($growfund_pledge_button);
                             ?>
@@ -436,8 +450,8 @@ $growfund_input_amount = growfund_input_get('amount', 0, Sanitizer::FLOAT);
                             growfund_echo_safe_html(sprintf(
                                     /* translators: 1: Terms of Use link, 2: Privacy Policy link */
                                     __('By submitting your pledge, you agree to our %1$s and %2$s.', 'growfund'), 
-                                    '<a href="' . esc_url(growfund_terms_and_conditions_url()) . '">' . __('Terms of Use', 'growfund') . '</a>',
-                                    '<a href="' . esc_url(growfund_privacy_policy_url()) . '">' . __('Privacy Policy', 'growfund') . '</a>'
+                                    '<a href="' . esc_url(growfund_terms_and_conditions_url()) . '" target="_blank">' . __('Terms of Use', 'growfund') . '</a>',
+                                    '<a href="' . esc_url(growfund_privacy_policy_url()) . '" target="_blank">' . __('Privacy Policy', 'growfund') . '</a>'
                             )); 
                             ?>
                         </div>

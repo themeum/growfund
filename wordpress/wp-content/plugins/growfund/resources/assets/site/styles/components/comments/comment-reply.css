@@ -23,3 +23,24 @@
   top: 0px;
   height: 24px;
 }
+
+/* The connector follows the 40px avatar. A small corner leaves a straight run that sits exactly
+   on the thread line, and starting a little higher closes the gap above the last reply. */
+.growfund-comment-item.growfund-is-reply .growfund-reply-hook {
+  left: -28px;
+  top: -8px;
+  width: 28px;
+  height: 28px;
+  border-bottom-left-radius: 10px;
+}
+
+/* Thread lines are as fine as the borders around them. */
+.growfund-comment-item .growfund-v-line {
+  width: 1px;
+  background-color: var(--growfund-border-border);
+}
+
+.growfund-comment-item.growfund-is-reply .growfund-reply-hook {
+  border-left: 1px solid var(--growfund-border-border);
+  border-bottom: 1px solid var(--growfund-border-border);
+}

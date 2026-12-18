@@ -30,7 +30,7 @@ class CampaignController
         $filters_dto->limit = $request->get_int('per_page', 12);
         $filters_dto->search = $request->get_string('search');
         $filters_dto->category_slug = $request->get_string('category_slug');
-        $filters_dto->orderby = $request->get_column('orderby', 'ID', ['ID', 'post_title']);
+        $filters_dto->orderby = $request->get_column('orderby', 'ID', ['ID', 'post_title', 'created_date', 'start_date', 'end_date']);
         $filters_dto->order = $request->get_string('order');
         $filters_dto->status = 'launched-and-beyond';
 
