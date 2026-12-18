@@ -571,6 +571,9 @@ class CampaignService
             $dto->fundraiser_id = $campaign->author->id;
         }
 
+        // The launched queries match an open end date by '', and a null would be stored as SQL NULL, which never matches.
+        $dto->end_date = $dto->end_date ?? '';
+
         PostMeta::update_many($campaign_id, $dto->get_meta(['collaborators', 'start_date']));
 
         $this->continue_campaign_when_reaching_action_is_changed($campaign, $dto);
