@@ -29,6 +29,7 @@ class CampaignList extends Shortcode
      * - author_id = campaign creator id
      * - start_date = start date in 'Y-m-d' format -- filter by start date
      * - end_date = end date in 'Y-m-d' format -- filter by end date
+     * - columns = 1 to 6 -- the most cards in a row; leave it out to fit as many as the width allows
      */
     public function callback($shortcode_attr, string $content = '', string $shortcode_tag = '')
     {
@@ -48,6 +49,10 @@ class CampaignList extends Shortcode
         $campaign_list = new CampaignListView();
         $campaign_list->campaigns = $paginated->results;
         $campaign_list->classname = 'growfund-shortcode-campaign-list';
+
+        // Narrow screens still get fewer: a card never gets narrower than its minimum width.
+        $columns = is_array($shortcode_attr) ? (int) ($shortcode_attr['columns'] ?? 0) : 0;
+        $campaign_list->columns = $columns >= 1 && $columns <= 6 ? $columns : 0;
 
         return growfund_get_html($campaign_list);
     }

@@ -1,5 +1,5 @@
 .growfund-campaign-list {
-  max-width: 1200px;
+  max-width: var(--wp--style--global--wide-size, 1280px);
   margin: 0 auto;
   padding: var(--growfund-spacing-5);
 }
@@ -9,6 +9,16 @@
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: calc(var(--growfund-spacing-1) * 6);
   align-items: stretch;
+}
+
+/* A chosen number of columns is a ceiling: each card is still at least 280px, so phones get one. */
+.growfund-shortcode-campaign-list.has-columns {
+  --growfund-list-gap: calc(var(--growfund-spacing-1) * 6);
+  gap: var(--growfund-list-gap);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(280px, calc((100% - (var(--growfund-columns) - 1) * var(--growfund-list-gap)) / var(--growfund-columns))), 1fr)
+  );
 }
 
 .growfund-campaign-card-wrapper {
@@ -26,7 +36,7 @@
   box-sizing: border-box;
   background: var(--growfund-bg-surface);
   border: 1px solid var(--growfund-border-border);
-  border-radius: 16px;
+  border-radius: 12px;
   text-decoration: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -50,7 +60,7 @@
   aspect-ratio: var(--growfund-aspect-ratio-16-9);
   overflow: hidden;
   background-color: var(--growfund-bg-gray-3);
-  border-radius: 15px 15px 0 0;
+  border-radius: 11px 11px 0 0;
 }
 
 .growfund-campaign-card-image img {
@@ -260,4 +270,117 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ---- Reward campaigns: a taller photo, who is backing, and a bar along the foot ---- */
+.growfund-campaign-card.is-reward {
+  position: relative;
+  overflow: hidden;
+}
+.is-reward .growfund-campaign-card-image {
+  aspect-ratio: 16 / 11;
+  border-radius: 0;
+}
+/* The whole card opens the campaign; the save button and its link sit above it. */
+.growfund-reward-card-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.is-reward .growfund-reward-card-save,
+.is-reward .growfund-campaign-card-media > .growfund-campaign-bookmark-button {
+  position: absolute;
+  top: var(--growfund-spacing-3);
+  right: var(--growfund-spacing-3);
+  z-index: 2;
+}
+.growfund-campaign-bookmark-button.growfund-campaign-card-bookmark-button.growfund-reward-card-save {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--growfund-bg-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.growfund-campaign-bookmark-button.growfund-campaign-card-bookmark-button.growfund-reward-card-save:hover {
+  background: var(--growfund-bg-surface);
+}
+.growfund-reward-card-backers {
+  position: absolute;
+  left: var(--growfund-spacing-3);
+  bottom: var(--growfund-spacing-3);
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--growfund-bg-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  font-size: var(--growfund-font-size-sm);
+  font-weight: var(--growfund-font-weight-semibold);
+  color: var(--growfund-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.is-reward .growfund-campaign-card-content {
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-4) var(--growfund-spacing-5);
+}
+.growfund-campaign-card-wrapper .growfund-reward-card-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--growfund-spacing-2);
+  margin: 0;
+  font-size: var(--growfund-font-size-xs, 12px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--growfund-text-secondary);
+}
+.growfund-reward-card-state strong {
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-reward-card-state.is-live strong,
+.growfund-reward-card-state.is-funded strong {
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-reward-card-state span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--growfund-font-size-sm);
+}
+.is-reward .growfund-campaign-card-title {
+  min-height: 0;
+  margin: var(--growfund-spacing-2) 0 var(--growfund-spacing-1);
+}
+.growfund-campaign-card-wrapper .growfund-reward-card-by {
+  margin: 0 0 var(--growfund-spacing-4);
+  font-size: var(--growfund-font-size-md);
+  color: var(--growfund-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.is-reward .growfund-campaign-card-footer {
+  align-items: flex-end;
+}
+.growfund-reward-card-arrow {
+  flex: none;
+  color: var(--growfund-text-secondary);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.is-reward:hover .growfund-reward-card-arrow {
+  color: var(--growfund-bg-fill-brand);
+  transform: translate(2px, -2px);
+}
+.growfund-reward-card-bar {
+  height: 6px;
+  background: var(--growfund-green-percentage);
+}
+.growfund-reward-card-bar span {
+  display: block;
+  height: 100%;
+  background: var(--growfund-bg-fill-brand);
 }

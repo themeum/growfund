@@ -21,6 +21,9 @@ class CampaignList extends View
     /** @var bool */
     public $has_more = false;
 
+    /** @var int The most cards in a row, or 0 to fit as many as the width allows. */
+    public $columns = 0;
+
     protected function get_template_dir()
     {
         return 'site/components/campaign';

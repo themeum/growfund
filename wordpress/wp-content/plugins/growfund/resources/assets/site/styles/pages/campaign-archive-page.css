@@ -57,10 +57,9 @@
   align-items: start;
 }
 
-/* Block themes hold page content to a narrow reading column. A grid of campaigns needs more. */
-.wp-block-post-content > .growfund-page-container:has(.growfund-campaign-archive-page),
+/* The page title above a campaign grid lines up with the grid, not the narrow reading column. */
 main:has(.growfund-campaign-archive-page) .wp-block-post-title {
-  max-width: var(--wp--style--global--wide-size, 1200px);
+  max-width: var(--growfund-max-width);
 }
 
 .growfund-campaign-archive-page-content {
@@ -79,8 +78,14 @@ main:has(.growfund-campaign-archive-page) .wp-block-post-title {
   margin: 0;
 }
 
+/* Three across by default. Each card keeps at least 280px, so narrower windows drop to two, then one. */
 .growfund-archive-page-campaign-list {
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  --growfund-columns: 3;
+  --growfund-list-gap: calc(var(--growfund-spacing-1) * 6);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(280px, calc((100% - (var(--growfund-columns) - 1) * var(--growfund-list-gap)) / var(--growfund-columns))), 1fr)
+  );
   align-items: stretch;
 }
 
