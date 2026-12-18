@@ -113,7 +113,7 @@ const TagsTable = () => {
         header: () => __('Name', 'growfund'),
         cell: (props) => (
           <span
-            className="group-hover/row:growfund-text-fg-emphasis hover:growfund-underline growfund-cursor-pointer growfund-break-all growfund-line-clamp-1"
+            className="group-hover/row:growfund-text-fg-brand hover:growfund-underline growfund-cursor-pointer growfund-break-all growfund-line-clamp-1"
             role="button"
             onKeyDown={noop}
             onClick={() => {

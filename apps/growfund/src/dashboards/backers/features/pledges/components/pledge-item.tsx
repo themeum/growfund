@@ -83,7 +83,7 @@ const PledgeItem = ({ pledge }: PledgeItemProps) => {
                   <div className="growfund-flex growfund-items-center growfund-gap-1">
                     <Gift className="growfund-size-4 growfund-text-icon-emphasis growfund-shrink-0" />
 
-                    <span className="growfund-typo-small growfund-text-fg-emphasis sm:growfund-hidden">
+                    <span className="growfund-typo-small growfund-text-fg-brand sm:growfund-hidden">
                       {sprintf(
                         /* translators: %d: number of reward items */
                         _n('%d item', '%d items', pledge.reward.items.length, 'growfund'),
@@ -94,14 +94,14 @@ const PledgeItem = ({ pledge }: PledgeItemProps) => {
                     <div className="growfund-hidden sm:growfund-flex sm:growfund-items-center sm:growfund-gap-1">
                       <span
                         title={pledge.reward.title}
-                        className="growfund-typo-small growfund-text-fg-emphasis growfund-truncate growfund-max-w-48"
+                        className="growfund-typo-small growfund-text-fg-brand growfund-truncate growfund-max-w-48"
                       >
                         {pledge.reward.title}
                       </span>
 
                       <DotSeparator className="growfund-bg-fg-emphasis growfund-mx-1" />
 
-                      <span className="growfund-typo-small growfund-text-fg-emphasis growfund-shrink-0">
+                      <span className="growfund-typo-small growfund-text-fg-brand growfund-shrink-0">
                         {sprintf(
                           /* translators: %d: number of reward items */
                           _n('%d item', '%d items', pledge.reward.items.length, 'growfund'),

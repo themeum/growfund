@@ -55,7 +55,7 @@ const MetricsCard = React.forwardRef<HTMLDivElement, MetricsCardProps>(
           className="growfund-typo-small growfund-font-medium growfund-text-fg-secondary growfund-flex growfund-items-center growfund-gap-2 growfund-transition-opacity lg:[&>[data-type=tooltip]]:growfund-opacity-0 lg:group-hover/metric-card:[&>[data-type=tooltip]]:growfund-opacity-100"
           title={data.label}
         >
-          <span className="growfund-truncate">
+          <span className="growfund-min-w-0">
             {data.label} {isPro && <ProBadge />}
           </span>
           {data.tooltip && <InfoTooltip>{data.tooltip}</InfoTooltip>}

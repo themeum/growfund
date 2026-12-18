@@ -41,6 +41,7 @@ function ProSwitchInput({
             )}
           >
             {label}
+            {' '}
             {showProBadge && <ProBadge />}
           </Label>
         )}

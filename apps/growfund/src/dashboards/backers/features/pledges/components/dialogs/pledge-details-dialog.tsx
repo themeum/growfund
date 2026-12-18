@@ -248,7 +248,7 @@ const PledgeDetailsDialog = ({
                                     <Button
                                       variant="link"
                                       size="sm"
-                                      className="growfund-flex growfund-items-center growfund-gap-2 growfund-text-fg-emphasis"
+                                      className="growfund-flex growfund-items-center growfund-gap-2 growfund-text-fg-brand"
                                       onClick={() => {
                                         handleDownload(item);
                                       }}

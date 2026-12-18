@@ -209,7 +209,7 @@ export function FileUploader({
             });
           }}
         >
-          <span className="growfund-typo-sm growfund-text-fg-emphasis growfund-font-regular">
+          <span className="growfund-typo-sm growfund-text-fg-brand growfund-font-regular">
             {isDragActive ? __('Drop file here', 'growfund') : __('Select file', 'growfund')}
           </span>
           <Paperclip className="growfund-size-4 growfund-text-icon-primary" />

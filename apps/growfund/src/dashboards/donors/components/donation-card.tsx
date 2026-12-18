@@ -97,7 +97,7 @@ const DonationCard = ({ donation }: { donation: Donation }) => {
                     {donation.campaign.title}
                   </div>
                   <DotFilledIcon className="growfund-w-4 growfund-h-4 growfund-shrink-0" />
-                  <div className="growfund-typo-small growfund-font-medium growfund-text-fg-emphasis growfund-truncate growfund-max-w-full">
+                  <div className="growfund-typo-small growfund-font-medium growfund-text-fg-brand growfund-truncate growfund-max-w-full">
                     {sprintf(__('Fund: %s', 'growfund'), donation.fund?.title)}
                   </div>
                 </div>

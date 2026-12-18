@@ -205,7 +205,7 @@ const Gallery = ({
           <div className="growfund-relative">
             <Button
               variant="outline"
-              className="growfund-rounded-md growfund-size-full hover:growfund-bg-white"
+              className="growfund-rounded-md growfund-h-full sm:growfund-h-full growfund-w-full hover:growfund-bg-white"
               onClick={onUpload}
             >
               {isLoading ? <LoadingSpinner /> : <Plus className="!growfund-size-6" />}

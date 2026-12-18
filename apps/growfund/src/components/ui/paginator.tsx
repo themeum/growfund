@@ -1,5 +1,4 @@
 import { __ } from '@wordpress/i18n';
-import { useMemo } from 'react';
 
 import {
   Pagination,
@@ -120,10 +119,8 @@ function Paginator({ totalItems, onPageChange, itemsPerPage, currentPage }: Pagi
             const pageNumber = page as number;
             const isActive = pageNumber === currentPage;
 
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            const shouldShowOnMobile = useMemo(() => {
-              return pageNumber === currentPage || pageNumber === currentPage + 1;
-            }, [pageNumber]);
+            // No hook here: the number of links changes from page to page.
+            const shouldShowOnMobile = isActive || pageNumber === currentPage + 1;
 
             return (
               <PaginationItem key={index}>

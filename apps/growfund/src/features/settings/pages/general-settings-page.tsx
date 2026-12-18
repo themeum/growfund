@@ -55,7 +55,9 @@ const GeneralSettingsPage = () => {
           <CardHeader>
             <CardTitle>{__('Basic Information', 'growfund')}</CardTitle>
             <CardDescription>
-              {__('Specify the location for donation collection and processing.', 'growfund')}
+              {isDonationMode
+? __('Specify the location for donation collection and processing.', 'growfund')
+: __('Specify the location for pledge collection and processing.', 'growfund')}
             </CardDescription>
           </CardHeader>
           <CardContent className="growfund-space-y-4">
@@ -82,7 +84,7 @@ const GeneralSettingsPage = () => {
             <CardTitle>{__('Organization Information', 'growfund')}</CardTitle>
             <CardDescription>
               {__(
-                'This information will be used in communications and displayed in relevant sections..',
+                'This information will be used in communications and displayed in relevant sections.',
                 'growfund',
               )}
             </CardDescription>
