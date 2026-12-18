@@ -91,7 +91,9 @@ const CampaignSettingsPage = () => {
           <CardHeader>
             <CardTitle>{__('Campaign Options', 'growfund')}</CardTitle>
             <CardDescription>
-              {__('Control how campaign details are displayed to donors.', 'growfund')}
+              {isDonationMode
+? __('Control how campaign details are displayed to donors.', 'growfund')
+: __('Control how campaign details are displayed to backers.', 'growfund')}
             </CardDescription>
           </CardHeader>
           <CardContent className="growfund-space-y-4">

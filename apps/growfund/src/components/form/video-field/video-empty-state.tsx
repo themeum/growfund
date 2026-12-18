@@ -57,7 +57,7 @@ const VideoEmptyState = React.forwardRef<HTMLDivElement, VideoEmptyStateProps>(
               </Button>
               <Button
                 variant="link"
-                className="growfund-text-fg-emphasis hover:growfund-no-underline"
+                className="growfund-text-fg-brand hover:growfund-text-fg-brand hover:growfund-underline"
                 onClick={(event) => {
                   event.stopPropagation();
                   setIsAddFromUrl(true);

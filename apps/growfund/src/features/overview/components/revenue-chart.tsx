@@ -40,7 +40,7 @@ const RevenueChart = ({
               toCurrencyCompact(value as number),
               __('Revenue', 'growfund'),
             ]}
-            yAxisFormatter={(value) => shortenNumber(value)}
+            yAxisFormatter={(value) => shortenNumber(value, 1).replace('.0', '')}
           />
         </LoadingSkeleton>
       </CardContent>

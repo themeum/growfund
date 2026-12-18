@@ -113,7 +113,7 @@ const SettingsSidebar = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
               href="https://growfund.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="growfund-typo-tiny growfund-text-fg-muted growfund-truncate hover:growfund-underline hover:growfund-text-fg-emphasis"
+              className="growfund-typo-tiny growfund-text-fg-muted growfund-truncate hover:growfund-underline hover:growfund-text-fg-brand"
               title="growfund.com"
             >
               growfund.com

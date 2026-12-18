@@ -28,7 +28,7 @@ const CollaboratorsFallback = () => {
           </p>
           <Button
             variant="link"
-            className="growfund-text-fg-emphasis"
+            className="growfund-text-fg-brand"
             onClick={() => {
               window.location.href = 'https://growfund.com/pricing';
             }}

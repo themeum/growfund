@@ -290,7 +290,7 @@ const DataTableContent = ({ className, ...props }: DataTableContentProps) => {
                     )}
                     style={{
                       width: `${cell.column.getSize()}px`,
-                      ...(isPinnedRight && { right: offset }),
+                      ...(isPinnedRight && { right: offset || cell.column.getAfter('right') }),
                       ...(isPinnedLeft && { left: offset }),
                     }}
                     data-cell="true"
@@ -350,7 +350,7 @@ const DataTableContent = ({ className, ...props }: DataTableContentProps) => {
                     )}
                     style={{
                       width: `${header.getSize()}px`,
-                      ...(isPinnedRight && { right: offset }),
+                      ...(isPinnedRight && { right: offset || header.column.getAfter('right') }),
                       ...(isPinnedLeft && { left: offset }),
                     }}
                   >
@@ -436,7 +436,7 @@ const DataTableWrapperHeader = memo(
                     </span>
                     <Button
                       variant="link"
-                      className="growfund-text-fg-emphasis"
+                      className="growfund-text-fg-brand"
                       size="sm"
                       onClick={() => {
                         table.toggleAllPageRowsSelected(!isAllPageRowsSelected);

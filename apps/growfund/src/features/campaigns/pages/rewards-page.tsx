@@ -45,7 +45,7 @@ const RewardsStep = () => {
       <Card className="growfund-w-full">
         <CardHeader className="growfund-px-4 sm:growfund-px-6">
           <CardTitle className="growfund-text-lg sm:growfund-text-xl">
-            {__('Create Rewards', 'growfund')}
+            {__('Rewards', 'growfund')}
           </CardTitle>
         </CardHeader>
         <Separator />

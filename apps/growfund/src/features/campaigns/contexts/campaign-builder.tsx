@@ -157,6 +157,13 @@ const CampaignBuilderContextProvider = ({ children }: PropsWithChildren) => {
     return currentStepRoute;
   });
 
+  // Keep the highlighted tab in step with the address, such as after the browser's Back button.
+  useEffect(() => {
+    if (steps.map((step) => step.value).includes(currentStepRoute)) {
+      setActiveStep(currentStepRoute);
+    }
+  }, [currentStepRoute, steps]);
+
   const navigate = useNavigate();
 
   const navigateToStep = useCallback(

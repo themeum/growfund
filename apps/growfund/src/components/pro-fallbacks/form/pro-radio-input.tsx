@@ -34,6 +34,7 @@ function ProRadioInput({
             )}
           >
             {label}
+            {' '}
             {showProBadge && <ProBadge />}
           </Label>
         )}

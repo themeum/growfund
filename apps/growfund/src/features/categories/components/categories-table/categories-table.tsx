@@ -128,14 +128,14 @@ const CategoriesTable = () => {
             {props.row.original.level > 1 ? (
               <span
                 title={props.getValue()}
-                className="growfund-text-fg-primary group-hover/row:growfund-text-fg-emphasis hover:growfund-underline growfund-cursor-pointer growfund-break-all growfund-line-clamp-1"
+                className="growfund-text-fg-primary group-hover/row:growfund-text-fg-brand hover:growfund-underline growfund-cursor-pointer growfund-break-all growfund-line-clamp-1"
               >
                 — {props.getValue()}
               </span>
             ) : (
               <span
                 title={props.getValue()}
-                className="growfund-text-fg-special-2 group-hover/row:growfund-text-fg-emphasis hover:growfund-underline growfund-cursor-pointer growfund-break-all growfund-line-clamp-1"
+                className="growfund-text-fg-special-2 group-hover/row:growfund-text-fg-brand hover:growfund-underline growfund-cursor-pointer growfund-break-all growfund-line-clamp-1"
               >
                 {props.getValue()}
               </span>

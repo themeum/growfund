@@ -30,6 +30,7 @@ function ProColorPickerInput({
           )}
         >
           {label}
+          {' '}
           {showProBadge && <ProBadge />}
         </Label>
       )}

@@ -64,6 +64,17 @@ const BasicStep = () => {
   });
   const isFeatured = useWatch({ control: form.control, name: 'is_featured' });
   const startDate = useWatch({ control: form.control, name: 'start_date' });
+  const location = useWatch({ control: form.control, name: 'location' });
+
+  // Campaigns migrated from WP Crowdfunding hold their location as plain text. List it, so the
+  // field shows what is saved instead of looking empty.
+  const locationOptions = useMemo(() => {
+    const options = locationsAsOptions();
+
+    if (!location || options.some((option) => option.value === location)) return options;
+
+    return [{ label: location, value: location }, ...options];
+  }, [location]);
 
   const permalinkUrl = useMemo(() => {
     const baseUrl = window.location.origin;
@@ -210,7 +221,7 @@ const BasicStep = () => {
               <ElementWrapper fallback={<CampaignLaunchDateFallback defaultValue={startDate} />}>
                 {CampaignLaunchDate && <CampaignLaunchDate />}
               </ElementWrapper>
-              <DashIcon className="growfund-text-icon-primary growfund-mt-10 growfund-flex-shrink-0 " />
+              <DashIcon className="growfund-text-icon-primary growfund-mt-[35px] growfund-flex-shrink-0" />
               <DatePickerField
                 control={form.control}
                 name="end_date"
@@ -224,7 +235,7 @@ const BasicStep = () => {
               control={form.control}
               name="location"
               label={__('Location', 'growfund')}
-              options={locationsAsOptions()}
+              options={locationOptions}
             />
             <TagsField control={form.control} name="tags" label={__('Tags', 'growfund')} />
             <ElementWrapper

@@ -38,6 +38,12 @@ const PaymentSettingsPage = () => {
     form.reset.call(null, {
       ...getDefaults(PaymentSettingsFormSchema._def.schema),
       ...paymentSettings,
+      // A site that never saved these gets none ticked, yet one is required to save anything here.
+      fundraiser_withdrawal_options: Object.values(
+        paymentSettings?.fundraiser_withdrawal_options ?? {},
+      ).some(Boolean)
+        ? paymentSettings?.fundraiser_withdrawal_options
+        : { is_active_paypal: false, is_active_bank_transfer: true, is_active_others: false },
     });
   }, [appConfig, form.reset]);
 
@@ -67,10 +73,9 @@ const PaymentSettingsPage = () => {
           <CardHeader>
             <CardTitle>{__('Monetization', 'growfund')}</CardTitle>
             <CardDescription>
-              {__(
-                'Select the platform or engine you want to use for collecting donations.',
-                'growfund',
-              )}
+              {isDonationMode
+? __('Select the platform or engine you want to use for collecting donations.', 'growfund')
+: __('Select the platform or engine you want to use for collecting pledges.', 'growfund')}
             </CardDescription>
           </CardHeader>
           <CardContent className="growfund-space-y-4">
@@ -98,10 +103,9 @@ const PaymentSettingsPage = () => {
               <CardHeader>
                 <CardTitle>{__('Currency & Formatting', 'growfund')}</CardTitle>
                 <CardDescription>
-                  {__(
-                    'Specify the currency settings for donation collection and processing.',
-                    'growfund',
-                  )}
+                  {isDonationMode
+? __('Specify the currency settings for donation collection and processing.', 'growfund')
+: __('Specify the currency settings for pledge collection and processing.', 'growfund')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="growfund-space-y-4">

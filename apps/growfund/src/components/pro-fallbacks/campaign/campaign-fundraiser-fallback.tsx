@@ -12,6 +12,7 @@ const CampaignFundraiserFallback = ({ fundraiser }: { fundraiser?: UserBasic | n
     <div className="growfund-space-y-2">
       <div className="growfund-typo-small growfund-font-medium growfund-text-fg-primary">
         {__('Fundraiser', 'growfund')}
+        {' '}
         {isAdmin && <ProBadge />}
       </div>
       <div className="growfund-border growfund-border-border growfund-rounded-md">

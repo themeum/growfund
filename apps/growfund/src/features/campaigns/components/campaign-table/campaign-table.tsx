@@ -402,7 +402,7 @@ const CampaignTable = ({ fundraiserId }: { fundraiserId?: string }) => {
         cell: (props) => (
           <Link
             to={RouteConfig.CampaignBuilder.buildLink({ id: props.row.original.id })}
-            className="growfund-cursor-pointer group-hover/row:growfund-text-fg-emphasis hover/row:growfund-underline"
+            className="growfund-cursor-pointer group-hover/row:growfund-text-fg-brand hover/row:growfund-underline"
           >
             #{props.getValue()}
           </Link>
@@ -448,7 +448,7 @@ const CampaignTable = ({ fundraiserId }: { fundraiserId?: string }) => {
         header: () => __('Campaign Name', 'growfund'),
         cell: (props) => (
           <Link
-            className="growfund-flex growfund-items-center growfund-gap-2 growfund-cursor-pointer group-hover/row:growfund-text-fg-emphasis hover/row:growfund-underline"
+            className="growfund-flex growfund-items-center growfund-gap-2 growfund-cursor-pointer group-hover/row:growfund-text-fg-brand hover/row:growfund-underline"
             to={RouteConfig.CampaignBuilder.buildLink({ id: props.row.original.id })}
           >
             <Image
@@ -740,12 +740,14 @@ const CampaignTable = ({ fundraiserId }: { fundraiserId?: string }) => {
                     </div>
 
                     <div className="growfund-flex growfund-items-center growfund-gap-2">
-                      <TextField
-                        control={form.control}
-                        type="search"
-                        name="search"
-                        placeholder={__('Search...', 'growfund')}
-                      />
+                      <div className="growfund-min-w-32">
+                        <TextField
+                          control={form.control}
+                          type="search"
+                          name="search"
+                          placeholder={__('Search...', 'growfund')}
+                        />
+                      </div>
                       <DatePickerField
                         control={form.control}
                         name="date_range"

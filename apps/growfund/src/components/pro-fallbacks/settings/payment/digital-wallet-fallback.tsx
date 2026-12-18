@@ -21,7 +21,7 @@ const PaymentSettingsDigitalWalletFallback = () => {
             {__('Wallet', 'growfund-pro')} <ProBadge />
           </CardTitle>
         </div>
-        <CardDescription>{__('Wallet description goes here.', 'growfund-pro')}</CardDescription>
+        <CardDescription>{__('Hold fundraisers’ earnings in a wallet and let them request withdrawals.', 'growfund-pro')}</CardDescription>
       </CardHeader>
       <CardContent className="growfund-space-y-4">
         <TextField

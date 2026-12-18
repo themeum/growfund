@@ -90,7 +90,7 @@ const AdminEmailSwitchFields = () => {
             control={form.control}
             name="is_enabled_admin_email_new_donation"
             label={__('New Donation', 'growfund')}
-            description={__('Alert the fundraiser when a new donation is received.', 'growfund')}
+            description={__('Get notified when a new donation is received.', 'growfund')}
             allowEdit
             onEdit={() => navigateOnEdit('admin_new_donation')}
             allowHoverEffect
@@ -99,7 +99,7 @@ const AdminEmailSwitchFields = () => {
             control={form.control}
             name="is_enabled_admin_email_new_offline_donation"
             label={__('New Offline Donation', 'growfund')}
-            description={__('Notify the fundraiser about a new offline donation.', 'growfund')}
+            description={__('Get notified about a new offline donation.', 'growfund')}
             allowEdit
             onEdit={() => navigateOnEdit('admin_new_offline_donation')}
             allowHoverEffect
@@ -111,7 +111,7 @@ const AdminEmailSwitchFields = () => {
             control={form.control}
             name="is_enabled_admin_email_new_pledge"
             label={__('New Pledge', 'growfund')}
-            description={__('Alert the fundraiser when a new pledge is received.', 'growfund')}
+            description={__('Get notified when a new pledge is received.', 'growfund')}
             allowEdit
             onEdit={() => navigateOnEdit('admin_new_pledge')}
             allowHoverEffect
@@ -120,7 +120,7 @@ const AdminEmailSwitchFields = () => {
             control={form.control}
             name="is_enabled_admin_email_new_offline_pledge"
             label={__('New Offline Pledge', 'growfund')}
-            description={__('Notify the fundraiser about a new offline pledge.', 'growfund')}
+            description={__('Get notified about a new offline pledge.', 'growfund')}
             allowEdit
             onEdit={() => navigateOnEdit('admin_new_offline_pledge')}
             allowHoverEffect
@@ -132,7 +132,7 @@ const AdminEmailSwitchFields = () => {
         control={form.control}
         name="is_enabled_admin_email_campaign_ended"
         label={__('Campaign Ended Successfully', 'growfund')}
-        description={__('Notify the fundraiser when their campaign reaches its goal.', 'growfund')}
+        description={__('Get notified when a campaign reaches its goal.', 'growfund')}
         allowEdit
         onEdit={() => navigateOnEdit('admin_campaign_ended')}
         allowHoverEffect

@@ -9,8 +9,8 @@ import { isDefined } from '@/utils';
 
 const CampaignLaunchDateFallback = ({ defaultValue }: { defaultValue?: Date | null }) => {
   return (
-    <div className="growfund-space-y-1 growfund-w-full">
-      <div className="growfund-typo-small growfund-font-medium growfund-text-fg-primary growfund-flex growfund-items-center growfund-gap-1">
+    <div className="growfund-space-y-2 growfund-w-full">
+      <div className="growfund-typo-small growfund-font-medium growfund-text-fg-primary growfund-flex growfund-items-center growfund-gap-1 growfund-h-4 growfund-leading-none">
         {__('Launch Date', 'growfund')} <ProBadge />
       </div>
       <Button

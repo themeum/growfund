@@ -307,7 +307,7 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
 
           return (
             <Link
-              className="group-hover/row:growfund-text-fg-emphasis hover/row:growfund-underline"
+              className="group-hover/row:growfund-text-fg-brand hover/row:growfund-underline"
               to={RouteConfig.EditPledge.buildLink({ id: props.getValue() })}
             >
               {sprintf('#%s', props.getValue())}
@@ -327,7 +327,7 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
           return (
             <Link
               to={RouteConfig.EditPledge.buildLink({ id: props.row.original.id })}
-              className="growfund-truncate-2-lines group-hover/row:growfund-text-fg-emphasis hover/row:growfund-underline"
+              className="growfund-truncate-2-lines group-hover/row:growfund-text-fg-brand hover/row:growfund-underline"
               title={props.getValue()}
             >
               {props.getValue()}
@@ -520,12 +520,14 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
                     </div>
 
                     <div className="growfund-flex growfund-items-center growfund-gap-2">
-                      <TextField
-                        control={form.control}
-                        type="search"
-                        name="search"
-                        placeholder={__('Search...', 'growfund')}
-                      />
+                      <div className="growfund-min-w-32">
+                        <TextField
+                          control={form.control}
+                          type="search"
+                          name="search"
+                          placeholder={__('Search...', 'growfund')}
+                        />
+                      </div>
                       <DatePickerField
                         control={form.control}
                         name="date_range"

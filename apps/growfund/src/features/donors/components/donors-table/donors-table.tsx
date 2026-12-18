@@ -311,7 +311,7 @@ const DonorsTable = () => {
                 <Link
                   to={RouteConfig.DonorsOverview.buildLink({ id: row.original.id })}
                   title={sprintf('%s %s', row.original.first_name, row.original.last_name)}
-                  className="growfund-text-fg-primary growfund-typo-tiny growfund-font-medium group-hover/row:growfund-text-fg-emphasis hover/row:growfund-underline growfund-break-all growfund-line-clamp-1"
+                  className="growfund-text-fg-primary growfund-typo-tiny growfund-font-medium group-hover/row:growfund-text-fg-brand hover/row:growfund-underline growfund-break-all growfund-line-clamp-1"
                 >
                   {sprintf('%s %s', row.original.first_name, row.original.last_name)}
                 </Link>
