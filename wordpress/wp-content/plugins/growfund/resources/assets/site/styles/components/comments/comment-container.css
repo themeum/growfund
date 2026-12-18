@@ -19,21 +19,21 @@
 }
 .growfund-empty-comment-div {
   text-align: center;
-  padding: calc(var(--growfund-spacing-4) * 3);
-  background-color: var(--growfund-bg-gray-2);
+  padding: var(--growfund-spacing-6) var(--growfund-spacing-4);
   border-radius: var(--growfund-radius-lg);
-  border: 2px dashed var(--growfund-border-border);
+  border: 1px dashed var(--growfund-border-border);
 }
 
 .growfund-empty-comment-div h3 {
-  font-size: var(--growfund-font-size-2xl);
+  font-size: var(--growfund-font-size-lg);
   font-weight: var(--growfund-font-weight-medium);
-  color: var(--growfund-border-border);
-  margin-bottom: var(--growfund-spacing-3);
+  color: var(--growfund-text-primary);
+  margin: 0 0 var(--growfund-spacing-1);
 }
 
 .growfund-empty-comment-div p {
   font-size: var(--growfund-font-size-lg);
-  color: var(--growfund-text-gray-2);
+  color: var(--growfund-text-secondary);
   line-height: 150%;
+  margin: 0;
 }

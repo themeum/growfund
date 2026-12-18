@@ -49,3 +49,12 @@
   border-color: var(--growfund-border-secondary);
   width: auto;
 }
+
+/* "See all" sits close under the list, across the panel like the buttons above it. */
+.growfund-donor-list-wrapper .growfund-donor-list-actions {
+  margin-top: 0;
+}
+.growfund-donor-list-wrapper .growfund-donor-list-actions .growfund-donor-list-button {
+  width: 100%;
+}
+

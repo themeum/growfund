@@ -61,6 +61,10 @@ use Growfund\Views\Components\UI\InfiniteScroll;
 
                     growfund_render($growfund_campaign_list);
                 ?>
+                <div id="growfund_archive_page_campaigns_empty" class="growfund-archive-page-empty <?php echo empty($growfund_campaign_list->campaigns) ? '' : 'growfund-hidden'; ?>">
+                    <p><?php esc_html_e('No campaigns match your search.', 'growfund'); ?></p>
+                    <a href="<?php echo esc_url(strtok(add_query_arg([]), '?')); ?>"><?php esc_html_e('Show all campaigns', 'growfund'); ?></a>
+                </div>
             </div>
             <?php 
                 $growfund_infinite_scroll = new InfiniteScroll();

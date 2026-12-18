@@ -115,7 +115,7 @@
   --growfund-radius-circle: 50%;
 
   /* Layout */
-  --growfund-max-width: 1320px;
+  --growfund-max-width: var(--wp--style--global--wide-size, 1280px);
 
   /* Typography */
   --growfund-font-family:
@@ -154,8 +154,16 @@
 }
 
 .growfund-container {
-  max-width: 1320px;
+  max-width: var(--growfund-max-width);
   margin: auto;
+}
+
+/* The one place a Growfund page takes its width: the theme's wide width, or 1280px if it has none.
+   Block themes hold post content to a narrow column, so this wrapper lifts that for our pages. */
+/* Doubled class: the theme's own constrained-layout rule has the same weight as one class and can come later. */
+.growfund-page-container.growfund-page-container {
+  max-width: var(--growfund-max-width);
+  margin-inline: auto;
 }
 
 * {
@@ -190,7 +198,6 @@ button:active,
 button:focus,
 button:focus-within {
   outline: none;
-  border: none;
 }
 
 a:active,

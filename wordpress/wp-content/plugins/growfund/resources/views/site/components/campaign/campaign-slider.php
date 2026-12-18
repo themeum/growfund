@@ -17,11 +17,11 @@ use Growfund\Views\Components\Campaign\CampaignList;
         <div class="growfund-campaign-slider-header-wrapper">
             <h4 class="growfund-campaign-slider-header"><?php echo esc_html($campaign_slider->label ?? 'Campaigns'); ?></h4>
             <div class="growfund-campaign-slider-controls">
-                <button class="growfund-campaign-slider-arrow-left" type="button">
+                <button class="growfund-campaign-slider-arrow-left" type="button" aria-label="<?php esc_attr_e('Previous', 'growfund'); ?>">
                     <?php growfund_echo_safe_html($campaign_slider->get_svg_icon('assets/site/icon/chevron-left.svg')); ?>
                 </button>
 
-                <button class="growfund-campaign-slider-arrow-right" type="button">
+                <button class="growfund-campaign-slider-arrow-right" type="button" aria-label="<?php esc_attr_e('Next', 'growfund'); ?>">
                     <?php growfund_echo_safe_html($campaign_slider->get_svg_icon('assets/site/icon/chevron-right.svg')); ?>
                 </button>
             </div>

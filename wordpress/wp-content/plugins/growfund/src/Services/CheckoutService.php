@@ -62,7 +62,7 @@ class CheckoutService {
             ? Payment::get_active_payment_methods()
             : [];
 
-        if (!empty($reward_id)) {
+        if (!empty($reward_id) && $this->reward_service->belongs_to_campaign($reward_id, $campaign->id)) {
             $reward = $this->reward_service->get_by_id($reward_id);
             $pledge_checkout->reward = $reward;
         }

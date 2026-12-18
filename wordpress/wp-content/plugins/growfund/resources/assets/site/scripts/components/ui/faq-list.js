@@ -1,20 +1,29 @@
-document.addEventListener('DOMContentLoaded', function () {
-  const faqItems = document.querySelectorAll('.growfund-faq-list-item');
+(function () {
+  function setOpen(item, open) {
+    item.classList.toggle('active', open);
+    item.querySelector('.growfund-faq-list-question')?.setAttribute('aria-expanded', open);
+  }
 
-  faqItems.forEach((item) => {
-    const quesBtns = item.querySelectorAll('.growfund-faq-list-question');
-    quesBtns.forEach((btn) => {
-      btn.addEventListener('click', function () {
-        const isOpen = item.classList.contains('active');
+  // One listener for the page, so questions added later work and none is bound twice.
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.growfund-faq-list-question');
+    if (!button) return;
 
-        faqItems.forEach((otherItem) => {
-          otherItem.classList.remove('active');
-        });
+    const item = button.closest('.growfund-faq-list-item');
+    const open = !item.classList.contains('active');
 
-        if (!isOpen) {
-          item.classList.add('active');
-        }
-      });
+    // Only one answer is open at a time, within the same list.
+    item
+      .closest('.growfund-faq-list')
+      .querySelectorAll('.growfund-faq-list-item.active')
+      .forEach((other) => setOpen(other, false));
+
+    setOpen(item, open);
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.growfund-faq-list-item').forEach((item) => {
+      setOpen(item, item.classList.contains('active'));
     });
   });
-});
+})();

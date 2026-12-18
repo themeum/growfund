@@ -60,7 +60,9 @@
       if (growfundAjaxClient) {
         growfundAjaxClient.post('growfund_ajax_create_comment', data).then((response) => {
           if (response.success && response.data && response.data.data) {
-            const emptyDiv = document.querySelector('.growfund-empty-comment-div');
+            const emptyDiv = commentBox
+              .closest('.growfund-comment-container')
+              ?.querySelector('.growfund-empty-comment-div');
             if (emptyDiv) {
               emptyDiv.classList.add('growfund-hidden');
             }

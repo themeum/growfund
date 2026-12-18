@@ -453,7 +453,10 @@ class DonationService
                     return (int) $item['amount'] === $donation_amount;
                 });
 
-            if (!$campaign_dto->allow_custom_donation) {
+            // With no suggested amounts, typing one is the only way to give.
+            $custom_allowed = $campaign_dto->allow_custom_donation || empty($campaign_dto->suggested_options);
+
+            if (!$custom_allowed) {
                 if (!$allowed_option) {
                     if (!$throwable) {
                         return false;
@@ -465,7 +468,7 @@ class DonationService
                 }
             }
 
-            if ($campaign_dto->allow_custom_donation && !$allowed_option) {
+            if ($custom_allowed && !$allowed_option) {
                 if ($donation_amount < (int) $campaign_dto->min_donation_amount) {
                     if (!$throwable) {
                         return false;
@@ -477,7 +480,8 @@ class DonationService
                     ]);
                 }
 
-                if ($donation_amount > (int) $campaign_dto->max_donation_amount) {
+                // No maximum set means no limit, not a limit of nothing.
+                if (!empty($campaign_dto->max_donation_amount) && $donation_amount > (int) $campaign_dto->max_donation_amount) {
                     if (!$throwable) {
                         return false;
                     }

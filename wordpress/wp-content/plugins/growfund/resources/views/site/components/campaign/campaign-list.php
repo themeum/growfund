@@ -11,7 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 <div 
     <?php echo $campaign_list->id ? 'id="' . esc_attr($campaign_list->id) . '"' : ''; ?>
-    <?php echo $campaign_list->classname ? 'class="' . esc_attr($campaign_list->classname) . '"' : ''; ?>
+    <?php echo $campaign_list->classname ? 'class="' . esc_attr($campaign_list->classname . ($campaign_list->columns ? ' has-columns' : '')) . '"' : ''; ?>
+    <?php echo $campaign_list->columns ? 'style="--growfund-columns: ' . esc_attr((int) $campaign_list->columns) . ';"' : ''; ?>
     data-has-more="<?php echo esc_attr($campaign_list->has_more ? 'true' : 'false'); ?>"
 >
     <?php

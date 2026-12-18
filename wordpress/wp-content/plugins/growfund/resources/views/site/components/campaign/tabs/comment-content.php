@@ -32,7 +32,7 @@ use Growfund\Views\Components\Comments\CommentContainer;
             
                 <a href="<?php echo esc_url(growfund_campaign_url($comment_content->campaign_id)); ?>#faq" class="growfund-comment-tab-content-faq-link">
                     <span class="growfund-comment-tab-content-faq-ques"><?php esc_html_e('Have a question for the creator?', 'growfund'); ?></span>
-                    <span class="growfund-comment-tab-content-faq-ans"><?php esc_html_e( "Check this campaign's FAQ→", 'growfund' ); ?></span>
+                    <span class="growfund-comment-tab-content-faq-ans"><?php esc_html_e("Check this campaign's FAQ", 'growfund'); ?> <span aria-hidden="true">&rarr;</span></span>
                     </a>
             </div>
     

@@ -86,6 +86,8 @@ class CommentService
         if (!$comment->comment_parent) {
 			$filter_dto = new CommentFilterDTO();
 			$filter_dto->parent = $comment->comment_ID;
+			$filter_dto->limit = CommentFilterDTO::REPLIES_PER_PAGE;
+			$filter_dto->order = 'ASC';
 			$filter_dto->post_id = $comment->comment_post_ID;
 			$filter_dto->status = $status;
 			$filter_dto->comment_type = $comment->comment_type;

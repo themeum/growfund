@@ -264,6 +264,12 @@ class RewardService
      * @param int $reward_id
      * @return RewardDTO
      */
+    public function belongs_to_campaign($reward_id, $campaign_id)
+    {
+        return get_post_type((int) $reward_id) === PostTypeReward::NAME
+            && (int) wp_get_post_parent_id((int) $reward_id) === (int) $campaign_id;
+    }
+
     public function get_by_id($reward_id)
     {
         $reward = get_post($reward_id);

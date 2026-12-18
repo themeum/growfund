@@ -71,3 +71,140 @@
     box-sizing: border-box;
   }
 }
+
+.growfund-comment-tab-content-container {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: calc(var(--growfund-spacing-4) * 2);
+}
+
+.growfund-comment-tab-content-main .growfund-comment-input-box,
+.growfund-comment-tab-content-main .growfund-comment-content-list-wrapper,
+.growfund-comment-tab-content-sidebar {
+  background: var(--growfund-bg-surface);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 16px;
+}
+
+.growfund-comment-tab-content-main .growfund-comment-input-box {
+  padding: var(--growfund-spacing-4);
+  margin-bottom: var(--growfund-spacing-3);
+}
+
+/* The page scrolls; a second scrollbar inside it gets in the way. */
+.growfund-comment-tab-content-main .growfund-comment-content-list-wrapper {
+  max-height: none;
+  overflow: visible;
+  padding: var(--growfund-spacing-5);
+}
+
+/* The reply box inside a thread stays frameless. */
+.growfund-comment-tab-content-main .growfund-comment-reply-input-box.growfund-comment-input-box {
+  border: none;
+  padding: var(--growfund-spacing-3) 0 0;
+  margin: 0;
+}
+
+.growfund-comment-tab-content-sidebar {
+  padding: var(--growfund-spacing-5);
+  gap: var(--growfund-spacing-4);
+}
+
+.growfund-comment-tab-content-info-text {
+  margin: 0;
+  color: var(--growfund-text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .growfund-comment-tab-content-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.growfund-comment-input-char-count {
+  white-space: nowrap;
+}
+
+.growfund-comment-login {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--growfund-spacing-2);
+  margin: 0 0 var(--growfund-spacing-3);
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-5);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 16px;
+  font-size: var(--growfund-font-size-md);
+  color: var(--growfund-text-secondary);
+}
+
+.growfund-comment-login a {
+  color: var(--growfund-bg-fill-brand);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+
+.growfund-comment-tab-content-main .growfund-comment-load-more {
+  width: fit-content;
+  margin: var(--growfund-spacing-4) auto 0;
+  padding: var(--growfund-spacing-2) var(--growfund-spacing-5);
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+}
+
+.growfund-comment-tab-content-main .growfund-comment-load-more:hover {
+  text-decoration: none;
+  background: var(--growfund-bg-surface-secondary);
+}
+
+.growfund-comment-load-more.is-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* The text field has its own border, so the box around it needs none. */
+.growfund-comment-tab-content-main .growfund-comment-input-box {
+  border: none;
+  padding: 0;
+  margin-bottom: var(--growfund-spacing-4);
+}
+
+/* Every tab starts the same distance below the tab bar. */
+.growfund-comment-tab-content-container {
+  margin-top: calc(var(--growfund-spacing-4) * 2);
+}
+
+/* The FAQ prompt is a second paragraph of the same card, not a block of its own. */
+.growfund-comment-tab-content-faq-banner {
+  padding: var(--growfund-spacing-4) 0 0;
+  background: none;
+  border-top: 1px solid var(--growfund-border-border);
+  border-radius: 0;
+  color: var(--growfund-text-primary);
+}
+
+.growfund-comment-tab-content-faq-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-1);
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.growfund-comment-tab-content-faq-ques {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--growfund-text-primary);
+}
+
+.growfund-comment-tab-content-faq-ans {
+  display: block;
+  font-size: var(--growfund-font-size-md);
+  color: var(--growfund-bg-fill-brand);
+}
+
+.growfund-comment-tab-content-faq-link:hover .growfund-comment-tab-content-faq-ans {
+  text-decoration: underline;
+}
+
+.growfund-comment-tab-content-info-text {
+  font-size: var(--growfund-font-size-md);
+}

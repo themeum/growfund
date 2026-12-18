@@ -22,6 +22,11 @@ defined( 'ABSPATH' ) || exit;
         <span class="growfund-form-error"><?php echo esc_html($payment_method_card->error_msg); ?></span>
     <?php endif; ?>
     </div>
+    <?php if (empty($payment_method_card->payment_methods)) : ?>
+        <p class="growfund-payment-method-card-empty">
+            <?php esc_html_e('No payment method is available yet, so pledges cannot be made. Please contact the site owner.', 'growfund'); ?>
+        </p>
+    <?php endif; ?>
     <div class="growfund-payment-method-card-wrapper">
         <?php
 		foreach ($payment_method_card->payment_methods as $growfund_index => $growfund_payment_method) {

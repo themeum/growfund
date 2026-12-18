@@ -16,6 +16,9 @@
         seconds: countdown.querySelector('[data-unit="seconds"]'),
       };
 
+      // Declared before the first run: an ended campaign clears it straight away.
+      let timer = null;
+
       function updateCountdown() {
         const now = Date.now();
         let diff = endTime - now;
@@ -37,7 +40,10 @@
       }
 
       updateCountdown();
-      const timer = setInterval(updateCountdown, 1000);
+
+      if (endTime > Date.now()) {
+        timer = setInterval(updateCountdown, 1000);
+      }
     });
   });
 })();

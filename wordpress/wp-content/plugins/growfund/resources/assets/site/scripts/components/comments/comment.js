@@ -13,6 +13,10 @@
 
     if (growfundAjaxClient) {
       isLoading = true;
+      const button = list
+        .closest('.growfund-comment-content-list-wrapper')
+        ?.querySelector('.growfund-comment-load-more');
+      button?.classList.add('is-loading');
 
       growfundAjaxClient
         .get('growfund_ajax_get_comments', {
@@ -46,6 +50,7 @@
         })
         .finally(() => {
           isLoading = false;
+          button?.classList.remove('is-loading');
         });
     }
   }
@@ -74,7 +79,13 @@
         })
         .then((response) => {
           if (response.success && response.data && response.data.html && response.data.data) {
-            replyTread.insertAdjacentHTML('beforeend', response.data.html);
+            // A reply just posted here is already at the end; take it out so it is not listed twice.
+            const page = document.createElement('template');
+            page.innerHTML = response.data.html;
+            page.content.querySelectorAll('[data-comment-id]').forEach((reply) => {
+              replyTread.querySelector(`[data-comment-id="${reply.dataset.commentId}"]`)?.remove();
+            });
+            replyTread.append(page.content);
             replyTread.setAttribute('data-current-page', response.data.data.current_page);
             replyTread.setAttribute('data-has-more', response.data.data.has_more);
 
@@ -115,11 +126,13 @@
               const list = commentContainer.querySelector('.growfund-comment-content-list');
               list.insertAdjacentHTML('afterbegin', response.data.html);
             } else {
-              const list = postBtn.closest('.growfund-comment-content-list');
-              const repliesThread = list.querySelector(
-                `.growfund-comment-replies-thread[data-parent="${parentId}"]`,
-              );
-              repliesThread.insertAdjacentHTML('afterbegin', response.data.html);
+              const repliesThread = postBtn
+                .closest('.growfund-comment-container')
+                .querySelector(`.growfund-comment-replies-thread[data-parent="${parentId}"]`);
+              repliesThread.insertAdjacentHTML('beforeend', response.data.html);
+              repliesThread
+                .closest('.growfund-comment-replies-thread-wrapper')
+                .classList.remove('growfund-hidden');
             }
             reinitializeComments();
           }

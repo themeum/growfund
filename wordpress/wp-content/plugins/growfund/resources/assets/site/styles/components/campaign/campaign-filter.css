@@ -18,13 +18,56 @@
   align-items: center;
 }
 
+/* Search, category and sort sit in one row, so they share a height. */
+.growfund-campaign-filter .growfund-text-field-wrapper,
+.growfund-campaign-filter .growfund-select-dropdown-label-wrapper {
+  height: 40px;
+  box-sizing: border-box;
+}
+
+/*
+ * Follow the active theme's page colour, text colour and font. The border is the one the campaign
+ * cards use, so the page has a single border colour.
+ */
+.growfund-campaign-filter .growfund-text-field-wrapper,
+.growfund-campaign-filter .growfund-select-dropdown-label-wrapper,
+.growfund-campaign-filter .growfund-campaign-mobile-filter-button {
+  background-color: transparent;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: 5px;
+  color: inherit;
+}
+
+/*
+ * Same space at the sides as the search box. The arrow's icon carries about 5px of empty space on
+ * each side, so the gap and the right padding are smaller to look even.
+ */
+.growfund-campaign-filter .growfund-select-dropdown-label-inner {
+  padding-left: 12px;
+  padding-right: 7px;
+  gap: 4px;
+  min-width: 0; /* a minimum width would push the arrow away from a short label such as "Sort By" */
+}
+
+/* A line as tall as the text alone cuts off the tails of letters such as g and y. */
+.growfund-campaign-filter .growfund-select-dropdown-placeholder,
+.growfund-campaign-filter .growfund-select-dropdown-label {
+  line-height: 1.4;
+}
+
+.growfund-campaign-filter input {
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+}
+
 .growfund-campaign-mobile-filter {
   display: none;
 }
 
 .growfund-campaign-mobile-filter-button {
-  height: 36px;
-  width: 36px;
+  height: 40px;
+  width: 40px;
   border-radius: var(--growfund-radius-md);
   background-color: var(--growfund-bg-gray-2);
   border: 0.69px solid var(--growfund-border-border);
@@ -249,4 +292,26 @@
   background-color: var(--growfund-bg-gray-1);
   color: var(--growfund-text-primary);
   border: none;
+}
+
+/* On phones the search box gives way, so the filter button stays on screen. */
+@media (max-width: 768px) {
+  .growfund-campaign-filter-wrapper {
+    max-width: none;
+    gap: var(--growfund-spacing-3);
+  }
+
+  .growfund-campaign-filter-wrapper > :first-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .growfund-campaign-filter-wrapper > :first-child input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .growfund-campaign-mobile-filter {
+    flex-shrink: 0;
+  }
 }

@@ -30,6 +30,8 @@ class CampaignPostService
     {
         $args = [
             'post_type'      => CampaignPost::NAME,
+            // Updates load through admin-ajax, where WordPress would otherwise include drafts.
+            'post_status'    => CampaignPost::DEFAULT_POST_STATUS,
             'paged'          => $dto->page,
             'posts_per_page' => $dto->limit,
             'orderby'        => $dto->orderby,
@@ -125,7 +127,7 @@ class CampaignPostService
         $dto->created_by_id = $author->get_id();
         $dto->created_by_name = $author->get_display_name();
         $dto->created_by_role = $author->get_active_role();
-        $dto->created_by_image = User::get_avatar_image($image_id) ?? [
+        $dto->created_by_image = User::get_avatar_image($author->get_id()) ?? [
             'url' => growfund_user_avatar()
         ];
         $dto->created_at = $campaign_update->post_date_gmt;

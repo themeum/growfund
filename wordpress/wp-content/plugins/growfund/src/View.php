@@ -328,6 +328,7 @@ class View {
 				'xml:lang' => true,
             ],
 			'input'    => $input_attributes,
+			'textarea' => array_merge($input_attributes, ['rows' => true, 'cols' => true]),
 			'select'   => $select_attributes,
 			'option'   => $option_attributes,
 			'label'    => [
@@ -439,15 +440,17 @@ class View {
                 'data-*'          => true,
                 'xml:lang'        => true,
 			],
-            'a' => [
+            // Merged into WordPress's own list for links, so `rel`, `aria-label`, `title` and the rest are kept.
+            'a' => array_merge(isset($allowed_tags['a']) ? $allowed_tags['a'] : [], [
                 'disabled' => true,
                 'href' => true,
                 'target' => true,
+                'rel' => true,
                 'class' => true,
                 'id' => true,
                 'data-*' => true,
                 'xml:lang' => true,
-            ],
+            ]),
             'style' => [
                 'type' => true,
             ],

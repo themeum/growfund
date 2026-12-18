@@ -106,3 +106,55 @@
 .growfund-comment-reply-load-more:hover {
   text-decoration: underline;
 }
+
+.growfund-comment-avatar {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  font-size: var(--growfund-font-size-md);
+}
+
+.growfund-comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.growfund-comment-item {
+  min-height: 0;
+  padding-bottom: var(--growfund-spacing-5);
+}
+
+.growfund-comment-item .growfund-v-line {
+  left: 20px;
+  top: 40px;
+}
+
+/* Name and time on one line. */
+.growfund-comment-details .growfund-comment-author-header {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--growfund-spacing-2);
+  margin-bottom: var(--growfund-spacing-1);
+}
+
+.growfund-comment-time {
+  font-size: var(--growfund-font-size-sm);
+  color: var(--growfund-text-secondary);
+}
+
+.growfund-comment-details .growfund-comment-text {
+  margin: 0 0 var(--growfund-spacing-2);
+  color: var(--growfund-text-primary);
+}
+
+.growfund-comment-reply-btn {
+  margin-bottom: 0;
+  font-size: var(--growfund-font-size-sm);
+}
+
+.growfund-comment-replies-thread-wrapper {
+  margin-top: var(--growfund-spacing-4);
+}
