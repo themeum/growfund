@@ -228,3 +228,9 @@
   margin-inline: calc(-1 * var(--growfund-spacing-5));
   padding-inline: var(--growfund-spacing-5);
 }
+
+/* Neutral circles here too, to match the card. */
+.growfund-donor-modal .growfund-donor-list-icon-container {
+  background: var(--growfund-bg-surface-secondary);
+  color: var(--growfund-text-primary);
+}

@@ -23,7 +23,6 @@ use Growfund\Supports\User;
 use Growfund\Supports\Utils;
 use Growfund\Taxonomies\Tag;
 use Growfund\Views\Components\Campaign\CampaignBookmarkButton;
-use Growfund\Views\Components\Campaign\CampaignCreatorCard;
 use Growfund\Views\Components\Form\Button;
 use Growfund\Views\Components\UI\Avatar;
 use Growfund\Views\Components\UI\Badge;
@@ -31,6 +30,17 @@ use Growfund\Views\Components\UI\Countdown;
 use Growfund\Views\Components\UI\MediaSlider;
 
 $growfund_campaign   = $campaign_single_page->campaign;
+$growfund_fundraiser = $campaign_single_page->fundraiser;
+$growfund_name       = $growfund_fundraiser->display_name ?? '';
+$growfund_location   = $growfund_campaign->location ? growfund_pretty_location($growfund_campaign->location) : '';
+$growfund_avatar_for = function ($person) {
+    $avatar = new Avatar();
+    $avatar->avatar_name = $person->display_name ?? '';
+    $avatar->use_acronym = true;
+    $avatar->src = $person->image['url'] ?? '';
+    $avatar->classname = 'growfund-donation-avatar';
+    growfund_render($avatar);
+};
 $growfund_url        = growfund_campaign_url($growfund_campaign->slug);
 
 // Whole amounts read better without their empty cents.
@@ -47,9 +57,6 @@ $growfund_rewards = AppreciationType::GOODIES === $growfund_campaign->appreciati
 $growfund_campaign_goal_percentage = CampaignGoal::goal_achieved_percentage($campaign_single_page->campaign);
 $growfund_campaign_goal_info = CampaignGoal::get_goal_info_for_display($campaign_single_page->campaign);
 
-$growfund_campaign_collaborator_count = count($campaign_single_page->collaborators);
-$growfund_avatars_in_view = 1 + min($growfund_campaign_collaborator_count, 2);
-$growfund_dynamic_stack_width = 51 + (($growfund_avatars_in_view - 1) * 20);
 
 $campaign_settings = new CampaignSettings();
 
@@ -110,28 +117,15 @@ $growfund_bookmark = function () use ($growfund_campaign) {
                         style="width: <?php echo esc_attr($growfund_campaign_goal_percentage); ?>%;"
                     ></div>
                 </div>
-                <p class="growfund-campaign-single-page-right-content-backer-count">
-                    <strong><?php echo esc_html($campaign_single_page->campaign->number_of_contributors ?? 0); ?></strong>
-                    <?php
-                    echo growfund_app()->is_donation_mode() 
-                        ? esc_html(_n('donor has contributed', 'donors have contributed', $campaign_single_page->campaign->number_of_contributors, 'growfund'))
-                        : esc_html(_n('backer has contributed', 'backers have contributed', $campaign_single_page->campaign->number_of_contributors, 'growfund'))
-                    ?>
-                </p>
+                <?php
+                $growfund_stat_count    = (int) ($campaign_single_page->campaign->number_of_contributors ?? 0);
+                $growfund_stat_singular = __('backer', 'growfund');
+                $growfund_stat_plural   = __('backers', 'growfund');
+                include __DIR__ . '/campaign-single-stats.php';
+                ?>
             </div>
 
-            <?php // Nothing is left to count once the campaign has ended. ?>
-            <?php if (!empty($campaign_single_page->campaign->end_date) && !$campaign_single_page->campaign->is_ended) : ?>
-                <div class="growfund-campaign-single-page-right-content-countdown-container">
-                    <?php
-                    $growfund_countdown = new Countdown();
-                    $growfund_countdown->end_date = $campaign_single_page->campaign->end_date;
 
-                    growfund_render($growfund_countdown);
-                    ?>
-                </div>
-            <?php endif; ?>
-            
             <div class="growfund-campaign-single-page-right-content-back-button-wrapper">
                 <?php if ($campaign_single_page->campaign->is_ended) : ?>
                     <?php 
@@ -206,14 +200,14 @@ $growfund_bookmark = function () use ($growfund_campaign) {
                     <?php else : ?>
                     <p class="growfund-campaign-single-page-right-content-funding-type" id="growfund_single_page_notice">
                         <span class="growfund-campaign-single-page-right-content-info-bold">
-                            <?php echo esc_html__('All or nothing.', 'growfund'); ?>
+                            <?php echo esc_html__('Goal-based funding.', 'growfund'); ?>
                         </span> 
                         <span>
                             <?php
                             echo esc_html(
                                 $campaign_single_page->campaign->reaching_action === ReachingAction::CLOSE 
-                                    ? __('This campaign will only be funded if it reaches its goal by', 'growfund') 
-                                    : __('This campaign will be ended by', 'growfund')
+                                    ? __('This campaign goes ahead only if it reaches its target by', 'growfund') 
+                                    : __('This campaign closes on', 'growfund')
                                 );
 							?>
                         </span>
@@ -221,137 +215,8 @@ $growfund_bookmark = function () use ($growfund_campaign) {
                     </p>
                     <?php endif; ?>
                 <?php endif; ?>
-                <div class="growfund-campaign-single-page-right-content-location-wrapper">
-                    <span class="growfund-campaign-single-page-right-content-location-icon">
-                        
-                    <?php growfund_echo_safe_html( $campaign_single_page->get_svg_icon('assets/site/icon/location.svg') ); ?>
-                
-                    </span>
-                    <span class="growfund-campaign-single-page-right-content-location-text">
-                        <?php
-                        echo esc_html(
-                            $campaign_single_page->campaign->location 
-                                ? growfund_pretty_location($campaign_single_page->campaign->location)
-                                : __('Not specified', 'growfund')
-                            )
-						?>
-                    </span>
-                </div>
             </div>
-            <div class="growfund-campaign-single-page-right-content-creator-list-container">
-                <div class="growfund-campaign-single-page-right-content-creator-list-collapsed<?php echo 0 === $growfund_campaign_collaborator_count ? ' is-single' : ''; ?>">
-                    <div class="growfund-campaign-single-page-right-content-creator-list-image-stack" style="width: <?php echo esc_attr($growfund_dynamic_stack_width); ?>px;">
-                        <?php if (!empty($campaign_single_page->fundraiser)) : ?>
-                            <div
-                                class="growfund-campaign-single-page-right-content-creator-list-stack-item"
-                                style=" z-index:<?php echo esc_attr($growfund_campaign_collaborator_count); ?>;"
-                            >
-                                    <?php
-                                    $growfund_avatar = new Avatar();
-                                
-                                    $growfund_avatar->avatar_name = $campaign_single_page->fundraiser->display_name ?? ''; 
-                                    $growfund_avatar->use_acronym = true; 
-                                    $growfund_avatar->src = $campaign_single_page->fundraiser->image['url'] ?? '';
-                                    $growfund_avatar->classname = 'growfund-single-page-creator-avatar';
-
-                                    growfund_render($growfund_avatar);
-                                    ?>
-                            
-                            </div>
-                        <?php endif; ?>
-                        <?php foreach (array_slice($campaign_single_page->collaborators, 0, 2) as $growfund_index => $growfund_collaborator) : ?>
-                            <div
-                                class="growfund-campaign-single-page-right-content-creator-list-stack-item"
-                                style="left:<?php echo esc_attr(($growfund_index + 1) * 20); ?>px; z-index:<?php echo esc_attr($growfund_campaign_collaborator_count - ($growfund_index + 1)); ?>;"
-                            >
-                                <?php
-                                $growfund_avatar = new Avatar();
-                            
-                                $growfund_avatar->avatar_name = $growfund_collaborator->display_name; 
-                                $growfund_avatar->use_acronym = true; 
-                                $growfund_avatar->src = $growfund_collaborator->image['url'] ?? '';
-                                $growfund_avatar->classname = 'growfund-single-page-creator-avatar';
-
-                                growfund_render($growfund_avatar);
-                                ?>
-                        
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
-
-                    <div class="growfund-campaign-single-page-right-content-creator-list-info">
-                        <p class="growfund-campaign-single-page-right-content-creator-list-names">
-                            <?php
-                            if ($growfund_campaign_collaborator_count > 0) {
-                                if ($growfund_campaign_collaborator_count > 1) {
-                                    printf(
-                                    /* translators: 1: creator name, 2: collaborator display name, 3: number of extra collaborators */
-                                    esc_html__('%1$s, %2$s & +%3$d more', 'growfund'),
-                                    esc_html($campaign_single_page->fundraiser->display_name ?? ''), 
-                                    esc_html($campaign_single_page->collaborators[0]->display_name ?? ''), 
-                                    esc_html($growfund_campaign_collaborator_count - 1)
-									);
-                                } else {
-                                    printf(
-                                    /* translators: 1: creator name, 2: number of extra collaborators */
-                                    esc_html__('%1$s & +%2$d more', 'growfund'),
-                                    esc_html($campaign_single_page->fundraiser->display_name ?? ''), 
-                                    esc_html($growfund_campaign_collaborator_count)
-                                    );
-                                }
-								
-                            } else {
-                                echo esc_html($campaign_single_page->fundraiser->display_name ?? '');
-                            }
-                                
-							?>
-                        </p>
-
-                        <?php if ($campaign_single_page->campaign->show_collaborator_list && $growfund_campaign_collaborator_count > 0) : ?>
-                            <button
-                                type="button"
-                                class="growfund-campaign-single-page-right-content-creator-list-show-all-toggle-btn"
-                                data-action="show-all"
-                            >
-                                <?php echo esc_html__('Show all creators', 'growfund'); ?>
-                            </button>
-                        <?php endif; ?>
-                    </div>
-                </div>
-
-                <div class="growfund-campaign-single-page-right-content-creator-list">
-                    <div class="growfund-campaign-single-page-right-content-creator-list-expanded">
-                        <?php  
-                        if (!empty($campaign_single_page->fundraiser)) {
-                            $growfund_creator = new CampaignCreatorCard();
-                            $growfund_creator->display_name = $campaign_single_page->fundraiser->display_name ?? '';
-                            $growfund_creator->avatar_class = 'growfund-single-page-creator-avatar';
-                            $growfund_creator->avatar_src = $campaign_single_page->fundraiser->image['url'] ?? '';
-    
-                            growfund_render($growfund_creator);
-                        }
-
-                        if ($growfund_campaign_collaborator_count > 0) {
-                            foreach ($campaign_single_page->collaborators as $growfund_collaborator) {
-                                $growfund_creator = new CampaignCreatorCard();
-								$growfund_creator->display_name = $growfund_collaborator->display_name;
-								$growfund_creator->avatar_class = 'growfund-single-page-creator-avatar';
-								$growfund_creator->avatar_src = $growfund_collaborator->image['url'] ?? '';
-                                
-								growfund_render($growfund_creator);
-                            }
-                            
-                        }
-                        ?>
-
-                        <?php if ($campaign_single_page->campaign->show_collaborator_list) : ?>
-                            <button type="button" class="growfund-campaign-single-page-right-content-creator-list-show-less-toggle-btn" data-action="show-less">
-                                <?php echo esc_html__('Show less', 'growfund'); ?>
-                            </button>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
+            <?php include __DIR__ . '/campaign-single-fundraiser.php'; ?>
         </div>
     </div>
 
@@ -361,17 +226,7 @@ $growfund_bookmark = function () use ($growfund_campaign) {
         <?php /* translators: %s: commenter name */ ?>
         data-reply-placeholder-to="<?php esc_attr_e('Reply to %s', 'growfund'); ?>"
         style="<?php echo esc_attr('--growfund-me: url("' . esc_url_raw(is_user_logged_in() ? (User::get_avatar_image(get_current_user_id())['url'] ?? growfund_user_avatar()) : growfund_user_avatar()) . '")'); ?>">
-        <?php
-        $growfund_tags = empty($growfund_campaign->tags) ? [] : Arr::make(Terms::get_terms((int) $growfund_campaign->id, Tag::NAME) ?? [])->pluck('name')->toArray();
-        $growfund_chips = array_filter($growfund_tags);
-        ?>
-        <?php if ($growfund_chips) : ?>
-            <ul class="growfund-donation-chips">
-                <?php foreach ($growfund_chips as $growfund_chip) : ?>
-                    <li><?php echo esc_html($growfund_chip); ?></li>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
+        <?php include __DIR__ . '/campaign-single-byline.php'; ?>
 
         <?php
         // The story, what you get for backing it, then how it is going.
@@ -480,6 +335,7 @@ $growfund_bookmark = function () use ($growfund_campaign) {
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>
+        <?php include __DIR__ . '/campaign-single-team.php'; ?>
     </div>
 </div>
 
@@ -489,9 +345,21 @@ $growfund_bookmark = function () use ($growfund_campaign) {
         <nav aria-label="<?php esc_attr_e('Campaign sections', 'growfund'); ?>">
             <?php
             $growfund_links = ['campaign' => __('Story', 'growfund'), 'faq' => __('FAQs', 'growfund')];
+            // A small count says there is something to read before anyone clicks.
+            $growfund_link_counts = [
+                'rewards'  => count($growfund_rewards),
+                'updates'  => count(get_posts(['post_type' => CampaignPost::NAME, 'post_parent' => (int) $growfund_campaign->id, 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids'])),
+                'comments' => (int) get_comments(['post_id' => (int) $growfund_campaign->id, 'status' => 'approve', 'count' => true]),
+            ];
             foreach ($growfund_sections as $growfund_section) :
+                $growfund_link_count = $growfund_link_counts[$growfund_section['key']] ?? 0;
                 ?>
-                <a href="#<?php echo esc_attr($growfund_section['key']); ?>"><?php echo esc_html($growfund_links[$growfund_section['key']] ?? $growfund_section['label']); ?></a>
+                <a href="#<?php echo esc_attr($growfund_section['key']); ?>" data-growfund-bar-link="<?php echo esc_attr($growfund_section['key']); ?>">
+                    <?php echo esc_html($growfund_links[$growfund_section['key']] ?? $growfund_section['label']); ?>
+                    <?php if ($growfund_link_count) : ?>
+                        <sup><?php echo esc_html(number_format_i18n($growfund_link_count)); ?></sup>
+                    <?php endif; ?>
+                </a>
             <?php endforeach; ?>
         </nav>
         <p>

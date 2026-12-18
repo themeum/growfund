@@ -162,6 +162,7 @@
 
     if (bar && card) {
       const narrow = window.matchMedia('(max-width: 900px)');
+      const links = bar.querySelectorAll('[data-growfund-bar-link]');
       let waiting = false;
 
       const follow = function () {
@@ -170,6 +171,20 @@
         // At the bottom of a phone it also helps before the card is reached, which is far down.
         const gone = rect.bottom < 0 || (narrow.matches && rect.top > window.innerHeight);
         bar.hidden = !gone;
+
+        // The link of the section being read gets the underline: the last one whose top has passed the bar.
+        let current = null;
+        links.forEach(function (link) {
+          const section = document.getElementById(link.dataset.growfundBarLink);
+          if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+            current = link;
+          }
+        });
+        links.forEach(function (link) {
+          const on = link === current;
+          link.classList.toggle('is-active', on);
+          on ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current');
+        });
       };
       const later = function () {
         if (!waiting) {

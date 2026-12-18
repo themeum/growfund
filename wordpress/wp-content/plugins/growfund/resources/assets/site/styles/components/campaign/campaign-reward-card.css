@@ -6,10 +6,10 @@
   background-color: var(--growfund-bg-surface-secondary);
 }
 .growfund-campaign-reward-card-padded {
-  padding: var(--growfund-spacing-4) var(--growfund-spacing-4) 0 var(--growfund-spacing-4);
+  padding: var(--growfund-spacing-5) var(--growfund-spacing-5) 0 var(--growfund-spacing-5);
 }
 .growfund-campaign-reward-card-pledge-button {
-  padding: 0 var(--growfund-spacing-4) var(--growfund-spacing-4) var(--growfund-spacing-4);
+  padding: 0 var(--growfund-spacing-5) var(--growfund-spacing-5) var(--growfund-spacing-5);
 }
 
 .growfund-campaign-reward-card-image {
@@ -37,7 +37,7 @@
   overflow: hidden;
   background-color: var(--growfund-bg-surface);
   border: 1px solid var(--growfund-border-border);
-  border-radius: 16px;
+  border-radius: 12px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -56,7 +56,7 @@
 }
 
 .growfund-campaign-reward-card-padded {
-  padding: var(--growfund-spacing-4) var(--growfund-spacing-4) 0;
+  padding: var(--growfund-spacing-4) var(--growfund-spacing-5) 0;
   max-width: none;
 }
 
@@ -102,5 +102,5 @@
 /* Buttons in a row of cards sit on one line. */
 .growfund-campaign-reward-card-pledge-button {
   margin-top: auto;
-  padding: var(--growfund-spacing-3) var(--growfund-spacing-4) var(--growfund-spacing-4);
+  padding: var(--growfund-spacing-3) var(--growfund-spacing-5) var(--growfund-spacing-5);
 }

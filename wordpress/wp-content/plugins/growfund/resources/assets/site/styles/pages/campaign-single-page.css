@@ -1,5 +1,4 @@
 .growfund-campaign-single-page {
-  max-width: 1350px;
   margin: 0 auto;
   padding: calc(var(--growfund-spacing-4) * 4) var(--growfund-spacing-4) 0;
 }
@@ -498,7 +497,7 @@
 /* Recommendations: a compact panel with the same corners as the cards inside it. */
 .growfund-campaign-single-page-growfund-recommendations {
   padding: calc(var(--growfund-spacing-4) * 2);
-  border-radius: 16px;
+  border-radius: 12px;
   min-height: 0;
 }
 
@@ -586,8 +585,8 @@
 .growfund-campaign-single-page-right-content-wrapper {
   background: var(--growfund-bg-surface-secondary);
   border: 1px solid var(--growfund-border-border);
-  border-radius: 16px;
-  padding: var(--growfund-spacing-6);
+  border-radius: 12px;
+  padding: var(--growfund-spacing-5);
 }
 
 .growfund-campaign-single-page-right-content-raised-header {
@@ -695,9 +694,8 @@
 .growfund-donation-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;
-  column-gap: 48px;
+  column-gap: 72px;
   align-items: start;
-  max-width: 1120px;
   margin: 0 auto;
 }
 .growfund-donation-intro,
@@ -714,7 +712,7 @@
   overflow-y: auto;
   padding: var(--growfund-spacing-5);
   border: 1px solid var(--growfund-border-border);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--growfund-bg-surface-secondary);
 }
 .admin-bar .growfund-donation-card {
@@ -1157,7 +1155,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--growfund-spacing-4);
-  padding-top: var(--growfund-spacing-4);
+  padding: 0 0 var(--growfund-spacing-2);
 }
 .growfund-share-sheet-campaign {
   display: flex;
@@ -2237,4 +2235,262 @@
 .growfund-pledge-bar .growfund-pledge-bar-button {
   border: 0;
   border-radius: 8px;
+}
+
+/* The funding notice is the last thing in the card now, so it needs no divider under it. */
+.growfund-reward-side .growfund-campaign-single-page-right-content-info {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.growfund-reward-side .growfund-campaign-single-page-right-content-info:empty {
+  display: none;
+}
+
+/* Backers and time left: a big figure over a small label, one under the other. */
+.growfund-reward-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--growfund-spacing-4);
+  margin: var(--growfund-spacing-5) 0 0;
+}
+.growfund-reward-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.growfund-reward-stats dd {
+  margin: 0;
+  font-size: var(--growfund-font-size-3xl, 28px);
+  font-weight: var(--growfund-font-weight-semibold);
+  line-height: 1.1;
+  color: var(--growfund-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.growfund-reward-stats dt {
+  margin-top: 2px;
+  font-size: var(--growfund-font-size-md);
+  color: var(--growfund-text-secondary);
+}
+.growfund-reward-stats {
+  margin-bottom: var(--growfund-spacing-5);
+}
+
+/* The description belongs to the title, so they sit close. */
+.growfund-donation-layout .growfund-campaign-single-page-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  line-height: 1.15;
+}
+.growfund-donation-layout .growfund-campaign-single-page-description {
+  margin-top: var(--growfund-spacing-2);
+}
+.growfund-donation-layout .growfund-campaign-single-page-description {
+  margin-bottom: var(--growfund-spacing-4);
+}
+.growfund-donation-layout .growfund-campaign-single-page-description {
+  margin-bottom: var(--growfund-spacing-6);
+}
+
+/* Counts beside the links, and an underline on the section being read. */
+.growfund-pledge-bar nav a {
+  position: relative;
+  padding: 6px 0;
+}
+.growfund-pledge-bar nav a sup {
+  margin-left: 2px;
+  font-size: 0.7em;
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-pledge-bar nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--growfund-bg-fill-brand);
+  transform: scaleX(0);
+  transition: transform 0.15s ease;
+}
+.growfund-pledge-bar nav a.is-active {
+  color: var(--growfund-text-primary);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-pledge-bar nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* In the card column, under the funding details, set off by a line. */
+.growfund-card-fundraiser {
+  margin-top: var(--growfund-spacing-4);
+  padding: var(--growfund-spacing-4) 0 0;
+  border-top: 1px solid var(--growfund-border-secondary);
+}
+.growfund-card-fundraiser p {
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-card-fundraiser {
+  padding-bottom: 0;
+}
+.growfund-card-fundraiser .growfund-donation-avatar {
+  margin-left: 0;
+}
+
+/* Recent donations in the card: a green initial, name over time, and the amount on the right. */
+.growfund-donation-card .growfund-donor-list {
+  gap: 0;
+}
+.growfund-donation-card .growfund-donor-list-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--growfund-border-secondary);
+}
+.growfund-donation-card .growfund-donor-list-item:last-child {
+  border-bottom: none;
+}
+.growfund-donation-card .growfund-donor-list-item,
+.growfund-donation-card .growfund-donor-list-item-wrapper,
+.growfund-donation-card .growfund-donor-list-details {
+  width: 100%;
+  box-sizing: border-box;
+}
+.growfund-donation-card .growfund-donor-list-item-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--growfund-spacing-3);
+}
+.growfund-donation-card .growfund-donor-list-icon-container,
+.growfund-donation-layout > .growfund-donation-card .growfund-donor-list-icon-container {
+  background: var(--growfund-green-percentage);
+  color: var(--growfund-bg-fill-brand);
+}
+.growfund-donation-card .growfund-donor-list-icon-container:has(.growfund-donor-list-initial) svg {
+  display: none;
+}
+.growfund-donation-card .growfund-donor-list-initial {
+  display: block;
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-card .growfund-donor-list-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--growfund-spacing-3);
+  flex: 1;
+  min-width: 0;
+}
+.growfund-donation-card .growfund-donor-list-info-top,
+.growfund-donation-card .growfund-donor-list-info-bottom {
+  display: contents;
+}
+.growfund-donation-card .growfund-donor-list-name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+}
+.growfund-donation-card .growfund-donor-list-time {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: var(--growfund-font-size-sm);
+  color: var(--growfund-text-secondary);
+}
+.growfund-donation-card .growfund-donor-list-amount {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--growfund-bg-fill-brand);
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-semibold);
+}
+.growfund-donation-card .growfund-donor-list-dot {
+  display: none;
+}
+.growfund-donation-card .growfund-donor-list-time {
+  margin-top: 4px;
+}
+
+/* ---- Funding card: one type scale and one rhythm, for both modes ----
+   Figures 24/20, titles 14 semibold, body 14, labels 13, small print 12.
+   Sections are set 16px from their divider; a title sits 12px above what it names. */
+.growfund-donation-card .growfund-donation-raised,
+.growfund-donation-card .growfund-donation-raised span {
+  font-size: var(--growfund-font-size-md);
+}
+.growfund-donation-card .growfund-donation-raised strong,
+.growfund-campaign-single-page-right-content-raised-amount {
+  font-size: 24px;
+}
+.growfund-reward-stats {
+  gap: var(--growfund-spacing-3);
+  margin: var(--growfund-spacing-4) 0;
+}
+.growfund-reward-stats dd {
+  font-size: 20px;
+}
+.growfund-reward-stats dt {
+  margin-top: 0;
+  font-size: 13px;
+}
+.growfund-donation-give fieldset legend,
+.growfund-donation-card .growfund-donation-recent {
+  margin: 0 0 var(--growfund-spacing-3);
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-semibold);
+  color: var(--growfund-text-primary);
+}
+.growfund-donation-card .growfund-donation-fund span {
+  font-size: 13px;
+}
+.growfund-donation-card .growfund-donation-deadline,
+.growfund-donation-card .growfund-donor-list-time {
+  font-size: 12px;
+}
+.growfund-donation-card .growfund-donor-list-time {
+  margin-top: 4px;
+}
+.growfund-donation-card .growfund-donor-list-item:first-child {
+  padding-top: 0;
+}
+
+/* "See all" is a button like Share and Save, not a bare link. */
+.growfund-donation-card .growfund-donor-list-actions {
+  margin-top: var(--growfund-spacing-3);
+}
+.growfund-donation-card .growfund-donor-list-button {
+  height: 40px;
+  border: 1px solid var(--growfund-border-border);
+  border-radius: var(--growfund-radius-md);
+  background: var(--growfund-bg-surface);
+  color: var(--growfund-text-primary);
+  font-size: var(--growfund-font-size-md);
+  font-weight: var(--growfund-font-weight-medium);
+  cursor: pointer;
+}
+.growfund-donation-card .growfund-donor-list-button:hover {
+  border-color: var(--growfund-bg-fill-brand);
+  color: var(--growfund-bg-fill-brand);
+  text-decoration: none;
+}
+
+/* Donor circles are neutral grey with a dark initial, so the amount is the only colour in a row. */
+.growfund-donation-card .growfund-donor-list-icon-container,
+.growfund-donation-layout > .growfund-donation-card .growfund-donor-list-icon-container {
+  background: var(--growfund-bg-surface-secondary);
+  color: var(--growfund-text-primary);
+}
+
+/* The select's arrow, drawn by us so it sits the same distance from the edge as the text does from the left. */
+.growfund-donation-fund select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+/* A heading in the story sits 12px above its text, the same as the Updates, FAQ and Comments titles. */
+.growfund-donation-layout .growfund-donation-section div.growfund-rich-text-content > :is(h1, h2, h3, h4) {
+  margin-bottom: var(--growfund-spacing-3);
 }

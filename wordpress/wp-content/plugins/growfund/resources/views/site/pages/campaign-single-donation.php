@@ -103,15 +103,12 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
                 <span style="width: <?php echo esc_attr($growfund_percent); ?>%"></span>
             </div>
         <?php endif; ?>
-        <p class="growfund-donation-meta">
-            <?php
-            echo esc_html(sprintf(
-                /* translators: %s: number of donations */
-                _n('%s donation', '%s donations', $growfund_donations, 'growfund'),
-                number_format_i18n($growfund_donations)
-            ));
-            ?>
-        </p>
+        <?php
+        $growfund_stat_count    = $growfund_donations;
+        $growfund_stat_singular = __('donation', 'growfund');
+        $growfund_stat_plural   = __('donations', 'growfund');
+        include __DIR__ . '/campaign-single-stats.php';
+        ?>
 
         <?php if ($growfund_campaign->is_ended) : ?>
             <div class="growfund-donation-actions">
@@ -221,6 +218,7 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
             </div>
         <?php endif; ?>
 
+        <?php include __DIR__ . '/campaign-single-fundraiser.php'; ?>
         <?php if ((new CampaignSettings())->display_contributor_list_publicly() && $growfund_donations > 0) : ?>
             <div class="growfund-campaign-single-page-right-content-donor-list-container"
                 data-campaign-id="<?php echo esc_attr($growfund_campaign->id); ?>">
@@ -240,31 +238,19 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
         <?php /* translators: %s: commenter name */ ?>
         data-reply-placeholder-to="<?php esc_attr_e('Reply to %s', 'growfund'); ?>"
         style="<?php echo esc_attr('--growfund-me: url("' . esc_url_raw(is_user_logged_in() ? (User::get_avatar_image(get_current_user_id())['url'] ?? growfund_user_avatar()) : growfund_user_avatar()) . '")'); ?>">
-        <?php if ($growfund_name) : ?>
-            <div class="growfund-donation-person">
-                <?php $growfund_avatar_for($growfund_fundraiser); ?>
-                <p>
-                    <?php
-                    /* translators: %s: fundraiser name */
-                    echo esc_html(sprintf(__('Run by %s', 'growfund'), $growfund_name));
-                    ?>
-                </p>
-            </div>
-        <?php endif; ?>
+        <?php include __DIR__ . '/campaign-single-byline.php'; ?>
 
         <?php
-        $growfund_tags = empty($growfund_campaign->tags) ? [] : Arr::make(Terms::get_terms((int) $growfund_campaign->id, Tag::NAME) ?? [])->pluck('name')->toArray();
-        $growfund_chips = array_filter(array_merge([$growfund_location], $growfund_tags));
+        // The story, what you get for giving, then how it is going. The same order as every campaign page.
+        $growfund_sections = [];
+        foreach ($campaign_single_page->get_tab_contents() as $growfund_section) {
+            $growfund_sections[$growfund_section['key']] = $growfund_section;
+        }
+        $growfund_sections = array_filter(array_map(function ($key) use ($growfund_sections) {
+            return $growfund_sections[$key] ?? null;
+        }, ['campaign', 'rewards', 'updates', 'faq', 'comments']));
         ?>
-        <?php if ($growfund_chips) : ?>
-            <ul class="growfund-donation-chips">
-                <?php foreach ($growfund_chips as $growfund_chip) : ?>
-                    <li><?php echo esc_html($growfund_chip); ?></li>
-                <?php endforeach; ?>
-            </ul>
-        <?php endif; ?>
-
-        <?php foreach ($campaign_single_page->get_tab_contents() as $growfund_section) : ?>
+        <?php foreach ($growfund_sections as $growfund_section) : ?>
             <section class="growfund-donation-section" id="<?php echo esc_attr($growfund_section['key']); ?>" data-growfund-section="<?php echo esc_attr($growfund_section['key']); ?>">
                 <?php if ('campaign' !== $growfund_section['key']) : ?>
                     <?php // A heading over several questions reads better in the plural. ?>
@@ -317,24 +303,7 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
             <?php endif; ?>
         <?php endforeach; ?>
 
-        <?php // The fundraiser is named under the photos, so this is only for those who work with them. ?>
-        <?php if ($growfund_name && $growfund_campaign->show_collaborator_list && !empty($campaign_single_page->collaborators)) : ?>
-            <section class="growfund-donation-section">
-                <h2><?php esc_html_e('Who runs this', 'growfund'); ?></h2>
-                <?php
-                $growfund_people = array_merge([$growfund_fundraiser], $campaign_single_page->collaborators ?? []);
-                foreach ($growfund_people as $growfund_index => $growfund_person) :
-                    ?>
-                    <div class="growfund-donation-person">
-                        <?php $growfund_avatar_for($growfund_person); ?>
-                        <p>
-                            <strong><?php echo esc_html($growfund_person->display_name); ?></strong>
-                            <span><?php echo esc_html(0 === $growfund_index ? __('Fundraiser', 'growfund') : __('Collaborator', 'growfund')); ?></span>
-                        </p>
-                    </div>
-                <?php endforeach; ?>
-            </section>
-        <?php endif; ?>
+        <?php include __DIR__ . '/campaign-single-team.php'; ?>
     </div>
 </div>
 
