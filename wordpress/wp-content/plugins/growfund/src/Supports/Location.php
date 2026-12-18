@@ -175,24 +175,25 @@ class Location
             return '';
         }
 
-        $location = explode(':', $location);
+        $parts = explode(':', $location);
 
-        $country = static::get_country_by_code($location[0], $include_rest_of_the_world);
+        $country = static::get_country_by_code($parts[0], $include_rest_of_the_world);
 
         if (empty($country)) {
-            return '';
+            // Plain text such as "Tokyo", as migrated from WP Crowdfunding, is shown as it is.
+            return count($parts) === 1 ? $location : '';
         }
 
         $state = '';
 
         foreach ($country['states'] as $state_data) {
-            if ($state_data['value'] === $location[1]) {
+            if ($state_data['value'] === ($parts[1] ?? '')) {
                 $state = $state_data['label'];
                 break;
             }
         }
 
-        return sprintf('%s, %s', $state, $country['label']);
+        return $state ? sprintf('%s, %s', $state, $country['label']) : $country['label'];
     }
 
     /**

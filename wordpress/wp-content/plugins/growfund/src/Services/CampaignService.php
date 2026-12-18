@@ -192,7 +192,7 @@ class CampaignService
 						],
 						[
                             'key'     => growfund_with_prefix('end_date'),
-							'value' => 'IS NULL',
+							'value' => '', // Campaigns that never end store an empty end date.
                         ]
 					],
                     [
@@ -234,7 +234,7 @@ class CampaignService
 						],
 						[
                             'key'     => growfund_with_prefix('end_date'),
-							'value' => 'IS NULL',
+							'value' => '', // Campaigns that never end store an empty end date.
                         ]
 					],
                     [
