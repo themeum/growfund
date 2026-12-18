@@ -82,52 +82,6 @@
   font-size: var(--growfund-font-size-5xl);
 }
 
-/* Growth ring, sitting on the foot of the photo. */
-.growfund-campaign-card-ring {
-  position: absolute;
-  right: var(--growfund-spacing-4);
-  /* Only this much hangs below the photo, so the text can start close under it. */
-  bottom: -14px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--growfund-bg-surface);
-  /* The space inside the dial's own edge is rim enough against a photo. */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
-}
-
-.growfund-campaign-card-ring svg {
-  display: block;
-}
-
-.growfund-campaign-card-ring-track {
-  stroke: var(--growfund-green-percentage);
-}
-
-.growfund-campaign-card-ring-fill {
-  stroke: var(--growfund-bg-fill-brand);
-}
-
-.growfund-campaign-card-ring span {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: var(--growfund-font-weight-semibold);
-  color: var(--growfund-text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.growfund-campaign-card-ring small {
-  font-size: 8px;
-}
-
-.growfund-campaign-card-ring.is-funded .growfund-campaign-card-ring-track {
-  stroke: var(--growfund-bg-fill-brand);
-}
-
 .growfund-campaign-card-content {
   display: flex;
   flex-direction: column;
@@ -257,7 +211,6 @@
   stroke: var(--growfund-bg-fill-brand);
 }
 
-/* Text starts just below the ring, so names get the full width of the card. */
 .growfund-campaign-card-content {
   padding-top: var(--growfund-spacing-5);
 }

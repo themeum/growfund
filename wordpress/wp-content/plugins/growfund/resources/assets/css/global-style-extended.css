@@ -1,21 +1,26 @@
+/* Same Pro badge as inside the Growfund app (apps/growfund/src/index.css), so it looks alike on every admin page. */
 .growfund-pro-badge {
-  background: conic-gradient(
-    from 28.54deg at 57.25% 59.25%,
-    #ffb413 0deg,
-    #fff9bf 360deg,
-    #ffb413 360deg
-  );
-  border: 1px solid hsla(44, 100%, 51%, 1);
-  display: inline;
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1.43;
-  color: hsl(0 0% 20%);
-  padding-left: 12px;
-  padding-right: 12px;
-  padding-top: 1px;
-  padding-bottom: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: 1px;
+  padding: 0 7px 0 6px;
+  border: 1px solid #f3dca4;
   border-radius: 9999px;
+  background: linear-gradient(180deg, #fffaf0, #fff1cf);
+  color: #8a5a00;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.growfund-pro-badge::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #d99a0b;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7.5l4.6 3.6L12 4.5l4.4 6.6L21 7.5 19.2 18H4.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7.5l4.6 3.6L12 4.5l4.4 6.6L21 7.5 19.2 18H4.8z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .growfund-coming-soon {
