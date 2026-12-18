@@ -22,6 +22,7 @@ use Growfund\Services\PledgeService;
  * @method void authorize_empty_trash(int|null $user_id = null)
  * @method void authorize_bulk_actions(int[] $pledge_ids, int|null $user_id = null)
  * @method void authorize_mark_as_ready_for_pickup(int $pledge_id, int|null $user_id = null)
+ * @method void authorize_admin_only(int|null $user_id = null)
  */
 class PledgePolicy extends BasePolicy
 {
@@ -97,6 +98,13 @@ class PledgePolicy extends BasePolicy
     {
         foreach ($pledge_ids as $pledge_id) {
             $this->authorize_delete($pledge_id, $user_id = null);
+        }
+    }
+
+    public function admin_only($user_id = null)
+    {
+        if (!growfund_user($user_id)->is_admin()) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
         }
     }
 
