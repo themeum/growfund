@@ -1,148 +1,144 @@
+/* Shown in the modal after a pledge: icon, thanks, total, a short receipt, two actions. */
 .growfund-checkout-successful-toaster-container {
+  --growfund-co-accent: var(--growfund-bg-fill-brand, #0a6847);
   display: flex;
-  gap: 14px;
   flex-direction: column;
-  width: 440px;
+  gap: 24px;
+  padding: 8px;
+  /* The modal body is sized to its content, so this needs a width of its own, not a percentage. */
+  width: min(460px, calc(100vw - 64px));
+  box-sizing: border-box;
+  text-align: center;
+}
+.growfund-checkout-successful-toaster-icon-wrapper {
+  display: flex;
+  justify-content: center;
+}
+.growfund-checkout-successful-toaster-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--growfund-co-accent) 12%, white);
+  color: var(--growfund-co-accent);
+  display: grid;
+  place-items: center;
+}
+.growfund-checkout-successful-toaster-icon svg {
+  width: 28px;
+  height: 28px;
 }
 .growfund-checkout-successful-toaster-title-wrapper {
   display: flex;
-  align-items: center;
   flex-direction: column;
-  gap: 6px;
-  justify-content: center;
-  padding-bottom: var(--growfund-spacing-6);
-  border-bottom: 1px solid var(--growfund-border-blue-2);
-  margin-top: var(--growfund-spacing-5);
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 0;
+  padding: 0;
+  border: 0;
 }
 .growfund-checkout-successful-toaster-title {
-  font-weight: var(--growfund-font-weight-semibold);
-  font-size: var(--growfund-font-size-2xl);
-  line-height: 28px;
-  text-align: center;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
   color: var(--growfund-text-primary);
 }
 .growfund-checkout-successful-toaster-subtitle {
-  font-weight: var(--growfund-font-weight-normal);
-  font-size: var(--growfund-font-size-md);
-  line-height: 21px;
+  margin: 0;
+  max-width: 36ch;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--growfund-text-secondary);
 }
 .growfund-checkout-successful-toaster-amount-group {
   display: flex;
-  align-items: center;
   flex-direction: column;
-  gap: 6px;
-  justify-content: center;
+  gap: 4px;
+  padding: 20px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--growfund-border-border, #e5e5e5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 .growfund-checkout-successful-toaster-amount-label {
-  font-weight: var(--growfund-font-weight-normal);
-  font-size: var(--growfund-font-size-md);
-  line-height: 21px;
+  font-size: 14px;
   color: var(--growfund-text-secondary);
 }
 .growfund-checkout-successful-toaster-amount-value {
-  font-weight: var(--growfund-font-weight-semibold);
-  font-size: var(--growfund-font-size-3xl);
-  line-height: 32px;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
   color: var(--growfund-text-primary);
 }
-.growfund-checkout-successful-toaster-section-wrapper {
+.growfund-checkout-successful-toaster-receipt {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  text-align: left;
+  font-size: 14px;
 }
-.growfund-checkout-successful-toaster-section-header {
+.growfund-checkout-successful-toaster-row {
   display: flex;
-  gap: 8px;
-  color: var(--growfund-text-subdued);
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--growfund-border-border, #e5e5e5);
 }
-.growfund-checkout-successful-toaster-section-title {
-  font-weight: var(--growfund-font-weight-semibold);
-  font-size: var(--growfund-font-size-sm);
-  line-height: 18px;
-  display: flex;
-  align-items: center;
+.growfund-checkout-successful-toaster-row:last-child {
+  border-bottom: 0;
 }
-.growfund-checkout-successful-toaster-wrapper {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-.growfund-checkout-successful-toaster-info-card {
-  border-radius: 6px;
-  border: 1px solid var(--growfund-border-secondary);
-  gap: 4px;
-  display: flex;
-  flex-direction: column;
-  padding: var(--growfund-spacing-3);
-}
-.growfund-checkout-successful-toaster-card-label {
-  font-weight: var(--growfund-font-weight-normal);
-  font-size: var(--growfund-font-size-sm);
-  line-height: 18px;
+.growfund-checkout-successful-toaster-row dt {
+  margin: 0;
+  flex: none;
   color: var(--growfund-text-secondary);
 }
-
-.growfund-checkout-successful-toaster-card-value {
-  font-weight: var(--growfund-font-weight-medium);
-  font-size: var(--growfund-font-size-md);
+.growfund-checkout-successful-toaster-row dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  font-weight: 600;
   color: var(--growfund-text-primary);
-  line-height: 21px;
-  max-width: 320px;
-}
-.growfund-checkout-successful-toaster-funding-note-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  overflow-wrap: anywhere;
 }
 .growfund-checkout-successful-toaster-funding-note {
-  font-weight: var(--growfund-font-weight-normal);
-  font-size: var(--growfund-font-size-sm);
-  line-height: 18px;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  font-size: 14px;
   color: var(--growfund-text-secondary);
 }
-.growfund-checkout-successful-toaster-back-button {
-  width: 100%;
-  border: 1px solid var(--growfund-border-secondary);
-  border-radius: var(--growfund-radius-md);
-  padding: var(--growfund-spacing-2) var(--growfund-spacing-4);
-  font-weight: var(--growfund-font-weight-medium);
-  color: var(--growfund-text-primary);
-  font-size: var(--growfund-font-size-md);
-  line-height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+.growfund-checkout-successful-toaster-funding-note svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--growfund-co-accent);
 }
-.growfund-checkout-successful-toaster-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: var(--growfund-radius-circle);
-  background-color: var(--growfund-bg-surface);
+.growfund-checkout-successful-toaster-actions {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--growfund-text-surface);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
 }
-.growfund-checkout-successful-toaster-icon svg {
-  fill: var(--growfund-bg-surface);
-  height: 20px;
-  width: 20px;
+.growfund-checkout-successful-toaster-primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.growfund-checkout-successful-toaster-secondary {
+  color: var(--growfund-co-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
-.growfund-checkout-successful-toaster-icon-wrapper {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--growfund-radius-circle);
-  background-color: var(--growfund-bg-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 0;
-  left: 50%;
-  box-shadow: var(--growfund-box-shadow-1);
-  transform: translate(-50%, -50%);
+/* No header here, so the modal body does not need its usual gap above it. */
+.growfund-modal-body:has(.growfund-checkout-successful-toaster-container) {
+  margin-top: 0;
 }

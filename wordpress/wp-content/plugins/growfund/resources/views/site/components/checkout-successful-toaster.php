@@ -1,126 +1,68 @@
 <?php
 /**
+ * Shown after a pledge goes through: what was pledged, a short receipt, and where to go next.
+ *
  * @var Growfund\Views\Components\CheckoutSuccessfulToaster $checkout_successful_toaster
  */
 
 use Growfund\Supports\Currency;
-use Growfund\Views\Components\Form\Button;
 
 defined( 'ABSPATH' ) || exit;
 
+$growfund_pledge   = $checkout_successful_toaster->pledge;
+$growfund_payment  = $growfund_pledge->payment ?? null;
+$growfund_backer   = trim(($growfund_pledge->backer->first_name ?? '') . ' ' . ($growfund_pledge->backer->last_name ?? ''));
+$growfund_method   = $growfund_payment->payment_method ?? null;
+$growfund_title    = $checkout_successful_toaster->confirmation_title ?: __('Thank you for backing this campaign', 'growfund');
+$growfund_message  = $checkout_successful_toaster->confirmation_description ?: __('Your pledge is confirmed. A confirmation email with the details is on its way.', 'growfund');
+
+$growfund_rows = array_filter([
+    __('Campaign', 'growfund')       => $growfund_pledge->campaign->title ?? '',
+    __('Reward', 'growfund')         => !empty($growfund_pledge->reward) ? ($growfund_pledge->reward->title ?? __('With rewards', 'growfund')) : __('No reward', 'growfund'),
+    __('Payment method', 'growfund') => $growfund_method->label ?? '',
+    __('Backer', 'growfund')         => $growfund_backer,
+    __('Email', 'growfund') => $growfund_pledge->backer->email ?? '',
+    __('Reference', 'growfund')      => '#' . ($growfund_pledge->id ?? ''),
+], static function ($value) {
+    return $value !== '' && $value !== '#';
+});
 ?>
 
-<div class="growfund-checkout-successful-toaster-container">
-        <div class="growfund-checkout-successful-toaster-icon-wrapper">
-            <div class ="growfund-checkout-successful-toaster-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><path fill="#23A26D" d="M16 2.667C8.653 2.667 2.667 8.654 2.667 16c0 7.347 5.986 13.334 13.333 13.334S29.333 23.347 29.333 16c0-7.346-5.986-13.333-13.333-13.333Zm6.373 10.267-7.56 7.56a1 1 0 0 1-1.413 0L9.627 16.72a1.006 1.006 0 0 1 0-1.413 1.006 1.006 0 0 1 1.413 0l3.067 3.067 6.853-6.854a1.006 1.006 0 0 1 1.413 0 1.006 1.006 0 0 1 0 1.414Z"/></svg>
-            </div>
+<div class="growfund-checkout-successful-toaster-container" role="status">
+    <div class="growfund-checkout-successful-toaster-icon-wrapper">
+        <div class="growfund-checkout-successful-toaster-icon">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
         </div>
-        <div class="growfund-checkout-successful-toaster-title-wrapper">
-            <span class="growfund-checkout-successful-toaster-title">
-                <?php 
-                    echo esc_html(
-                        $checkout_successful_toaster->confirmation_title 
-                        ? $checkout_successful_toaster->confirmation_title 
-                        : __('Pledge Successful!', 'growfund')
-                    );  
-					?>
-            </span>
-            <p class="growfund-checkout-successful-toaster-subtitle">
-                <?php 
-                    echo esc_html(
-                        $checkout_successful_toaster->confirmation_description 
-                            ? $checkout_successful_toaster->confirmation_description 
-                            : __('Thank you for backing this campaign. Your support brings the project closer to life.', 'growfund')
-                    ); 
-					?>
-            </p>
-        </div>
+    </div>
 
-        <div class="growfund-checkout-successful-toaster-amount-group">
-            <span class="growfund-checkout-successful-toaster-amount-label"><?php esc_html_e('Total Pledged Campaign', 'growfund'); ?></span>
-            <div class="growfund-checkout-successful-toaster-amount-value">
-                <?php echo esc_html(Currency::format($checkout_successful_toaster->pledge->payment->total ?? 0)); ?>
-            </div>
-        </div>
+    <div class="growfund-checkout-successful-toaster-title-wrapper">
+        <h2 class="growfund-checkout-successful-toaster-title"><?php echo esc_html($growfund_title); ?></h2>
+        <p class="growfund-checkout-successful-toaster-subtitle"><?php echo esc_html($growfund_message); ?></p>
+    </div>
 
-        <div class="growfund-checkout-successful-toaster-section-wrapper">
-            <div class="growfund-checkout-successful-toaster-section-header">
-            <span class="growfund-checkout-successful-toaster-section-icon"><?php growfund_echo_safe_html($checkout_successful_toaster->get_svg_icon('assets/site/icon/user.svg')); ?></span> 
-            <span class="growfund-checkout-successful-toaster-section-title"><?php esc_html_e('Campaign Details', 'growfund'); ?></span> 
-            </div>
-            <div class="growfund-checkout-successful-toaster-wrapper">
-                <div class="growfund-checkout-successful-toaster-info-card">
-                <span class="growfund-checkout-successful-toaster-card-label"><?php esc_html_e('Campaign Title', 'growfund'); ?></span>
-                <span class="growfund-checkout-successful-toaster-card-value"><?php echo esc_html($checkout_successful_toaster->pledge->campaign->title); ?></span>
-                </div>
-            <div class="growfund-checkout-successful-toaster-info-card">
-                <span class="growfund-checkout-successful-toaster-card-label"><?php esc_html_e('Reward Tier', 'growfund'); ?></span>
-                <span class="growfund-checkout-successful-toaster-card-value">
-                    <?php
-                    echo esc_html(
-                        !empty($checkout_successful_toaster->pledge->reward) 
-                        ? __('With rewards', 'growfund') 
-                        : __('Without rewards', 'growfund')
-                    );
-                    ?>
-                </span>
-            </div>
-            <div class="growfund-checkout-successful-toaster-info-card">
-                <span class="growfund-checkout-successful-toaster-card-label"><?php esc_html_e('Ref Number', 'growfund'); ?></span>
-                <span class="growfund-checkout-successful-toaster-card-value"><?php echo esc_html($checkout_successful_toaster->pledge->id); ?></span>
-            </div>
-            <div class="growfund-checkout-successful-toaster-info-card">
-                <span class="growfund-checkout-successful-toaster-card-label"><?php esc_html_e('Payment Method', 'growfund'); ?></span>
-                <span class="growfund-checkout-successful-toaster-card-value">
-                    <?php echo esc_html($checkout_successful_toaster->pledge->payment->payment_method->label); ?>
-                </span>
-            </div>
-        </div>
+    <div class="growfund-checkout-successful-toaster-amount-group">
+        <span class="growfund-checkout-successful-toaster-amount-label"><?php esc_html_e('You pledged', 'growfund'); ?></span>
+        <strong class="growfund-checkout-successful-toaster-amount-value"><?php echo esc_html(Currency::format($growfund_payment->total ?? 0)); ?></strong>
+    </div>
 
-        <div class="growfund-checkout-successful-toaster-section-header">
-            <span class="growfund-checkout-successful-toaster-section-icon"><?php growfund_echo_safe_html($checkout_successful_toaster->get_svg_icon('assets/site/icon/megaphone.svg')); ?></span> 
-            <span class="growfund-checkout-successful-toaster-section-title"><?php esc_html_e('Backer Details', 'growfund'); ?></span>
-        </div>
-        <div class="growfund-checkout-successful-toaster-wrapper">
-            <div class="growfund-checkout-successful-toaster-info-card">
-                <span class="growfund-checkout-successful-toaster-card-label"><?php esc_html_e('Backer Name', 'growfund'); ?></span>
-                <span class="growfund-checkout-successful-toaster-card-value">
-                    <?php 
-                        printf(
-                            '%s %s', 
-                            esc_html($checkout_successful_toaster->pledge->backer->first_name), 
-                            esc_html($checkout_successful_toaster->pledge->backer->last_name)
-                        );
-						?>
-                </span>
+    <dl class="growfund-checkout-successful-toaster-receipt">
+        <?php foreach ($growfund_rows as $growfund_label => $growfund_value) : ?>
+            <div class="growfund-checkout-successful-toaster-row">
+                <dt><?php echo esc_html($growfund_label); ?></dt>
+                <dd><?php echo esc_html($growfund_value); ?></dd>
             </div>
-            <div class="growfund-checkout-successful-toaster-info-card">
-                <span class="growfund-checkout-successful-toaster-card-label"><?php esc_html_e('Email Address', 'growfund'); ?></span>
-                <span class="growfund-checkout-successful-toaster-card-value"><?php echo esc_html($checkout_successful_toaster->pledge->backer->email); ?></span>
-            </div>
-        </div>
-        </div>
+        <?php endforeach; ?>
+    </dl>
 
-        <?php if (growfund_is_support_future_payment($checkout_successful_toaster->pledge->payment->payment_method->name ?? '')) : ?>
-            <div class="growfund-checkout-successful-toaster-funding-note-wrapper">
-                <span><?php growfund_echo_safe_html($checkout_successful_toaster->get_svg_icon('assets/site/icon/check.svg')); ?></span>
-                <span class="growfund-checkout-successful-toaster-funding-note"><?php esc_html_e("You'll be charged only if the campaign is successfully funded.", 'growfund'); ?></span>
-            
-            </div>
-        <?php endif; ?>
-        <?php
-            $growfund_dashboard_button = new Button();
-            $growfund_dashboard_button->label = "Back to Dashboard";
-            $growfund_dashboard_button->classname = "growfund-checkout-successful-toaster-back-button";
-            $growfund_dashboard_button->svg_icon = "assets/site/icon/chevron-left.svg";
-            $growfund_dashboard_button->icon_position = 'left';
-            $growfund_dashboard_button->has_link = true;
-            $growfund_dashboard_button->href = growfund_user_dashboard_url();
-            growfund_render($growfund_dashboard_button);
-		?>
+    <?php if (growfund_is_support_future_payment($growfund_method->name ?? '')) : ?>
+        <p class="growfund-checkout-successful-toaster-funding-note">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <span><?php esc_html_e("You'll be charged only if the campaign is successfully funded.", 'growfund'); ?></span>
+        </p>
+    <?php endif; ?>
 
+    <div class="growfund-checkout-successful-toaster-actions">
+        <a class="growfund-button growfund-branding-btn growfund-checkout-successful-toaster-primary" href="<?php echo esc_url(growfund_user_dashboard_url()); ?>"><?php esc_html_e('View my pledges', 'growfund'); ?></a>
+        <a class="growfund-checkout-successful-toaster-secondary" href="<?php echo esc_url(growfund_campaign_url($growfund_pledge->campaign->slug ?? '')); ?>"><?php esc_html_e('Back to campaign', 'growfund'); ?></a>
+    </div>
 </div>
-    
-	
-            

@@ -11,6 +11,7 @@ use Growfund\DTO\Page\PageListItemDTO;
 use Growfund\Supports\Arr;
 use Growfund\Supports\Option;
 use Growfund\Supports\PostMeta;
+use Growfund\Supports\Woocommerce;
 use WP_Post;
 
 class PageService
@@ -101,10 +102,6 @@ class PageService
 						return (int) $page->id === growfund_settings(AppSettings::PAGES)->get_campaigns_page_id();
 					case 'checkout_page':
 						return (int) $page->id === growfund_settings(AppSettings::PAGES)->get_checkout_page_id();
-					case 'privacy_policy_page':
-                        return (int) $page->id === growfund_settings(AppSettings::PAGES)->get_privacy_policy_page_id();
-					case 'terms_and_conditions_page':
-						return (int) $page->id === growfund_settings(AppSettings::PAGES)->get_terms_and_conditions_page_id();
 					default:
 						return false;
 				}
@@ -153,11 +150,6 @@ class PageService
 			});
 
 			$growfund_page_id = !empty($growfund_page) ? $growfund_page->id : null;
-
-            if ($default_page['key'] === 'privacy_policy_page' && empty($growfund_page_id)) {
-                $growfund_page_id = Option::get('wp_page_for_privacy_policy');
-                $growfund_page_id = !empty($growfund_page_id) && is_page($growfund_page_id) ? (int) $growfund_page_id : null;
-            }
 
 			if (!empty($growfund_page_id)) {
                 if (!empty($growfund_page) && $growfund_page->status !== 'publish') {
@@ -215,49 +207,44 @@ class PageService
         return array_keys(get_post_statuses());
     }
 
+	/**
+	 * The pages a new site gets. Slugs have no plugin prefix, so the addresses read /login/ and /campaigns/.
+	 * Existing sites keep the pages and slugs they already have; pages are found by key, not by slug.
+	 */
 	public function get_default_page_contents() {
+		// WooCommerce owns /checkout/ when it is running, so Growfund's checkout keeps a slug of its own then.
+		$checkout_slug = Woocommerce::is_active() ? 'growfund-checkout' : 'checkout';
+
 		return [
 			[
 				'key'     => 'login_page',
 				'title'   => __('Login', 'growfund'),
-				'slug'    => 'growfund-login',
+				'slug'    => 'login',
 				'content' => '[growfund_login]',
 			],
 			[
 				'key'     => 'registration_page',
 				'title'   => __('Register', 'growfund'),
-				'slug'    => 'growfund-register',
+				'slug'    => 'register',
 				'content' => '[growfund_register]',
 			],
 			[
 				'key'     => 'fundraiser_registration_page',
 				'title'   => __('Become a Fundraiser', 'growfund'),
-				'slug'    => 'growfund-register-fundraiser',
+				'slug'    => 'register-fundraiser',
 				'content' => '[growfund_register user_type="fundraiser"]',
 			],
 			[
 				'key'     => 'campaigns_page',
 				'title'   => __('Campaigns', 'growfund'),
-				'slug'    => 'growfund-campaigns',
+				'slug'    => 'campaigns',
 				'content' => '[growfund_campaigns]',
 			],
 			[
 				'key'     => 'checkout_page',
 				'title'   => __('Checkout', 'growfund'),
-				'slug'    => 'growfund-checkout',
+				'slug'    => $checkout_slug,
 				'content' => '[growfund_checkout]',
-			],
-			[
-				'key'     => 'privacy_policy_page',
-				'title'   => __('Privacy Policy', 'growfund'),
-				'slug'    => 'growfund-privacy-policy',
-				'content' => '',
-			],
-			[
-				'key'     => 'terms_and_conditions_page',
-				'title'   => __('Terms and Conditions', 'growfund'),
-				'slug'    => 'growfund-terms',
-				'content' => '',
 			],
 		];
 	}

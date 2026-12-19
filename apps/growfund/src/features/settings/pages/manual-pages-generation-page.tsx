@@ -42,8 +42,6 @@ const TITLE_MAP: Record<string, string> = {
   fundraiser_registration_page: __('Fundraiser Registration', 'growfund'),
   campaigns_page: __('Campaigns', 'growfund'),
   checkout_page: __('Checkout', 'growfund'),
-  privacy_policy_page: __('Privacy Policy', 'growfund'),
-  terms_and_conditions_page: __('Terms and Conditions', 'growfund'),
 };
 
 const STATUS_MAP: Record<string, string> = {

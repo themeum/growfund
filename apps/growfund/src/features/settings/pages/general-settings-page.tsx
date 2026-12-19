@@ -5,7 +5,6 @@ import { useForm, useWatch } from 'react-hook-form';
 
 import ElementWrapper from '@/components/element-wrapper';
 import { ComboBoxField } from '@/components/form/combobox-field';
-import { EditorField } from '@/components/form/editor-field';
 import { TextField } from '@/components/form/text-field';
 import GeneralSettingsDonationFormOptionsFallback from '@/components/pro-fallbacks/settings/general/donation-form-options-fallback';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -117,34 +116,6 @@ const GeneralSettingsPage = () => {
             {GeneralSettingsDonationFormOptions && <GeneralSettingsDonationFormOptions />}
           </ElementWrapper>
         )}
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{__('Checkout Consent', 'growfund')}</CardTitle>
-            <CardDescription>
-              {__('Specify the terms and conditions for checkout consent.', 'growfund')}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="growfund-space-y-4">
-            <EditorField
-              control={form.control}
-              name="tnc_text"
-              label={__('Text', 'growfund')}
-              placeholder={__('Enter the terms and conditions text', 'growfund')}
-              rows={10}
-              shortCodes={[
-                {
-                  label: __('Privacy Policy', 'growfund'),
-                  value: '{privacy_policy_page}',
-                },
-                {
-                  label: __('Terms & Conditions', 'growfund'),
-                  value: '{terms_and_conditions_page}',
-                },
-              ]}
-            />
-          </CardContent>
-        </Card>
       </div>
     </Form>
   );

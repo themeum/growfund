@@ -75,24 +75,4 @@ class PageSettings extends AppSettings
     {
         return (int) ($this->settings['checkout_page'] ?? 0);
     }
-
-    /**
-     * Get privacy policy page id.
-     * 
-     * @return int
-     */
-    public function get_privacy_policy_page_id()
-    {
-        return (int) ($this->settings['privacy_policy_page'] ?? 0);
-    }
-
-    /**
-     * Get terms and conditions page id.
-     * 
-     * @return int
-     */
-    public function get_terms_and_conditions_page_id()
-    {
-        return (int) ($this->settings['terms_and_conditions_page'] ?? 0);
-    }
 }
