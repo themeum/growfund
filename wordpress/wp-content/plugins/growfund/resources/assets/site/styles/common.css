@@ -254,13 +254,10 @@
   font-size: inherit;
 }
 
-:where(a[class*='growfund-'], button[class*='growfund-']):focus {
-  outline: none;
-}
-
 /*
- * Keyboard focus stays visible. The browser draws its default ring only when nothing else does, so
- * Growfund's own buttons and links get a clear one here; the form fields draw theirs (see .growfund-input).
+ * No rule here removes a focus outline. Browsers only draw one for keyboard focus (:focus-visible) on
+ * buttons and links, so a mouse click shows nothing. Growfund's own buttons and links get a clear brand
+ * ring for the keyboard; the form fields draw theirs (see .growfund-input).
  */
 :where(a[class*='growfund-'], button[class*='growfund-'], [role='button'][class*='growfund-']):focus-visible {
   outline: 2px solid var(--growfund-border-fill-brand, #0a6847);
