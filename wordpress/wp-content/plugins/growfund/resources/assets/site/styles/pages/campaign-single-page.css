@@ -46,6 +46,8 @@
 }
 
 .growfund-campaign-single-page-description {
+  /* A line of about 70 characters reads comfortably; wider than that the eye loses its place. */
+  max-width: 70ch;
   color: var(--growfund-text-primary);
   font-size: var(--growfund-font-size-xl);
   margin-bottom: calc(var(--growfund-spacing-4) * 2);

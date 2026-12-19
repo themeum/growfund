@@ -37,13 +37,24 @@
   background: var(--growfund-bg-surface);
   border: 1px solid var(--growfund-border-border);
   border-radius: 12px;
+  overflow: hidden;
   text-decoration: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
 
+/* Hover lifts the card on a soft shadow; the border stays as it is. */
 .growfund-campaign-card:hover {
-  border-color: var(--growfund-border-fill-brand);
-  box-shadow: var(--growfund-box-shadow-6);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growfund-campaign-card {
+    transition: box-shadow 0.25s ease;
+  }
+  .growfund-campaign-card:hover {
+    transform: none;
+  }
 }
 
 .growfund-campaign-card-link {
@@ -53,6 +64,8 @@
 
 .growfund-campaign-card-media {
   position: relative;
+  /* Pull the picture over the card's 1px border so no hairline shows around it. */
+  margin: -1px -1px 0;
 }
 
 .growfund-campaign-card-image {
@@ -60,7 +73,7 @@
   aspect-ratio: var(--growfund-aspect-ratio-16-9);
   overflow: hidden;
   background-color: var(--growfund-bg-gray-3);
-  border-radius: 11px 11px 0 0;
+  border-radius: 12px 12px 0 0;
 }
 
 .growfund-campaign-card-image img {
@@ -329,6 +342,8 @@
   transform: translate(2px, -2px);
 }
 .growfund-reward-card-bar {
+  /* Same for the bar along the foot: over the border at the sides and bottom. */
+  margin: 0 -1px -1px;
   height: 6px;
   background: var(--growfund-green-percentage);
 }
