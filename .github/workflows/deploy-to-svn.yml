@@ -26,9 +26,6 @@ jobs:
           tools: wp-cli
           github-token: ${{ secrets.COMPOSER_GH_TOKEN }}
 
-      - name: Install WP-CLI i18n command
-        run: wp package install wp-cli/i18n-command:v2.6.0
-
       - name: Build the plugin
         run: yarn build
 
