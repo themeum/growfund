@@ -101,7 +101,7 @@ class AuthController
         }
         
         // Only addresses on this site: a link with someone else's address in it must not send a visitor there after login.
-        $redirect_to = wp_validate_redirect($request->get_string('redirect_to'), '');
+        $redirect_to = wp_validate_redirect((string) $request->get_string('redirect_to', ''), '');
 
         if (!empty($redirect_to)) {
             growfund_redirect($redirect_to);

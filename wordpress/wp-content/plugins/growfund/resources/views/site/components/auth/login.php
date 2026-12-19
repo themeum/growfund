@@ -12,6 +12,8 @@ use Growfund\Views\Components\UI\Badge;
 use Growfund\Views\Components\UI\Image;
 use Growfund\Views\Components\UI\Modal;
 
+use Growfund\Supports\CheckoutField;
+
 defined( 'ABSPATH' ) || exit;
 
 ?>
@@ -39,56 +41,56 @@ defined( 'ABSPATH' ) || exit;
     growfund_render($growfund_badge);
     ?>
     
-    <form class="growfund-login-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/login')); ?>">
+    <form class="growfund-login-form growfund-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/login')); ?>">
         <?php growfund_nonce_field(); ?>
         <?php
-            $growfund_email_field = new TextField();
-            $growfund_email_field->label       = __('Username/Email address', 'growfund');
-            $growfund_email_field->placeholder = __('e.g. johnsmith@yourmail.com', 'growfund');
-            $growfund_email_field->name        = 'user_login'; 
-            $growfund_email_field->id          = 'growfund_login_email';
-            $growfund_email_field->classname   = 'growfund-login-text-field';
-            $growfund_email_field->value   = growfund_flash_get_message('login_form_old')['user_login'] ?? '';
-            $growfund_email_field->error_msg   = growfund_flash_get_message('login_form_errors')['user_login'][0] ?? '';
-            growfund_render( $growfund_email_field );
+        // Where the visitor was headed, so signing in from a checkout brings them back to it.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $growfund_redirect_to = isset($_GET['redirect_to']) ? esc_url_raw(wp_unslash($_GET['redirect_to'])) : '';
+        if ($growfund_redirect_to) :
+            ?>
+            <input type="hidden" name="redirect_to" value="<?php echo esc_url($growfund_redirect_to); ?>" />
+        <?php endif; ?>
+        <?php
+            CheckoutField::text([
+    'name' => 'user_login',
+    'id' => 'growfund_login_email',
+    'label' => __('Username/Email address', 'growfund'),
+    'placeholder' => __('e.g. johnsmith@yourmail.com', 'growfund'),
+    'value' => growfund_flash_get_message('login_form_old')['user_login'] ?? '',
+    'error' => growfund_flash_get_message('login_form_errors')['user_login'][0] ?? '',
+    'autocomplete' => 'username',
+]);
 		?>
 
         <?php
-            $growfund_password_field = new PasswordField();
-            $growfund_password_field->label       = __('Password', 'growfund');
-            $growfund_password_field->placeholder = '********';
-            $growfund_password_field->name        = 'password';
-            $growfund_password_field->id          = 'growfund_login_password';
-            $growfund_password_field->classname   = 'growfund-login-text-field';
-            $growfund_password_field->error_msg   = growfund_flash_get_message('login_form_errors')['password'][0] ?? '';
-
-            growfund_render($growfund_password_field);
+            CheckoutField::text([
+    'name' => 'password',
+    'id' => 'growfund_login_password',
+    'label' => __('Password', 'growfund'),
+    'placeholder' => '********',
+    'error' => growfund_flash_get_message('login_form_errors')['password'][0] ?? '',
+    'type' => 'password',
+    'autocomplete' => 'current-password',
+]);
 		?>
         <a class="growfund-login-forgot-password-link" href="<?php echo esc_url(Utils::get_site_url('auth/forgot-password')); ?>"><?php esc_html_e('Forgot password?', 'growfund'); ?></a>
         <div class="growfund-login-button-wrapper">
-            <?php
-            $growfund_login_button = new Button();
-            $growfund_login_button->id        = "growfund_login_submit_button";
-            $growfund_login_button->classname = 'growfund-login-submit-button growfund-branding-btn';
-            $growfund_login_button->label     = __('Log in', 'growfund');
-            $growfund_login_button->type      = 'submit';
-            growfund_render($growfund_login_button);
-            ?>
+            <button type="submit" id="growfund_login_submit_button" class="growfund-button growfund-login-submit-button growfund-branding-btn"><?php esc_html_e('Log in', 'growfund'); ?></button>
         </div>
 
         <div class="growfund-login-footer">
-            <p class="growfund-login-terms-text">
-                <?php
-                
-                printf(
-                    /* translators: 1: Terms and Conditions, 2: Privacy Policy, 3: site name */
-                    esc_html__('By continue, you agree to the %1$s and %2$s of %3$s', 'growfund'), 
-                    '<a href="' . esc_url(growfund_terms_and_conditions_url()) . '" class="growfund-signup-link">' . esc_html__('Terms and Conditions', 'growfund') . '</a>',
-                    '<a href="' . esc_url(growfund_privacy_policy_url()) . '" class="growfund-signup-link">' . esc_html__('Privacy Policy', 'growfund') . '</a>',
-                    esc_html(growfund_site_name())
-				);
-                ?>
-            </p>
+            <?php if (growfund_privacy_policy_url() !== '') : ?>
+                <p class="growfund-login-terms-text">
+                    <?php
+                    printf(
+                        /* translators: %s: link to the privacy policy */
+                        esc_html__('By continuing, you agree to the %s.', 'growfund'),
+                        '<a href="' . esc_url(growfund_privacy_policy_url()) . '" class="growfund-signup-link">' . esc_html__('Privacy Policy', 'growfund') . '</a>'
+                    );
+                    ?>
+                </p>
+            <?php endif; ?>
 
             <div class="growfund-login-prompt">
                 <span class="growfund-login-text">
