@@ -6,10 +6,6 @@ const endpoints = {
   WORDPRESS_PAGES: '/wp-pages',
   OPTIONS: '/options',
   ONBOARDING: '/app-config/onboarding',
-  WOOCOMMERCE_CONFIG: '/app-config/woocommerce',
-
-  // migration
-  MIGRATION: '/migration',
 
   // Media
   UPLOAD_MEDIA: '/upload-media',

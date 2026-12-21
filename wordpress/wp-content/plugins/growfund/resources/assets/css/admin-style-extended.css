@@ -33,10 +33,6 @@
   display: block;
 }
 
-.toplevel_page_growfund #wpbody-content .growfund-admin-migration-banner {
-  display: grid;
-}
-
 .toplevel_page_growfund .media-modal.wp-core-ui {
   border-radius: 12px;
   overflow: hidden;
