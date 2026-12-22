@@ -36,14 +36,7 @@ defined('ABSPATH') || exit;
     </div>
 
     <div class="growfund-signup-verification-mail-footer">
-        <?php
-        $growfund_login_button = new Button();
-        $growfund_login_button->classname = 'growfund-signup-verification-mail-button growfund-branding-btn';
-        $growfund_login_button->id = "growfund-signup-verification-mail-button";
-        $growfund_login_button->label = __('Okay', 'growfund');
-
-        growfund_render($growfund_login_button);
-        ?>
+        <button type="button" id="growfund-signup-verification-mail-button" class="growfund-button growfund-signup-verification-mail-button growfund-branding-btn"><?php esc_html_e('Okay', 'growfund'); ?></button>
     </div>
 
 </div>

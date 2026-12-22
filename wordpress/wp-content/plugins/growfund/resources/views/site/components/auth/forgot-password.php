@@ -9,6 +9,8 @@ use Growfund\Views\Components\Form\TextField;
 use Growfund\Views\Components\UI\Badge;
 use Growfund\Views\Components\UI\Image;
 
+use Growfund\Supports\CheckoutField;
+
 defined( 'ABSPATH' ) || exit;
 
 ?>
@@ -45,34 +47,25 @@ defined( 'ABSPATH' ) || exit;
     growfund_render($growfund_badge);
     ?>
 
-    <form class="growfund-forgot-password-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/forgot-password')); ?>">
+    <form class="growfund-forgot-password-form growfund-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/forgot-password')); ?>">
         <?php growfund_nonce_field(); ?>
         
         <div class="growfund-forgot-password-field-wrapper">
             <?php
-            $growfund_email_field = new TextField();
-            $growfund_email_field->label       = __('Email address', 'growfund');
-            $growfund_email_field->placeholder = __('e.g. johnsmith@yourmail.com', 'growfund');
-            $growfund_email_field->name        = 'email';
-            $growfund_email_field->id          = 'growfund_forgot_password_input';
-            $growfund_email_field->classname   = 'growfund-forgot-password-text-field';
-            $growfund_email_field->value   = growfund_flash_get_message('forgot_password_form_old')['email'] ?? '';
-            $growfund_email_field->error_msg   = growfund_flash_get_message('forgot_password_form_errors')['email'][0] ?? '';
-
-            growfund_render( $growfund_email_field );
+            CheckoutField::text([
+    'name' => 'email',
+    'id' => 'growfund_forgot_password_input',
+    'label' => __('Email address', 'growfund'),
+    'placeholder' => __('e.g. johnsmith@yourmail.com', 'growfund'),
+    'value' => growfund_flash_get_message('forgot_password_form_old')['email'] ?? '',
+    'error' => growfund_flash_get_message('forgot_password_form_errors')['email'][0] ?? '',
+    'autocomplete' => 'email',
+]);
             ?>
         </div>
 
       
-            <?php
-            $growfund_reset_button = new Button();
-            $growfund_reset_button->id        = "growfund_forgot_password_submit_button";
-            $growfund_reset_button->classname = 'growfund-forgot-password-submit-button growfund-branding-btn';
-            $growfund_reset_button->label     = __('Send Reset Link', 'growfund');
-            $growfund_reset_button->type      = 'submit';
-
-            growfund_render( $growfund_reset_button );
-            ?>
+            <button type="submit" id="growfund_forgot_password_submit_button" class="growfund-button growfund-forgot-password-submit-button growfund-branding-btn"><?php esc_html_e('Send Reset Link', 'growfund'); ?></button>
         
 
         <div class="growfund-forgot-password-footer">

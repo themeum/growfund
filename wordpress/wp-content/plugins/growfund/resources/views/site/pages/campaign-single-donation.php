@@ -138,7 +138,7 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
                     <div class="growfund-donation-amounts">
                         <?php foreach ($growfund_options as $growfund_option) : ?>
                             <label>
-                                <input type="radio" name="amount" value="<?php echo esc_attr($growfund_option['amount']); ?>"
+                                <input type="radio" class="growfund-input" name="amount" value="<?php echo esc_attr($growfund_option['amount']); ?>"
                                     data-label="<?php echo esc_attr($growfund_short($growfund_option['amount'])); ?>"
                                     data-description="<?php echo esc_attr($growfund_described ? $growfund_option['description'] : ''); ?>"
                                     <?php checked(!empty($growfund_option['is_default'])); ?>>
@@ -150,7 +150,7 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
                         <?php endif; ?>
                     </div>
                     <?php if ($growfund_custom) : ?>
-                        <input type="number" class="growfund-donation-other" name="other_amount" step="any"
+                        <input type="number" class="growfund-input growfund-donation-other" name="other_amount" step="any"
                             min="<?php echo esc_attr($growfund_campaign->min_donation_amount ? $growfund_campaign->min_donation_amount : 1); ?>"
                             <?php if ($growfund_campaign->max_donation_amount && !empty($growfund_options)) : ?>
                                 max="<?php echo esc_attr($growfund_campaign->max_donation_amount); ?>"
@@ -166,7 +166,7 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
                     <?php if (!empty($growfund_funds)) : ?>
                         <label class="growfund-donation-fund">
                             <span><?php esc_html_e('Where your donation goes', 'growfund'); ?></span>
-                            <select name="fund_id">
+                            <select class="growfund-input" name="fund_id">
                                 <?php foreach ($growfund_funds as $growfund_item) : ?>
                                     <option value="<?php echo esc_attr($growfund_item['id']); ?>" <?php selected((int) $growfund_item['id'], (int) $growfund_campaign->default_fund); ?>><?php echo esc_html($growfund_item['title']); ?></option>
                                 <?php endforeach; ?>
@@ -177,7 +177,7 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
 
                 <?php if (growfund_settings(AppSettings::CAMPAIGNS)->allow_tribute() && $growfund_campaign->has_tribute && TributeRequirement::OPTIONAL === $growfund_campaign->tribute_requirement) : ?>
                     <label class="growfund-donation-tribute">
-                        <input type="checkbox" name="tribute" value="1">
+                        <input type="checkbox" class="growfund-input" name="tribute" value="1">
                         <span><?php echo esc_html($growfund_campaign->tribute_title ? $growfund_campaign->tribute_title : __('Give in honor of someone', 'growfund')); ?></span>
                     </label>
                 <?php endif; ?>

@@ -306,6 +306,18 @@ class CreateDonationDTO extends DTO
 
         unset($rules['user_id']);
 
+        /**
+         * Whether a donation needs the donor's full street address.
+         *
+         * A gift only needs a country and a postal code by default, which is enough for a receipt in most
+         * places. Return true to require the street address and city as well.
+         *
+         * @since 1.2.0
+         *
+         * @param bool $full_address Whether the full address is required. Default false.
+         */
+        $full_address = (bool) apply_filters('growfund_checkout_require_full_address', false); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+
         return array_merge($rules, [
             'payment_method' => [
 				function($value, $key) {
@@ -336,9 +348,9 @@ class CreateDonationDTO extends DTO
 			],
         ], [
             'billing_address' => 'required|array',
-            'billing_address.address'  => 'required|string',
+            'billing_address.address'  => $full_address ? 'required|string' : 'string',
             'billing_address.address_2'  => 'string',
-            'billing_address.city' => 'required|string',
+            'billing_address.city' => $full_address ? 'required|string' : 'string',
             'billing_address.state' => 'string',
             'billing_address.zip_code'  => 'required|string',
             'billing_address.country'  => 'required|string',

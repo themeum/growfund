@@ -7,6 +7,15 @@ defined( 'ABSPATH' ) || exit;
 class HookNames
 {
     const ONBOARDING_COMPLETED = 'growfund_onboarding_completed';
+    // The checkout is one shared page. Each mode (donation, pledge) adds only its own parts through these.
+    const CHECKOUT_HEADING = 'growfund_checkout_heading';
+    const CHECKOUT_FORM_FIELDS = 'growfund_checkout_form_fields';
+    const CHECKOUT_TOP = 'growfund_checkout_top';
+    const CHECKOUT_SECTIONS = 'growfund_checkout_sections';
+    const CHECKOUT_SUMMARY = 'growfund_checkout_summary';
+    const CHECKOUT_DETAILS_FIELDS = 'growfund_checkout_details_fields';
+    const CHECKOUT_SUBMIT_LABEL = 'growfund_checkout_submit_label';
+    const CHECKOUT_PAYMENT_NOTE = 'growfund_checkout_payment_note';
     const WP = 'wp';
     const WP_HEAD = 'wp_head';
     const BODY_CLASS = 'body_class';

@@ -26,12 +26,9 @@ const GeneralSettingsSchema = z
       }),
     registration_page: z.string().nullish(),
     login_page: z.string().nullish(),
-    privacy_policy_page: z.string().nullish(),
-    terms_and_conditions_page: z.string().nullish(),
     company_field_visibility: z.enum(['disabled', 'optional', 'required']).default('disabled'),
     title_prefix_visibility: z.enum(['disabled', 'optional', 'required']).default('disabled'),
     salutations: z.array(z.string()).nullish().default([]),
-    tnc_text: z.string().default(''),
   })
   .superRefine((data, ctx) => {
     if (
@@ -52,8 +49,6 @@ const PageSettingsSchema = z.object({
   fundraiser_registration_page: z.string().optional().nullable(),
   campaigns_page: z.string().optional().nullable(),
   checkout_page: z.string().optional().nullable(),
-  privacy_policy_page: z.string().optional().nullable(),
-  terms_and_conditions_page: z.string().optional().nullable(),
 });
 
 const SocialShareProviders = z.enum(['facebook', 'x', 'linkedin', 'whatsapp', 'telegram']);

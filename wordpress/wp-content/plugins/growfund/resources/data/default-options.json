@@ -9,12 +9,9 @@
     },
     "registration_page": null,
     "login_page": null,
-    "privacy_policy_page": null,
-    "terms_and_conditions_page": null,
     "company_field_visibility": "disabled",
     "title_prefix_visibility": "disabled",
-    "salutations": [],
-    "tnc_text": ""
+    "salutations": []
   },
   "growfund_campaign": {
     "is_login_required_to_view_campaign_detail": false,

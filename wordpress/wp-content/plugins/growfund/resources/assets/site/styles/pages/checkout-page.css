@@ -1,0 +1,500 @@
+/*
+ * The checkout, for donations and pledges. One page: a form column of sections and a summary beside it.
+ * The form wraps under the summary on narrow screens. Accent follows the brand colour.
+ */
+.growfund-co {
+  --growfund-co-accent: var(--growfund-bg-fill-brand, #0a6847);
+  /* Block themes narrow the content column; this page needs room for two columns, so it breaks out of it. */
+  --growfund-co-width: min(1120px, calc(100vw - 32px));
+  width: var(--growfund-co-width);
+  max-width: none;
+  margin-block: var(--growfund-spacing-6, 24px);
+  margin-inline: calc(50% - var(--growfund-co-width) / 2);
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: var(--growfund-text-primary);
+}
+
+/* Heading */
+.growfund-co-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.growfund-co-back {
+  align-self: flex-start;
+  color: var(--growfund-text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+}
+.growfund-co-back:hover {
+  color: var(--growfund-text-primary);
+}
+.growfund-co-title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+.growfund-co-subtitle {
+  margin: 0;
+  color: var(--growfund-text-secondary);
+  font-size: 16px;
+}
+
+.growfund-co-alert {
+  padding: 12px 16px;
+  border-radius: var(--growfund-radius-md, 6px);
+  background: var(--growfund-bg-critical, #fdecea);
+  color: var(--growfund-text-critical);
+  font-size: 14px;
+}
+
+/* Two columns that wrap */
+.growfund-co-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: flex-start;
+}
+.growfund-co-main {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.growfund-co-summary {
+  flex: 1 1 320px;
+  min-width: 0;
+  position: sticky;
+  top: 24px;
+}
+
+/* Top card: the amount or the reward */
+.growfund-co-card {
+  border: 1px solid var(--growfund-border-border, #ddd);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.growfund-co-card-row,
+.growfund-donation-checkout-page-chosen {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.growfund-co-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.growfund-co-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.growfund-co-card-label {
+  font-size: 14px;
+  color: var(--growfund-text-secondary);
+}
+.growfund-co-card-value {
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.growfund-pledge-reward-card .growfund-co-card-value {
+  font-size: 20px;
+}
+.growfund-co-card-price {
+  font-size: 28px;
+  line-height: 1.1;
+}
+.growfund-co-card-desc {
+  color: var(--growfund-text-secondary);
+  font-size: 14px;
+}
+.growfund-co-card-action {
+  color: var(--growfund-co-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.growfund-co-included {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--growfund-border-border, #ddd);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.growfund-co-included li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.growfund-co-included-qty {
+  color: var(--growfund-text-secondary);
+}
+
+/* The amount picker */
+.growfund-co-amounts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.growfund-donation-checkout-page-donation-wrapper.is-collapsed .growfund-co-amounts {
+  display: none;
+}
+.growfund-donation-checkout-page-donation-amount-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.growfund-donation-checkout-page-donation-radio-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Sections */
+.growfund-co-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.growfund-co-section-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.growfund-co-section-note {
+  margin: -8px 0 0;
+  color: var(--growfund-text-secondary);
+  font-size: 14px;
+}
+.growfund-co-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .growfund-co-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.growfund-co-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.growfund-co-more > summary {
+  cursor: pointer;
+  color: var(--growfund-co-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.growfund-co-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+.growfund-co-note-box {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--growfund-text-secondary);
+}
+.growfund-co-note-box p {
+  margin: 4px 0 0;
+}
+.growfund-co-notice {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--growfund-bg-critical, #fdecea);
+  color: var(--growfund-text-critical);
+  font-size: 14px;
+}
+
+/* Payment: one bordered group; the chosen method opens its panel */
+.growfund-pay {
+  border: 1px solid var(--growfund-border-border, #ddd);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.growfund-pay-option + .growfund-pay-option {
+  border-top: 1px solid var(--growfund-border-border, #ddd);
+}
+.growfund-pay-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.growfund-pay-name {
+  flex: 1;
+}
+.growfund-pay-logo {
+  max-height: 22px;
+  width: auto;
+}
+.growfund-pay-panel {
+  display: none;
+  background: #f5f5f5;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--growfund-text-secondary);
+}
+.growfund-pay-panel p {
+  margin: 0;
+}
+.growfund-pay-option:has(input[name='payment_method']:checked) .growfund-pay-panel {
+  display: block;
+}
+.growfund-pay-option:has(input:disabled) .growfund-pay-label {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.growfund-pay-option:has(input:disabled) .growfund-pay-panel {
+  display: block;
+}
+.growfund-pay-warning {
+  color: var(--growfund-text-critical);
+}
+
+/* Pay button and terms */
+.growfund-co-submit-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.growfund-co-submit {
+  width: 100%;
+  min-height: 60px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.growfund-co .growfund-co-submit {
+  border: 0;
+  box-shadow: none;
+}
+.growfund-co-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.growfund-co-fineprint {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--growfund-text-secondary);
+}
+
+/* Summary: a cover picture, who it goes to, the lines, then the total */
+.growfund-co-summary-card {
+  background: #fff;
+  border: 1px solid var(--growfund-border-border, #e5e5e5);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.growfund-co-summary-details > summary {
+  display: none;
+  list-style: none;
+  cursor: pointer;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  font-weight: 600;
+}
+.growfund-co-summary-details > summary::-webkit-details-marker {
+  display: none;
+}
+.growfund-co-campaign {
+  display: flex;
+  flex-direction: column;
+}
+.growfund-co-campaign-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #eee;
+  overflow: hidden;
+}
+.growfund-co-campaign-image .growfund-image-wrapper {
+  width: 100%;
+  height: 100%;
+}
+.growfund-co-campaign-image img {
+  width: 100%;
+  height: 100%;
+  /* The image component sets object-fit inline, so this has to be important. */
+  object-fit: cover !important;
+  display: block;
+}
+.growfund-co-campaign-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px 0;
+  min-width: 0;
+}
+.growfund-co-campaign-kicker {
+  font-size: 13px;
+  color: var(--growfund-text-secondary);
+}
+.growfund-co-campaign-title {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.growfund-co-lines {
+  margin: 0;
+  padding: 16px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+}
+.growfund-co-lines:empty {
+  display: none;
+}
+.growfund-co-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.growfund-co-line dt,
+.growfund-co-line dd {
+  margin: 0;
+}
+.growfund-co-line dd {
+  font-weight: 600;
+}
+.growfund-co-total {
+  margin: 20px 24px 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--growfund-border-border, #e5e5e5);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.growfund-co-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.growfund-co-total-row strong {
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.growfund-co-total-note {
+  font-size: 13px;
+  color: var(--growfund-text-secondary);
+}
+.growfund-co-assurances {
+  list-style: none;
+  margin: 0;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+.growfund-co-assurances li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.growfund-co-assurances svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--growfund-co-accent);
+}
+
+/* On a phone the summary folds into a bar above the details */
+@media (max-width: 900px) {
+  .growfund-co-layout {
+    gap: 28px;
+  }
+  .growfund-co-summary {
+    position: static;
+    flex-basis: 100%;
+    order: -1;
+  }
+  .growfund-co-summary-details > summary {
+    display: flex;
+    align-items: center;
+  }
+  /* A chevron so the bar reads as something to open. */
+  .growfund-co-summary-details > summary > span::after {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform 0.15s;
+  }
+  .growfund-co-summary-details[open] > summary > span::after {
+    transform: translateY(1px) rotate(-135deg);
+  }
+  .growfund-co-summary-details[open] > summary {
+    border-bottom: 1px solid var(--growfund-border-border, #e5e5e5);
+  }
+  .growfund-co-summary-details:not([open]) > :not(summary) {
+    display: none;
+  }
+}
+
+/* Dedication */
+.growfund-donation-checkout-page-tribute-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.growfund-donation-checkout-page-tribute-content.growfund-hidden {
+  display: none;
+}
+.growfund-donation-checkout-page-tribute-dedication-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+.growfund-donation-checkout-page-tribute-notification,
+.growfund-donation-checkout-page-tribute-recipient-address {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
