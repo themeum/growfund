@@ -3,7 +3,6 @@ import { defineRoute } from '@/lib/route';
 export const RouteConfig = {
   Onboarding: defineRoute('/onboarding'),
 
-  MigrateFromCrowdfunding: defineRoute('/migrate-from-crowdfunding'),
 
   Home: defineRoute('/'),
   About: defineRoute('/about'),

@@ -123,7 +123,6 @@ class Assets
             'has_growfund_pro' => growfund_app()->has_growfund_pro(),
             /** @deprecated since 1.0.2 */
             'features' => [], // @todo: deprecated since 1.0.2 -- keep this for backward compatibility, will be removed in version 1.1.0
-            'is_migration_available_from_crowdfunding' => growfund_app()->is_migration_available_from_crowdfunding(),
         ];
 
         return sprintf(

@@ -42,15 +42,6 @@ Application::macro('is_onboarding_completed', function () {
 });
 
 /**
- * Register a macro to check if the migration is available from crowdfunding.
- * 
- * @return boolean
- */
-Application::macro('is_migration_available_from_crowdfunding', function () {
-    return Utils::is_migration_available_from_crowdfunding();
-});
-
-/**
  * Register a macro to get if the pro plugin is activated.
  * 
  * @return string

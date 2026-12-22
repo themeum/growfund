@@ -49,7 +49,7 @@ class UserFormExtended extends View {
         wp_enqueue_script(
             'wp-user-form-extended',
             $script,
-            ['growfund-global-js'],
+            [],
             GROWFUND_VERSION,
             true
         );

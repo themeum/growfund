@@ -131,7 +131,7 @@ Every label, message, and button is translatable. Growfund works with Loco Trans
 
 = Moving from WP Crowdfunding? =
 
-[WP Crowdfunding is now Growfund](https://growfund.com/blog/wp-crowdfunding-is-now-growfund/), rebuilt from scratch. The built-in migration brings over your campaigns, pledge and order history, and backer and user data. Back up your site, keep both plugins active, and click **Migrate Now** in the Growfund dashboard. The [migration guide](https://growfund.com/docs/migration/migrating-from-wp-crowdfunding-to-growfund) covers each step.
+[WP Crowdfunding is now Growfund](https://growfund.com/blog/wp-crowdfunding-is-now-growfund/), rebuilt from scratch. The migration is run from WP Crowdfunding and brings over your campaigns, pledge and order history, and backer and user data. Back up your site, update WP Crowdfunding to the latest version, and click **Migrate to Growfund** in it. The [migration guide](https://growfund.com/docs/migration/migrating-from-wp-crowdfunding-to-growfund) covers each step.
 
 = Who it's for =
 
@@ -197,7 +197,7 @@ A button takes a payment. Growfund runs the fundraiser: goals, progress, support
 Hosted platforms often charge a platform fee and hold your supporter data. With Growfund, campaigns run on your domain, supporter data stays in your database, and Growfund takes 0%.
 
 = I use WP Crowdfunding. Can I move to Growfund? =
-Yes. Growfund includes a direct migration for campaigns, pledge and order history, and backer and user data. Back up first, then follow the [migration guide](https://growfund.com/docs/migration/migrating-from-wp-crowdfunding-to-growfund).
+Yes. The latest WP Crowdfunding migrates your campaigns, pledge and order history, and backer and user data to Growfund. Back up first, then follow the [migration guide](https://growfund.com/docs/migration/migrating-from-wp-crowdfunding-to-growfund).
 
 = Where can I get support? =
 Use the support forum on WordPress.org, the [Discord community](https://discord.gg/x9WvBMkQzB), and the [documentation](https://growfund.com/docs/getting-started/installation-guide/). Pro includes priority support.
