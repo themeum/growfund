@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
             <form class="growfund-forgot-password-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/forgot-password')); ?>">
                 <?php growfund_nonce_field(); ?>
                 <input type="hidden" name="email" value="<?php echo esc_attr($reset_link->user_email); ?>" />
-                <button type="submit" class="growfund-reset-link-resend-link growfund-branding-btn">
+                <button type="submit" class="growfund-button growfund-reset-link-resend-link growfund-branding-btn">
                     <?php echo esc_html__('Send Again', 'growfund'); ?>
                 </button>
             </form>

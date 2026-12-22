@@ -1,50 +1,65 @@
-<?php 
+<?php
 
 namespace Growfund\Views\Pages;
 
 defined( 'ABSPATH' ) || exit;
 
-use Growfund\DTO\Campaign\CampaignDTO;
-use Growfund\Payments\DTO\PaymentGatewayDTO;
-use Growfund\Supports\Location;
-use Growfund\View;
+use Growfund\Checkout\DonationSections;
 
-
-class DonationCheckoutPage extends View {
-	/** @var CampaignDTO */
-    public $campaign;
-
-    /** @var \Growfund\Payments\DTO\PaymentGatewayDTO[] */
-    public $payment_methods;
-
+class DonationCheckoutPage extends CheckoutPage
+{
     /** @var array */
     public $funds;
 
-    protected function get_template_dir() {
-        return 'site/pages';
-    }
-    protected function enqueue_scripts()
+    public function mode()
     {
-        wp_localize_script('growfund-core', 'growfundCountries', (array) Location::get_countries());
-         
-        $script_url = GROWFUND_DIR_URL . 'resources/assets/site/scripts/pages/donation-checkout-page.js';
-        wp_enqueue_script('growfund-donation-checkout-page-script', $script_url, ['growfund-core'], GROWFUND_VERSION, true);
+        return 'donation';
     }
 
-    protected function enqueue_styles()
+    protected function sections()
     {
-        $main_styles_url = GROWFUND_DIR_URL . 'resources/assets/site/styles/pages/donation-checkout-page.css';
+        return new DonationSections($this);
+    }
 
-        wp_enqueue_style(
-            'growfund-donation-checkout-styles',
-            $main_styles_url,
-            ['growfund-main-styles'],
-            GROWFUND_VERSION
+    protected function mode_script()
+    {
+        return 'donation-checkout-page.js';
+    }
+
+    public function root_attributes()
+    {
+        return sprintf(
+            ' data-donate="%1$s" data-donate-empty="%2$s"',
+            /* translators: %s: donation amount */
+            esc_attr__('Donate %s', 'growfund'),
+            esc_attr__('Donate now', 'growfund')
         );
     }
 
-    public $casts = [
-        'campaign' => CampaignDTO::class,
-        'payment_methods.*' => PaymentGatewayDTO::class,
-    ];
+    protected function required_fields()
+    {
+        $fields = [
+            'contact_info[first_name]',
+            'contact_info[last_name]',
+            'contact_info[email]',
+            'billing_address[country]',
+            'billing_address[zip_code]',
+            'fund_id',
+            'payment_method',
+            'tribute_type',
+            'tribute_salutation',
+            'tribute_to',
+            'tribute_notification_recipient_name',
+            'tribute_notification_recipient_email',
+            'tribute_notification_recipient_phone',
+            'tribute_notification_type',
+        ];
+
+        if (apply_filters('growfund_checkout_require_full_address', false)) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+            $fields[] = 'billing_address[address]';
+            $fields[] = 'billing_address[city]';
+        }
+
+        return $fields;
+    }
 }

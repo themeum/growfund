@@ -276,26 +276,6 @@ class Utils
         return in_array(SiteRouter::get_current_route_name(), ['public'], true);
     }
 
-    public static function is_migration_available_from_crowdfunding()
-    {
-        if (!is_plugin_active('wp-crowdfunding/wp-crowdfunding.php') || !growfund_user()->is_admin()) {
-            return false;
-        }
-
-        // WP Crowdfunding ships its own migration and screens, so do not offer a second one.
-        if (class_exists('WPCF\\Growfund_Migration\\Loader')) {
-            return false;
-        }
-
-        $is_already_migrated_from_crowdfunding = Option::get(OptionKeys::IS_MIGRATED_FROM_CROWDFUNDING);
-
-        if (filter_var($is_already_migrated_from_crowdfunding, FILTER_VALIDATE_BOOLEAN)) {
-            return false;
-        }
-
-        return true;
-    }
-
     public static function is_public_page()
     {
         return SiteRouter::get_current_route_name() === 'public';

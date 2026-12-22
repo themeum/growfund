@@ -9,6 +9,8 @@ use Growfund\Views\Components\Form\PasswordField;
 use Growfund\Views\Components\UI\Badge;
 use Growfund\Views\Components\UI\Image;
 
+use Growfund\Supports\CheckoutField;
+
 defined( 'ABSPATH' ) || exit;
 
 ?>
@@ -45,7 +47,7 @@ defined( 'ABSPATH' ) || exit;
     growfund_render($growfund_badge);
     ?>
 
-    <form class="growfund-reset-password-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/reset-password')); ?>">
+    <form class="growfund-reset-password-form growfund-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/reset-password')); ?>">
         <?php growfund_nonce_field(); ?>
 
         <input type="hidden" name="key" value="<?php echo esc_attr($reset_password->token); ?>">
@@ -53,40 +55,34 @@ defined( 'ABSPATH' ) || exit;
         
         <div class="growfund-reset-password-field-wrapper">
             <?php
-            $growfund_new_password_field = new PasswordField();
-            $growfund_new_password_field->label       = __( 'New Password', 'growfund' );
-            $growfund_new_password_field->placeholder = __( 'Enter new password', 'growfund' );
-            $growfund_new_password_field->name        = 'password';
-            $growfund_new_password_field->id          = 'growfund_reset_password_new';
-            $growfund_new_password_field->classname   = 'growfund-reset-password-field';
-            $growfund_new_password_field->eye_icon    = 'assets/site/icon/eye.svg';
-            $growfund_new_password_field->error_msg   = growfund_flash_get_message('reset_password_form_errors')['email'][0] ?? '';
-            growfund_render($growfund_new_password_field);
+            CheckoutField::text([
+    'name' => 'password',
+    'id' => 'growfund_reset_password_new',
+    'label' => __( 'New Password', 'growfund' ),
+    'placeholder' => __( 'Enter new password', 'growfund' ),
+    'error' => growfund_flash_get_message('reset_password_form_errors')['email'][0] ?? '',
+    'type' => 'password',
+    'autocomplete' => 'current-password',
+]);
             ?>
         </div>
 
         <div class="growfund-reset-password-field-wrapper">
             <?php
-            $growfund_confirm_password_field = new PasswordField();
-            $growfund_confirm_password_field->label       = __( 'Confirm New Password', 'growfund' );
-            $growfund_confirm_password_field->placeholder = __( 'Confirm new password', 'growfund' );
-            $growfund_confirm_password_field->name        = 'password_confirmation';
-            $growfund_confirm_password_field->id          = 'growfund_reset_password_confirm';
-            $growfund_confirm_password_field->classname   = 'growfund-reset-password-field';
-            $growfund_confirm_password_field->error_msg   = growfund_flash_get_message('reset_password_form_errors')['email'][0] ?? '';
-            growfund_render($growfund_confirm_password_field);
+            CheckoutField::text([
+    'name' => 'password_confirmation',
+    'id' => 'growfund_reset_password_confirm',
+    'label' => __( 'Confirm New Password', 'growfund' ),
+    'placeholder' => __( 'Confirm new password', 'growfund' ),
+    'error' => growfund_flash_get_message('reset_password_form_errors')['email'][0] ?? '',
+    'type' => 'password',
+    'autocomplete' => 'new-password',
+]);
             ?>
         </div>
 
         <div class="growfund-reset-password-button-wrapper">
-            <?php
-            $growfund_reset_submit_button = new Button();
-            $growfund_reset_submit_button->id        = "growfund_reset_password_final_submit_button";
-            $growfund_reset_submit_button->classname = 'growfund-reset-password-submit-button growfund-branding-btn';
-            $growfund_reset_submit_button->label     = __( 'Reset Password', 'growfund' );
-            $growfund_reset_submit_button->type      = 'submit';
-            growfund_render($growfund_reset_submit_button);
-            ?>
+            <button type="submit" id="growfund_reset_password_final_submit_button" class="growfund-button growfund-reset-password-submit-button growfund-branding-btn"><?php echo esc_html(__( 'Reset Password', 'growfund' )); ?></button>
         </div>
 
         <div class="growfund-reset-password-footer">

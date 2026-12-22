@@ -155,7 +155,6 @@ const UserBackedCampaignsPage = React.lazy(
 );
 
 const OnboardingPage = React.lazy(() => import('@/pages/onboarding-page'));
-const MigrationPage = React.lazy(() => import('@/pages/migration-page'));
 
 const DonationReceiptPage = React.lazy(() => import('@/public/pages/donation-receipt-page'));
 const ECardPage = React.lazy(() => import('@/public/pages/ecard-page'));
@@ -172,12 +171,6 @@ const FundraiserMyPledgesPage = loadComponentLazily('FundraiserMyPledgesPage');
 const PayoutSettingPage = loadComponentLazily('UserPayoutSettingPage');
 
 const allRoutes = [
-  {
-    path: RouteConfig.MigrateFromCrowdfunding.template,
-    roles: ['administrator'],
-    Component: MigrationPage,
-    mode: 'all',
-  },
   {
     path: RouteConfig.Home.template,
     Component: RootLayout,

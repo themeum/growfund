@@ -15,7 +15,6 @@ use Growfund\Controllers\API\DonationController;
 use Growfund\Controllers\API\DonorController;
 use Growfund\Controllers\API\EmailContentController;
 use Growfund\Controllers\API\MediaController;
-use Growfund\Controllers\API\MigrationController;
 use Growfund\Controllers\API\PageController;
 use Growfund\Controllers\API\OptionController;
 use Growfund\Controllers\API\PaymentMethodController;
@@ -40,8 +39,6 @@ Route::get('/pledges/{uid}/receipt', [PledgeController::class, 'get_receipt'])->
 
 
 Route::group(['middleware' => AuthMiddleware::class], function () {
-    Route::post('/migration', [MigrationController::class, 'migrate'])->middleware(AdminMiddleware::class);
-
     // Auth routes
     Route::post('/logout', [AuthController::class, 'logout']);
 

@@ -21,6 +21,11 @@
   flex-direction: row;
   width: 100%;
 }
+/* Two equal fields that together fill the row. */
+.growfund-signup-name-row > .growfund-field {
+  flex: 1 1 0;
+  min-width: 0;
+}
 .growfund-signup-form {
   display: flex;
   flex-direction: column;

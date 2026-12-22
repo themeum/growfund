@@ -45,7 +45,7 @@ $growfund_text_field_has_value = !is_null($text_field->value) && $text_field->va
         <?php endif; ?>
     </div>
     <?php if (!empty($text_field->error_msg)) : ?>
-        <span class="growfund-form-error"><?php echo esc_html($text_field->error_msg); ?></spans>
+        <span class="growfund-form-error"><?php echo esc_html($text_field->error_msg); ?></span>
     <?php endif; ?>
 </div>
 

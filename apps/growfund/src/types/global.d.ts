@@ -27,7 +27,6 @@ declare global {
       assets_url: string;
       as_guest: boolean;
       has_growfund_pro: boolean;
-      is_migration_available_from_crowdfunding: boolean;
     };
     wp: {
       media: MediaFunction;

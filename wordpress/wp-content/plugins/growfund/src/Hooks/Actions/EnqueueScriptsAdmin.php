@@ -40,16 +40,7 @@ class EnqueueScriptsAdmin extends BaseHook
                 [], 
                 GROWFUND_VERSION
             );
-            
-            $global_script = GROWFUND_RESOURCE_URL . 'assets/js/growfund-global-script.js';
-			wp_enqueue_script(
-                'growfund-global-js',
-                $global_script,
-                [],
-                GROWFUND_VERSION,
-                true
-			);
-        
+
             return;
         }
 

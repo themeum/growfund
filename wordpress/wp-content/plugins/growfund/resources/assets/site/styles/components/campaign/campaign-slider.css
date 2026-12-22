@@ -75,4 +75,7 @@
 /* The next featured card waits out of sight until the arrow brings it in. */
 .growfund-campaign-slider-window {
   overflow: hidden;
+  /* Room above and below so a hovered card's lift and shadow are not cut off; the margin cancels it out. */
+  padding-block: 12px 36px;
+  margin-block: -12px -36px;
 }

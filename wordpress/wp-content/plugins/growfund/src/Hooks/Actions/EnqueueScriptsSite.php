@@ -69,20 +69,5 @@ class EnqueueScriptsSite extends BaseHook
             ['growfund-main-styles'],
             GROWFUND_VERSION
         );
-
-        $this->load_woocommerce_assets();
-    }
-
-    protected function load_woocommerce_assets()
-    {
-        if (growfund_is_wc_checkout()) {
-            wp_enqueue_script(
-                'growfund-woocommerce-classic-checkout',
-                GROWFUND_DIR_URL . 'resources/assets/site/scripts/woocommerce/classic-checkout.js',
-                ['jquery', 'growfund-core'],
-                GROWFUND_VERSION,
-                true
-            );
-        }
     }
 }

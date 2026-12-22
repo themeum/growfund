@@ -1,45 +1,4 @@
 (function () {
-  function getStates(countryCode) {
-    if (!countryCode) return [];
-
-    const countries = window.growfundCountries ?? [];
-
-    const country = countries.find((c) => c.value === countryCode);
-
-    if (!country) {
-      return [];
-    }
-
-    return country.states ?? [];
-  }
-
-  function makeStateDropdownItems(selectState, value) {
-    const states = getStates(value);
-    const labelText = selectState.querySelector('.growfund-select-dropdown-label');
-    const placeholderText = selectState.querySelector('.growfund-select-dropdown-placeholder');
-
-    labelText.classList.remove('show');
-    placeholderText.classList.add('show');
-    selectState.setAttribute('data-selected-value', '');
-
-    const menu = selectState.querySelector('.growfund-select-dropdown-menu');
-    const optionMenu = menu.querySelector('.growfund-select-dropdown-menu-options');
-    optionMenu.remove();
-
-    if (states.length > 0) {
-      const optionMenu = document.createElement('div');
-      optionMenu.classList.add('growfund-select-dropdown-menu-options');
-
-      function getItem(value, label) {
-        return `<div class="growfund-select-dropdown-item " data-value="${value}">${label}</div>`;
-      }
-
-      optionMenu.innerHTML = states.map((state) => getItem(state.value, state.label)).join('');
-
-      menu.appendChild(optionMenu);
-    }
-  }
-
   function getAllAddressFields() {
     return {
       shippingField: {
@@ -67,11 +26,9 @@
 
     if (!sameAsShippingField?.checked) return;
 
-    billingField.country.querySelector('.growfund-select-dropdown-input').value =
-      shippingField.country.querySelector('.growfund-select-dropdown-input').value;
-
-    billingField.state.querySelector('.growfund-select-dropdown-input').value =
-      shippingField.state.querySelector('.growfund-select-dropdown-input').value;
+    billingField.country.value = shippingField.country.value;
+    window.growfundFillStates?.(billingField.state, billingField.country.value);
+    billingField.state.value = shippingField.state.value;
 
     billingField.address.value = shippingField.address.value;
     billingField.address_2.value = shippingField.address_2.value;
@@ -99,6 +56,14 @@
 
     const totalAmount = rewardAmount + pledgeAmount + shippingAmount;
     totalAmountElement.textContent = growfundToCurrency(totalAmount.toFixed(2));
+
+    const page = document.querySelector('.growfund-pledge-checkout-page');
+
+    if (page && window.growfundCheckoutSetLabel) {
+      window.growfundCheckoutSetLabel(
+        page.dataset.pledge.replace('%s', growfundToCurrency(totalAmount.toFixed(2))),
+      );
+    }
   }
 
   function calculateShippingCost(shippingCountry, deliveryOption = 'home-delivery') {
@@ -128,24 +93,7 @@
     calculateTotalAmount();
   }
 
-  // Lets browsers fill the address in one go, and names each field for screen readers.
   function setUpFieldHints() {
-    const hints = {
-      address_1: 'address-line1',
-      address_2: 'address-line2',
-      city: 'address-level2',
-      postal_code: 'postal-code',
-    };
-
-    ['shipping', 'billing'].forEach(function (type) {
-      Object.keys(hints).forEach(function (key) {
-        const input = document.getElementById(type + '_' + key);
-        if (!input) return;
-        input.setAttribute('autocomplete', type + ' ' + hints[key]);
-        input.setAttribute('aria-label', input.placeholder);
-      });
-    });
-
     document
       .getElementById('growfund-pledge-checkout-page-left-section-arrow-button')
       ?.setAttribute('aria-label', 'Back');
@@ -156,7 +104,7 @@
   function setUpSubmit() {
     const button = document.getElementById('growfund_checkout_page_pledge_button');
     const terms = document.getElementById('terms_agreement_checkbox');
-    const payment = document.querySelector('.growfund-payment-method-card');
+    const payment = document.querySelector('.growfund-pay');
     const canPay = !payment || !!payment.querySelector('input[name="payment_method"]:not(:disabled)');
 
     if (terms) terms.required = true;
@@ -183,56 +131,29 @@
       });
     }
 
-    document
-      .getElementById('delivery_option')
-      ?.addEventListener('growfund:select-change', function (event) {
-        const { value: deliveryOption } = event.detail;
-        if (deliveryOption === 'local-pickup') {
-          document.getElementById('local_pickup_instructions')?.classList.remove('growfund-hidden');
-          document.getElementById('shipping_address_section')?.classList.add('growfund-hidden');
-          calculateShippingCost(null, deliveryOption);
-        } else {
-          document.getElementById('local_pickup_instructions')?.classList.add('growfund-hidden');
-          document.getElementById('shipping_address_section')?.classList.remove('growfund-hidden');
-          calculateShippingCost(
-            shippingField.country?.getAttribute('data-selected-value'),
-            deliveryOption,
-          );
-        }
-      });
+    const { shippingField, sameAsShippingField } = getAllAddressFields();
 
-    const { shippingField, sameAsShippingField, billingField } = getAllAddressFields();
+    document.getElementById('delivery_option')?.addEventListener('change', function (event) {
+      const deliveryOption = event.target.value;
 
-    shippingField.country?.addEventListener('growfund:select-change', function (event) {
-      const { value: country } = event.detail;
-      makeStateDropdownItems(shippingField.state, country);
-      setBillingAddressSameAsShipping();
-      calculateShippingCost(country);
+      if (deliveryOption === 'local-pickup') {
+        document.getElementById('local_pickup_instructions')?.classList.remove('growfund-hidden');
+        document.getElementById('shipping_address_section')?.classList.add('growfund-hidden');
+        calculateShippingCost(null, deliveryOption);
+      } else {
+        document.getElementById('local_pickup_instructions')?.classList.add('growfund-hidden');
+        document.getElementById('shipping_address_section')?.classList.remove('growfund-hidden');
+        calculateShippingCost(shippingField.country?.value, deliveryOption);
+      }
     });
 
-    shippingField.state?.addEventListener('growfund:select-change', function () {
+    shippingField.country?.addEventListener('change', function (event) {
       setBillingAddressSameAsShipping();
+      calculateShippingCost(event.target.value);
     });
 
-    shippingField.address?.addEventListener('change', function () {
-      setBillingAddressSameAsShipping();
-    });
-
-    shippingField.address_2?.addEventListener('change', function () {
-      setBillingAddressSameAsShipping();
-    });
-
-    shippingField.city?.addEventListener('change', function () {
-      setBillingAddressSameAsShipping();
-    });
-
-    shippingField.postalCode?.addEventListener('change', function () {
-      setBillingAddressSameAsShipping();
-    });
-
-    billingField.country.addEventListener('growfund:select-change', function (event) {
-      const { value } = event.detail;
-      makeStateDropdownItems(billingField.state, value);
+    ['state', 'address', 'address_2', 'city', 'postalCode'].forEach(function (key) {
+      shippingField[key]?.addEventListener('change', setBillingAddressSameAsShipping);
     });
 
     sameAsShippingField?.addEventListener('click', function (event) {

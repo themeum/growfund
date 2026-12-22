@@ -936,20 +936,30 @@ if (!function_exists('growfund_remote_request_url')) {
 
 
 if (!function_exists('growfund_terms_and_conditions_url')) {
+    /**
+     * Growfund no longer has a terms page of its own, so there is no link to give.
+     *
+     * Kept so themes and add-ons that call it do not break.
+     *
+     * @deprecated 1.2.0
+     *
+     * @return string Always an empty string.
+     */
     function growfund_terms_and_conditions_url()
     {
-        $page_id = (int) growfund_settings(AppSettings::PAGES)->get_terms_and_conditions_page_id();
-
-        return !empty($page_id) ? get_permalink($page_id) : site_url();
+        return '';
     }
 }
 
 if (!function_exists('growfund_privacy_policy_url')) {
+    /**
+     * The privacy policy page chosen in WordPress (Settings > Privacy).
+     *
+     * @return string The page's URL, or an empty string when none is set or it is not published.
+     */
     function growfund_privacy_policy_url()
     {
-        $page_id = (int) growfund_settings(AppSettings::PAGES)->get_privacy_policy_page_id();
-        
-        return !empty($page_id) ? get_permalink($page_id) : site_url();
+        return (string) get_privacy_policy_url();
     }
 }
 

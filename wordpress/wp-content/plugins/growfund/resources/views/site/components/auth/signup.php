@@ -11,6 +11,8 @@ use Growfund\Views\Components\Form\TextField;
 use Growfund\Views\Components\UI\Badge;
 use Growfund\Views\Components\UI\Image;
 
+use Growfund\Supports\CheckoutField;
+
 defined( 'ABSPATH' ) || exit;
 
 
@@ -39,7 +41,7 @@ defined( 'ABSPATH' ) || exit;
     growfund_render($growfund_badge);
     ?>
 
-    <form class="growfund-signup-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/register')); ?>">
+    <form class="growfund-signup-form growfund-form" method="POST" action="<?php echo esc_url(Utils::get_site_url('growfund/auth/register')); ?>">
 
         <?php growfund_nonce_field(); ?>
 
@@ -47,98 +49,91 @@ defined( 'ABSPATH' ) || exit;
         
         <div class="growfund-signup-name-row">
             <?php
-            $growfund_first_name_field = new TextField();
-            $growfund_first_name_field->label = __('First name', 'growfund');
-            $growfund_first_name_field->placeholder = __('e.g. John', 'growfund');
-            $growfund_first_name_field->name = 'first_name';
-            $growfund_first_name_field->id = 'growfund_signup_first_name';
-            $growfund_first_name_field->classname = 'growfund-signup-text-field';
-            $growfund_first_name_field->value   = growfund_flash_get_message('registration_form_old')['first_name'] ?? '';
-            $growfund_first_name_field->error_msg   = growfund_flash_get_message('registration_form_errors')['first_name'][0] ?? '';
-            growfund_render($growfund_first_name_field);
+            CheckoutField::text([
+    'name' => 'first_name',
+    'id' => 'growfund_signup_first_name',
+    'label' => __('First name', 'growfund'),
+    'placeholder' => __('e.g. John', 'growfund'),
+    'value' => growfund_flash_get_message('registration_form_old')['first_name'] ?? '',
+    'error' => growfund_flash_get_message('registration_form_errors')['first_name'][0] ?? '',
+    'autocomplete' => 'given-name',
+]);
             ?>
         
         
             <?php
-            $growfund_last_name_field = new TextField();
-            $growfund_last_name_field->label = __('Last name', 'growfund');
-            $growfund_last_name_field->placeholder = __('e.g. Smith', 'growfund');
-            $growfund_last_name_field->name = 'last_name';
-            $growfund_last_name_field->id = 'growfund_signup_last_name';
-            $growfund_last_name_field->classname = 'growfund-signup-text-field';
-            $growfund_last_name_field->value = growfund_flash_get_message('registration_form_old')['last_name'] ?? '';
-            $growfund_last_name_field->error_msg   = growfund_flash_get_message('registration_form_errors')['last_name'][0] ?? '';
-            growfund_render($growfund_last_name_field);
+            CheckoutField::text([
+    'name' => 'last_name',
+    'id' => 'growfund_signup_last_name',
+    'label' => __('Last name', 'growfund'),
+    'placeholder' => __('e.g. Smith', 'growfund'),
+    'value' => growfund_flash_get_message('registration_form_old')['last_name'] ?? '',
+    'error' => growfund_flash_get_message('registration_form_errors')['last_name'][0] ?? '',
+    'autocomplete' => 'family-name',
+]);
             ?>
         </div>
         <?php
-            $growfund_email_field = new TextField();
-            $growfund_email_field->label = __('Email address', 'growfund');
-            $growfund_email_field->placeholder = __('e.g. johnsmith@yourmail.com', 'growfund');
-            $growfund_email_field->name = 'email';
-            $growfund_email_field->id = 'growfund_signup_email';
-            $growfund_email_field->classname = 'growfund-signup-text-field';
-            $growfund_email_field->value = growfund_flash_get_message('registration_form_old')['email'] ?? '';
-            $growfund_email_field->error_msg   = growfund_flash_get_message('registration_form_errors')['email'][0] ?? '';
-            growfund_render($growfund_email_field);
+            CheckoutField::text([
+    'name' => 'email',
+    'id' => 'growfund_signup_email',
+    'label' => __('Email address', 'growfund'),
+    'placeholder' => __('e.g. johnsmith@yourmail.com', 'growfund'),
+    'value' => growfund_flash_get_message('registration_form_old')['email'] ?? '',
+    'error' => growfund_flash_get_message('registration_form_errors')['email'][0] ?? '',
+    'autocomplete' => 'email',
+]);
         ?>
 
         <?php
-            $growfund_username_field = new TextField();
-            $growfund_username_field->label = __('Username', 'growfund');
-            $growfund_username_field->placeholder = __('e.g. johnsmith', 'growfund');
-            $growfund_username_field->name = 'username';
-            $growfund_username_field->id = 'growfund_signup_username';
-            $growfund_username_field->classname = 'growfund-signup-text-field';
-            $growfund_username_field->value = growfund_flash_get_message('registration_form_old')['username'] ?? '';
-            $growfund_username_field->error_msg   = growfund_flash_get_message('registration_form_errors')['username'][0] ?? '';
-            growfund_render($growfund_username_field);
+            CheckoutField::text([
+    'name' => 'username',
+    'id' => 'growfund_signup_username',
+    'label' => __('Username', 'growfund'),
+    'placeholder' => __('e.g. johnsmith', 'growfund'),
+    'value' => growfund_flash_get_message('registration_form_old')['username'] ?? '',
+    'error' => growfund_flash_get_message('registration_form_errors')['username'][0] ?? '',
+    'autocomplete' => 'username',
+]);
         ?>
        
         <?php
-            $growfund_password_field = new PasswordField();
-            $growfund_password_field->label = __('Password', 'growfund');
-            $growfund_password_field->placeholder = '******';
-            $growfund_password_field->name = 'password';
-            $growfund_password_field->id = 'growfund_signup_password';
-            $growfund_password_field->classname = 'growfund-signup-password-field';
-            $growfund_password_field->error_msg   = growfund_flash_get_message('registration_form_errors')['password'][0] ?? '';
-            growfund_render($growfund_password_field);
+            CheckoutField::text([
+    'name' => 'password',
+    'id' => 'growfund_signup_password',
+    'label' => __('Password', 'growfund'),
+    'placeholder' => '******',
+    'error' => growfund_flash_get_message('registration_form_errors')['password'][0] ?? '',
+    'type' => 'password',
+    'autocomplete' => 'new-password',
+]);
         ?>
 
         <?php
-            $growfund_password_confirm_field = new PasswordField();
-            $growfund_password_confirm_field->label = __('Password', 'growfund');
-            $growfund_password_confirm_field->placeholder = '******';
-            $growfund_password_confirm_field->name = 'password_confirmation';
-            $growfund_password_confirm_field->id = 'growfund_signup_password_confirmation';
-            $growfund_password_confirm_field->classname = 'growfund-signup-password-field';
-            $growfund_password_confirm_field->error_msg   = growfund_flash_get_message('registration_form_errors')['password_confirmation'][0] ?? '';
-
-            growfund_render($growfund_password_confirm_field);
+            CheckoutField::text([
+    'name' => 'password_confirmation',
+    'id' => 'growfund_signup_password_confirmation',
+    'label' => __('Confirm password', 'growfund'),
+    'placeholder' => '******',
+    'error' => growfund_flash_get_message('registration_form_errors')['password_confirmation'][0] ?? '',
+    'type' => 'password',
+    'autocomplete' => 'new-password',
+]);
         ?>
       
-        <?php
-            $growfund_signup_button = new Button();
-            $growfund_signup_button->id = "growfund_signup_submit_button";
-            $growfund_signup_button->classname = 'growfund-signup-submit-button growfund-branding-btn';
-            $growfund_signup_button->label = __('Sign up', 'growfund');
-            $growfund_signup_button->type = 'submit';
-            growfund_render($growfund_signup_button);
-        ?>
+        <button type="submit" id="growfund_signup_submit_button" class="growfund-button growfund-signup-submit-button growfund-branding-btn"><?php esc_html_e('Sign up', 'growfund'); ?></button>
         <div class="growfund-signup-footer">
-            <p class="growfund-signup-terms-text">
-                <?php
-                
-                printf(
-                    /* translators: 1: Terms and Conditions, 2: Privacy Policy, 3: site name */
-                    esc_html__('By continue, you agree to the %1$s and %2$s of %3$s', 'growfund'), 
-                    '<a href="' . esc_url(growfund_terms_and_conditions_url()) . '" class="growfund-signup-link">' . esc_html__('Terms and Conditions', 'growfund') . '</a>',
-                    '<a href="' . esc_url(growfund_privacy_policy_url()) . '" class="growfund-signup-link">' . esc_html__('Privacy Policy', 'growfund') . '</a>',
-                    esc_html(growfund_site_name())
-				);
-                ?>
-            </p>
+            <?php if (growfund_privacy_policy_url() !== '') : ?>
+                <p class="growfund-signup-terms-text">
+                    <?php
+                    printf(
+                        /* translators: %s: link to the privacy policy */
+                        esc_html__('By continuing, you agree to the %s.', 'growfund'),
+                        '<a href="' . esc_url(growfund_privacy_policy_url()) . '" class="growfund-signup-link">' . esc_html__('Privacy Policy', 'growfund') . '</a>'
+                    );
+                    ?>
+                </p>
+            <?php endif; ?>
 
             <div class="growfund-signup-login-prompt">
                 <span class="growfund-signup-login-text">
