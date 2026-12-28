@@ -4,6 +4,7 @@ namespace Growfund\Controllers\API;
 
 defined( 'ABSPATH' ) || exit;
 
+use Growfund\Constants\Reward\RewardType;
 use Growfund\Contracts\Request;
 use Growfund\DTO\RewardDTO;
 use Growfund\Exceptions\ValidationException;
@@ -59,6 +60,10 @@ class RewardController
 
         $validator = Validator::make($data, RewardDTO::validation_rules());
 
+        $validator->apply_if('local_pickup_instructions', 'string', function ($data) {
+            return ($data['reward_type'] ?? null) === RewardType::DIGITAL_GOODS;
+        });
+
         if ($validator->is_failed()) {
             throw ValidationException::with_errors($validator->get_errors()); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- validation exception intentionally ignored
         }
@@ -93,6 +98,10 @@ class RewardController
         $data = $request->all();
 
         $validator = Validator::make($data, RewardDTO::validation_rules());
+
+        $validator->apply_if('local_pickup_instructions', 'string', function ($data) {
+            return ($data['reward_type'] ?? null) === RewardType::DIGITAL_GOODS;
+        });
 
         if ($validator->is_failed()) {
             throw ValidationException::with_errors($validator->get_errors()); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- validation exception intentionally ignored

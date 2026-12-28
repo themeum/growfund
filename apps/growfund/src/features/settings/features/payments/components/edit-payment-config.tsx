@@ -1,3 +1,4 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { __ } from '@wordpress/i18n';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
@@ -6,7 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Form } from '@/components/ui/form';
 import { Image } from '@/components/ui/image';
 import Renderer from '@/features/settings/features/payments/components/fields/renderer';
-import { type Payment } from '@/features/settings/features/payments/schemas/payment';
+import {
+  ManualPaymentConfigSchema,
+  type Payment,
+} from '@/features/settings/features/payments/schemas/payment';
 import { isDefined } from '@/utils';
 import { isMediaObject } from '@/utils/media';
 
@@ -19,7 +23,9 @@ interface EditPaymentConfigProps {
 }
 
 const EditPaymentConfig = ({ field, onCancel, onSave, onRemove }: EditPaymentConfigProps) => {
-  const form = useForm();
+  const form = useForm<Record<string, unknown>>({
+    resolver: field.type === 'manual-payment' ? zodResolver(ManualPaymentConfigSchema) : undefined,
+  });
 
   useEffect(() => {
     if (isDefined(field.config)) {
@@ -48,7 +54,11 @@ const EditPaymentConfig = ({ field, onCancel, onSave, onRemove }: EditPaymentCon
         </Form>
         <div className="growfund-flex growfund-justify-between">
           {field.type === 'manual-payment' && (
-            <Button variant="secondary" onClick={onRemove} className="hover:growfund-text-fg-critical">
+            <Button
+              variant="secondary"
+              onClick={onRemove}
+              className="hover:growfund-text-fg-critical"
+            >
               {__('Remove', 'growfund')}
             </Button>
           )}
@@ -57,9 +67,9 @@ const EditPaymentConfig = ({ field, onCancel, onSave, onRemove }: EditPaymentCon
               {__('Cancel', 'growfund')}
             </Button>
             <Button
-              onClick={() => {
-                onSave?.(form.getValues());
-              }}
+              onClick={form.handleSubmit((values) => {
+                onSave?.(values);
+              })}
             >
               {__('Save', 'growfund')}
             </Button>

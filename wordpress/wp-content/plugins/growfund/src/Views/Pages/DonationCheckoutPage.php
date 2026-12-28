@@ -5,6 +5,8 @@ namespace Growfund\Views\Pages;
 defined( 'ABSPATH' ) || exit;
 
 use Growfund\Checkout\DonationSections;
+use Growfund\Constants\Campaign\FundSelectionType;
+use Growfund\Core\AppSettings;
 
 class DonationCheckoutPage extends CheckoutPage
 {
@@ -44,7 +46,6 @@ class DonationCheckoutPage extends CheckoutPage
             'contact_info[email]',
             'billing_address[country]',
             'billing_address[zip_code]',
-            'fund_id',
             'payment_method',
             'tribute_type',
             'tribute_salutation',
@@ -54,6 +55,14 @@ class DonationCheckoutPage extends CheckoutPage
             'tribute_notification_recipient_phone',
             'tribute_notification_type',
         ];
+
+        // A fund is only asked for when the donor picks one; otherwise the server assigns it.
+        if (
+            growfund_settings(AppSettings::CAMPAIGNS)->allow_fund()
+            && ($this->campaign->fund_selection_type ?? null) === FundSelectionType::DONOR_DECIDE
+        ) {
+            $fields[] = 'fund_id';
+        }
 
         if (apply_filters('growfund_checkout_require_full_address', false)) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
             $fields[] = 'billing_address[address]';

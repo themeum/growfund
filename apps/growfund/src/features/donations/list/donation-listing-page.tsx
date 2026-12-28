@@ -136,12 +136,12 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
     if (isTrashDonations) {
       return [
         { label: __('Delete', 'growfund'), value: 'delete' },
-        { label: __('Restore', 'growfund'), value: 'restore' },
+        ...(isAdmin ? [{ label: __('Restore', 'growfund'), value: 'restore' }] : []),
       ];
     }
 
     return [{ label: __('Move to trash', 'growfund'), value: 'trash' }];
-  }, [isTrashDonations]);
+  }, [isTrashDonations, isAdmin]);
 
   const handleRestore = useCallback(
     (selectedRows: string[]) => {
@@ -210,7 +210,9 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
   const rowDropdownActions = useMemo(() => {
     if (isTrashDonations) {
       return [
-        { label: __('Restore', 'growfund'), value: 'restore', icon: ResetIcon },
+        ...(isAdmin
+          ? [{ label: __('Restore', 'growfund'), value: 'restore', icon: ResetIcon }]
+          : []),
         {
           label: __('Delete', 'growfund'),
           value: 'delete',

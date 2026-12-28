@@ -6,6 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 use Growfund\Constants\HookNames;
 use Growfund\Supports\CheckoutPartial;
+use Growfund\Supports\Payment;
 use Growfund\Views\Pages\CheckoutPage;
 
 /**
@@ -151,7 +152,12 @@ abstract class CheckoutSections
     public function payment_note($method)
     {
         $label = (string) ($method->config['label'] ?? $method->config['title'] ?? '');
-        $note  = !empty($method->config['instruction']) ? (string) $method->config['instruction'] : $this->online_payment_note($label);
+        $note  = (string) ($method->config['instruction'] ?? '');
+
+        // A manual method without instructions has no note; the online one would be wrong for it.
+        if (!Payment::is_manual_payment_method($method->name)) {
+            $note = $this->online_payment_note($label);
+        }
 
         return (string) apply_filters(HookNames::CHECKOUT_PAYMENT_NOTE, $note, $method, $this->page); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
     }

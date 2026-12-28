@@ -319,6 +319,8 @@ class DonorController
             throw new Exception(esc_html__('Invalid donor ID.', 'growfund'), (int) Response::NOT_FOUND);
         }
 
+        $this->policy->authorize_overview($donor_id);
+
         $activity_filter_dto = ActivityFilterDTO::from_array([
             'page' => $request->get_int('page', 1),
             'limit' => $request->get_int('per_page', 10),

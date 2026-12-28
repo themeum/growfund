@@ -19,13 +19,10 @@ use Growfund\Core\AppSettings;
 use Growfund\PostTypes\CampaignPost;
 use Growfund\Supports\Date;
 use Growfund\Services\FundService;
-use Growfund\Supports\Arr;
 use Growfund\Supports\CampaignGoal;
 use Growfund\Supports\Currency;
-use Growfund\Supports\Terms;
 use Growfund\Supports\User;
 use Growfund\Supports\Utils;
-use Growfund\Taxonomies\Tag;
 use Growfund\Views\Components\Campaign\CampaignBookmarkButton;
 use Growfund\Views\Components\Donors\DonorList;
 use Growfund\Views\Components\Form\Button;
@@ -269,7 +266,7 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
                 <?php endif; ?>
                 <?php growfund_echo_safe_html($growfund_section['content']); ?>
 
-                <?php if ('updates' === $growfund_section['key']) : ?>
+                <?php if ('updates' === $growfund_section['key'] && isset($growfund_update_count)) : ?>
                     <?php // Three are enough to see how things stand; the rest are a click away. ?>
                     <?php if ($growfund_update_count > 3) : ?>
                         <button type="button" class="growfund-updates-earlier">

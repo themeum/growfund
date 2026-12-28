@@ -26,10 +26,12 @@
                                                         <a href="<?php echo esc_url($donation['campaign_url']); ?>" style="color:#0055ff; text-decoration:none; font-weight:500;"><?php echo esc_html($donation['campaign_title']); ?></a>
                                                     </td>
                                                 </tr>
+                                                <?php if (!empty($donation['payment_instructions'])) : ?>
                                                 <tr>
                                                     <td style="padding:12px 16px; border-right:1px solid #f0f0f0; font-weight:500; color:#636363; width:180px;"><?php echo esc_html__('Payment Instructions', 'growfund'); ?></td>
                                                     <td style="padding:12px 16px; border-right:1px solid #f0f0f0; font-weight:500; color:#333333;"><?php echo esc_html($donation['payment_instructions']); ?></td>
                                                 </tr>
+                                                <?php endif; ?>
                                             </table>
                                         </td>
                                     </tr>

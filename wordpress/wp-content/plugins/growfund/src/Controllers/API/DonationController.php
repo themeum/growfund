@@ -118,6 +118,7 @@ class DonationController
         }
 
         $this->policy->authorize_create($request->get_int('campaign_id'));
+        $this->policy->authorize_create_with_status($request->get_string('status'));
 
         $sanitized_data = Sanitizer::make($data, CreateDonationDTO::sanitization_rules())->get_sanitized_data();
         $dto = CreateDonationDTO::from_array($sanitized_data);
@@ -163,7 +164,7 @@ class DonationController
             throw ValidationException::with_errors($validator->get_errors()); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- validation exception intentionally ignored
         }
 
-        $this->policy->authorize_update_status($request->get_int('id'), growfund_user()->get_id());
+        $this->policy->authorize_change_status($request->get_int('id'), $request->get_string('action'));
 
         $is_updated = $this->service->update_status(
             $request->get_int('id'),
@@ -268,6 +269,8 @@ class DonationController
     public function activities(Request $request)
     {
         $donation_id = $request->get_int('id');
+
+        $this->policy->authorize_get_by_id($donation_id);
 
         $activity_filter_dto = ActivityFilterDTO::from_array([
             'page' => $request->get_int('page', 1),

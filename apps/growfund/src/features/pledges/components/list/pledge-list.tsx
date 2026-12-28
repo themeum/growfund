@@ -64,7 +64,7 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
   const navigate = useNavigate();
   const { toCurrency } = useCurrency();
   const { openDialog } = useConsentDialog();
-  const { isBacker } = useCurrentUser();
+  const { isAdmin, isBacker } = useCurrentUser();
 
   const form = useForm<PledgeFilter>({
     resolver: zodResolver(PledgeFilterSchema),
@@ -207,17 +207,19 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
     if (isTrashPledges) {
       return [
         { label: __('Delete', 'growfund'), value: 'delete' },
-        { label: __('Restore', 'growfund'), value: 'restore' },
+        ...(isAdmin ? [{ label: __('Restore', 'growfund'), value: 'restore' }] : []),
       ];
     }
 
     return [{ label: __('Move to trash', 'growfund'), value: 'trash' }];
-  }, [isTrashPledges]);
+  }, [isTrashPledges, isAdmin]);
 
   const rowDropdownActions = useMemo(() => {
     if (isTrashPledges) {
       return [
-        { label: __('Restore', 'growfund'), value: 'restore', icon: ResetIcon },
+        ...(isAdmin
+          ? [{ label: __('Restore', 'growfund'), value: 'restore', icon: ResetIcon }]
+          : []),
         {
           label: __('Delete', 'growfund'),
           value: 'delete',
@@ -236,7 +238,7 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
         is_critical: true,
       },
     ];
-  }, [isTrashPledges]);
+  }, [isTrashPledges, isAdmin]);
 
   const handleActionSelect = useCallback(
     (action: string, pledgeId: string) => {

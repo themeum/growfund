@@ -8,7 +8,14 @@ import {
 } from '@/features/pledges/components/pledge-action/pledge-action-types';
 import { type Pledge } from '@/features/pledges/schemas/pledge';
 
-function prepareActionOptions({ pledge, isAdmin }: { pledge: Pledge; isAdmin: boolean }) {
+function prepareActionOptions({
+  pledge,
+  isAdmin,
+}: {
+  pledge: Pledge;
+  isAdmin: boolean;
+}) {
+
   return [
     {
       label: __('Charge Backer', 'growfund'),
@@ -35,7 +42,7 @@ function prepareActionOptions({ pledge, isAdmin }: { pledge: Pledge; isAdmin: bo
           ['funded', 'completed'].includes(pledge.campaign.status) &&
           pledge.payment.payment_method.type === 'manual-payment'
         ) {
-          return true;
+          return isAdmin;
         }
         return false;
       },
@@ -73,7 +80,7 @@ function prepareActionOptions({ pledge, isAdmin }: { pledge: Pledge; isAdmin: bo
       icon: <RotateCcw />,
       proceed: () => {
         if (pledge.status === 'failed' && pledge.payment.payment_method.type === 'online-payment') {
-          return true;
+          return isAdmin;
         }
         return false;
       },
@@ -86,7 +93,7 @@ function prepareActionOptions({ pledge, isAdmin }: { pledge: Pledge; isAdmin: bo
         if (['draft', 'completed', 'cancelled', 'backed'].includes(pledge.status)) {
           return false;
         }
-        return true;
+        return ['pending', 'failed'].includes(pledge.status);
       },
     },
     {
@@ -117,7 +124,10 @@ function getActionHeaderText() {
   return new Map<MessageKey, { label: string; variant: ActionVariant }>([
     [
       'draft',
-      { label: __('Draft: payment not confirmed by the gateway', 'growfund'), variant: 'in-progress' },
+      {
+        label: __('Draft: payment not confirmed by the gateway', 'growfund'),
+        variant: 'in-progress',
+      },
     ],
     ['created', { label: __('Pledge Created', 'growfund'), variant: 'success' }],
     ['completed', { label: __('Commitment Fulfilled ', 'growfund'), variant: 'completed' }],

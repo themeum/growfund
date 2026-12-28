@@ -64,6 +64,18 @@ class PledgeService
     {
         $query = $this->get_query($params);
 
+        // Fundraisers and collaborators only see the pledges of their own campaigns.
+        // get_query() already does this when the list is filtered by a user.
+        if (empty($params->user_id)) {
+            if (growfund_user()->has_active_role(Fundraiser::ROLE)) {
+                $query->where_in('pledges.campaign_id', growfund_campaign_ids_by_fundraiser());
+            }
+
+            if (growfund_user()->has_active_role(Collaborator::ROLE)) {
+                $query->where_in('pledges.campaign_id', growfund_campaign_ids_by_collaborator());
+            }
+        }
+
         // Drafts are awaiting the gateway confirmation. Only the people who manage pledges see them,
         // so they can clean up the abandoned ones.
         if (empty($params->status) && growfund_user()->is_backer()) {
@@ -693,6 +705,22 @@ class PledgeService
             ->where('campaign_id', $campaign_id)
             ->where_in('status', [PledgeStatus::PENDING])
             ->count();
+    }
+
+    /**
+     * Check if a campaign has pledges which can still be completed.
+     * Cancelled, refunded, trashed and draft ones never will be, so they are ignored.
+     *
+     * @param int $campaign_id
+     * @return bool
+     */
+    public function has_unfinished_pledges(int $campaign_id)
+    {
+        return QueryBuilder::query()
+            ->table(Tables::PLEDGES)
+            ->where('campaign_id', $campaign_id)
+            ->where_in('status', [PledgeStatus::PENDING, PledgeStatus::IN_PROGRESS, PledgeStatus::BACKED, PledgeStatus::FAILED])
+            ->count() > 0;
     }
 
     /**
@@ -1756,15 +1784,7 @@ class PledgeService
             return false;
         }
 
-        growfund_scheduler()
-            ->resolve(ChargeBackerService::class)
-            ->with(['pledge_id' => $pledge_id])
-            ->group('growfund_charge_backers')
-            ->schedule_charge_backers();
-
-        $this->update_status($pledge_id, PledgeStatus::IN_PROGRESS);
-
-        return true;
+        return $this->queue_charge($pledge, PledgeStatus::PENDING);
     }
 
     /**
@@ -1782,15 +1802,7 @@ class PledgeService
             return false;
         }
 
-        growfund_scheduler()
-            ->resolve(ChargeBackerService::class)
-            ->with(['pledge_id' => $pledge_id])
-            ->group('growfund_charge_backers')
-            ->schedule_charge_backers();
-
-        $this->update_status($pledge_id, PledgeStatus::IN_PROGRESS);
-
-        return true;
+        return $this->queue_charge($pledge, PledgeStatus::FAILED);
     }
 
     /**
@@ -1836,9 +1848,14 @@ class PledgeService
             ->where('is_ready_for_pickup', 0)
             ->get();
 
+        if (empty($pledges)) {
+            return false;
+        }
+
         $ids = array_column($pledges, 'ID');
 
         $is_updated = QueryBuilder::query()
+            ->table(Tables::PLEDGES)
             ->where_in('ID', $ids)
             ->update([
                 'is_ready_for_pickup' => 1,
@@ -1871,19 +1888,19 @@ class PledgeService
             ->where('status', PledgeStatus::PENDING)
             ->get();
 
-        if (empty($pledges)) {
-            return false;
-        }
+        $is_queued = false;
 
         foreach ($pledges as $pledge) {
-            growfund_scheduler()
-                ->resolve(ChargeBackerService::class)
-                ->with(['pledge_id' => $pledge->ID])
-                ->group('growfund_charge_backers')
-                ->schedule_charge_backers();
+            // Another request may have claimed this pledge in the meantime.
+            if (!$this->move_to_in_progress((int) $pledge->ID, PledgeStatus::PENDING)) {
+                continue;
+            }
+
+            $this->schedule_charge((int) $pledge->ID, PledgeStatus::PENDING);
+            $is_queued = true;
         }
 
-        return $this->move_to_in_progress($campaign_id);
+        return $is_queued;
     }
 
     /**
@@ -1908,26 +1925,73 @@ class PledgeService
     }
 
     /**
-     * Move the pledges to in progress status.
+     * Claim a pledge, queue its charge and record the status change.
      *
-     * @param integer $campaign_id
-     * @return bool
+     * @param object $pledge
+     * @param string $from_status
+     * @return bool False when another request has already claimed the pledge.
      */
-    protected function move_to_in_progress(int $campaign_id)
+    protected function queue_charge($pledge, string $from_status)
     {
-        try {
-            QueryBuilder::query()
-                ->table(Tables::PLEDGES)
-                ->where('campaign_id', $campaign_id)
-                ->where('status', PledgeStatus::PENDING)
-                ->update([
-                    'status' => PledgeStatus::IN_PROGRESS
-                ]);
-        } catch (Exception $error) {
+        $pledge_id = (int) $pledge->id;
+
+        if (!$this->move_to_in_progress($pledge_id, $from_status)) {
             return false;
         }
 
+        $this->schedule_charge($pledge_id, $from_status);
+
+        growfund_event(new PledgeStatusUpdateEvent($pledge, PledgeStatus::IN_PROGRESS));
+
         return true;
+    }
+
+    /**
+     * Move a pledge to in-progress only if it still has the expected status,
+     * so that the same pledge cannot be queued twice.
+     *
+     * @param int $pledge_id
+     * @param string $from_status
+     * @return bool
+     */
+    protected function move_to_in_progress(int $pledge_id, string $from_status)
+    {
+        $affected_rows = QueryBuilder::query()
+            ->table(Tables::PLEDGES)
+            ->where('ID', $pledge_id)
+            ->where('status', $from_status)
+            ->update([
+                'status' => PledgeStatus::IN_PROGRESS,
+                'updated_at' => Date::current_sql_safe(),
+                'updated_by' => growfund_user()->get_id()
+            ]);
+
+        return !empty($affected_rows);
+    }
+
+    /**
+     * Queue the charge of a claimed pledge, releasing the claim if it cannot be queued.
+     *
+     * @param int $pledge_id
+     * @param string $from_status
+     * @return void
+     */
+    protected function schedule_charge(int $pledge_id, string $from_status)
+    {
+        try {
+            growfund_scheduler()
+                ->resolve(ChargeBackerService::class)
+                ->with(['pledge_id' => $pledge_id])
+                ->group('growfund_charge_backers')
+                ->schedule_charge_backers();
+        } catch (Exception $error) {
+            QueryBuilder::query()
+                ->table(Tables::PLEDGES)
+                ->where('ID', $pledge_id)
+                ->update(['status' => $from_status]);
+
+            throw $error;
+        }
     }
 
     public function get_appreciation_message(CampaignDTO $campaign_dto, int $pledge_amount = 0)

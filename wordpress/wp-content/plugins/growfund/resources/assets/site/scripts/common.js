@@ -219,4 +219,14 @@
   document.addEventListener('DOMContentLoaded', function () {
     updateAllGrowfundDateTimes();
   });
+
+  // A form the server rejected comes back as a fresh page, so bring its first error into view.
+  // Waits for `load` so that images above the form cannot push the error away afterwards.
+  window.addEventListener('load', function () {
+    const error = Array.from(document.querySelectorAll('form .growfund-form-error')).find(
+      (element) => element.textContent.trim() !== '' && element.getClientRects().length > 0,
+    );
+
+    error?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 })();

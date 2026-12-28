@@ -2,18 +2,48 @@ import type * as LabelPrimitive from '@radix-ui/react-label';
 import { Slot } from '@radix-ui/react-slot';
 import * as React from 'react';
 import {
-    Controller,
-    type ControllerProps,
-    type FieldPath,
-    type FieldValues,
-    FormProvider,
-    useFormContext,
+  Controller,
+  type ControllerProps,
+  type FieldPath,
+  type FieldValues,
+  FormProvider,
+  type FormProviderProps,
+  useFormContext,
 } from 'react-hook-form';
 
 import { Label } from '@/components/ui/label';
+import { FORM_ERROR_ATTRIBUTE, useScrollToFirstError } from '@/hooks/use-scroll-to-first-error';
 import { cn } from '@/lib/utils';
 
-const Form = FormProvider;
+// Lets the parts of an invalid field say which form they belong to.
+const FormIdContext = React.createContext('');
+
+const ScrollToFirstError = ({ formId }: { formId: string }) => {
+  const { control } = useFormContext();
+  useScrollToFirstError(control, formId);
+  return null;
+};
+
+const Form = <
+  TFieldValues extends FieldValues,
+  TContext = unknown,
+  TTransformedValues = TFieldValues,
+>({
+  children,
+  scrollToError = true,
+  ...props
+}: FormProviderProps<TFieldValues, TContext, TTransformedValues> & { scrollToError?: boolean }) => {
+  const formId = React.useId();
+
+  return (
+    <FormProvider {...props}>
+      <FormIdContext value={formId}>
+        {children}
+        {scrollToError && <ScrollToFirstError formId={formId} />}
+      </FormIdContext>
+    </FormProvider>
+  );
+};
 
 interface FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
@@ -43,6 +73,7 @@ const useFormField = () => {
   const { getFieldState, formState } = useFormContext();
 
   const fieldState = getFieldState(fieldContext.name, formState);
+  const formId = React.useContext(FormIdContext);
   const { id } = itemContext;
 
   return {
@@ -51,6 +82,7 @@ const useFormField = () => {
     formItemId: `${id}-form-item`,
     formDescriptionId: `${id}-form-item-description`,
     formMessageId: `${id}-form-item-message`,
+    errorMarker: fieldState.error ? { [FORM_ERROR_ATTRIBUTE]: formId } : undefined,
     ...fieldState,
   };
 };
@@ -78,7 +110,7 @@ const FormLabel = React.forwardRef<
   React.ComponentRef<typeof LabelPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
 >(({ className, ...props }, ref) => {
-  const { error, formItemId } = useFormField();
+  const { error, formItemId, errorMarker } = useFormField();
 
   return (
     <Label
@@ -89,6 +121,7 @@ const FormLabel = React.forwardRef<
         className,
       )}
       htmlFor={formItemId}
+      {...errorMarker}
       {...props}
     />
   );
@@ -99,7 +132,7 @@ const FormControl = React.forwardRef<
   React.ComponentRef<typeof Slot>,
   React.ComponentPropsWithoutRef<typeof Slot>
 >(({ ...props }, ref) => {
-  const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
+  const { error, formItemId, formDescriptionId, formMessageId, errorMarker } = useFormField();
 
   return (
     <Slot
@@ -107,6 +140,7 @@ const FormControl = React.forwardRef<
       id={formItemId}
       aria-describedby={!error ? formDescriptionId : `${formDescriptionId} ${formMessageId}`}
       aria-invalid={!!error}
+      {...errorMarker}
       {...props}
     />
   );
@@ -138,7 +172,7 @@ const FormMessage = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, children, ...props }, ref) => {
-  const { error, formMessageId } = useFormField();
+  const { error, formMessageId, errorMarker } = useFormField();
   const body = error ? String(error.message) : children;
 
   if (!body) {
@@ -149,7 +183,11 @@ const FormMessage = React.forwardRef<
     <p
       ref={ref}
       id={formMessageId}
-      className={cn('growfund-text-[0.8rem] growfund-font-small growfund-text-fg-critical', className)}
+      {...errorMarker}
+      className={cn(
+        'growfund-text-[0.8rem] growfund-font-small growfund-text-fg-critical',
+        className,
+      )}
       {...props}
     >
       {body}

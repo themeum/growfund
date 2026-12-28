@@ -7,9 +7,11 @@ defined( 'ABSPATH' ) || exit;
 use Growfund\Capabilities\CampaignCapabilities;
 use Growfund\Constants\Status\CampaignStatus;
 use Growfund\Core\AppSettings;
+use Growfund\DTO\Campaign\CampaignDTO;
 use Growfund\DTO\Campaign\UpdateCampaignDTO;
 use Growfund\Exceptions\AuthorizationException;
 use Growfund\Exceptions\InvalidValidationRuleException;
+use Growfund\Exceptions\ValidationException;
 use Growfund\Services\CampaignService;
 use Growfund\Supports\Date;
 
@@ -23,6 +25,7 @@ use Growfund\Supports\Date;
  * @method void authorize_bulk_actions(int[] $campaign_ids, string $action, int|null $user_id = null)
  * @method void authorize_empty_trash(int|null $user_id = null)
  * @method void authorize_update_status(int $campaign_id, string $status, int|null $user_id = null)
+ * @method void authorize_author_and_fundraiser_only(int $campaign_id, int|null $user_id = null)
  * @method void authorize_admin_only(int|null $user_id = null)
  * @method void authorize_mark_as_ready_for_pickup(int $campaign_id, int|null $user_id = null)
  */
@@ -77,6 +80,10 @@ class CampaignPolicy extends BasePolicy
         $is_completed     = $campaign->status === CampaignStatus::COMPLETED;
 
         $requesting_status = $payload->status;
+
+        if ($requesting_status !== $campaign->status) {
+            $this->assert_status_allowed($requesting_status, $user_id);
+        }
 
         if ($is_interactive || $is_funded || $is_completed) {
             if ($requesting_status === CampaignStatus::DRAFT) {
@@ -168,7 +175,7 @@ class CampaignPolicy extends BasePolicy
         }
     }
 
-    public function update_status(int $campaign_id, $status, $user_id = null)
+    public function update_status(int $campaign_id, $requesting_status, $user_id = null)
     {
         $campaign = $this->campaign_service->get_by_id($campaign_id);
 
@@ -176,7 +183,16 @@ class CampaignPolicy extends BasePolicy
             throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
         }
 
-        if (growfund_user($user_id)->is_admin() && in_array($status, [CampaignStatus::COMPLETED, CampaignStatus::FUNDED, CampaignStatus::DECLINED], true)) {
+        $this->assert_status_allowed($requesting_status, $user_id);
+
+        // Publishing an unapproved campaign is allowed only when the settings permit it.
+        if (
+            $requesting_status === CampaignStatus::PUBLISHED
+            && (
+                !growfund_settings(AppSettings::PERMISSIONS)->fundraisers_can_publish_campaigns()
+                || $this->campaign_service->is_collaborator(growfund_user($user_id)->get_id(), $campaign_id)
+            )
+        ) {
             throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
         }
 
@@ -185,7 +201,7 @@ class CampaignPolicy extends BasePolicy
         $is_completed     = $campaign->status === CampaignStatus::COMPLETED;
 
         if ($is_interactive || $is_funded || $is_completed) {
-            if ($status === CampaignStatus::DRAFT) {
+            if ($requesting_status === CampaignStatus::DRAFT) {
                 throw new InvalidValidationRuleException(
                     esc_html__('The campaign has already been received contributions. You are not able to make it draft.', 'growfund')
                 );
@@ -194,7 +210,44 @@ class CampaignPolicy extends BasePolicy
     }
 
     /**
+     * Only admins (allowed by BasePolicy) may mark a campaign funded, completed or declined.
+     * These statuses open backer charging and release wallet earnings.
+     * @param string|null $status
+     * @param int|null $user_id
+     * @return void
+     */
+    protected function assert_status_allowed($status, $user_id = null)
+    {
+        $admin_statuses = [CampaignStatus::DECLINED];
+
+        if (in_array($status, $admin_statuses, true) && !growfund_user($user_id)->is_admin()) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
+        }
+    }
+
+    /**
+     * Authorize activities for admins and the campaign's own fundraiser.
+     * Admins are already allowed by BasePolicy.
+     *
+     * @param int $campaign_id
+     * @param int|null $user_id
+     * @return void
+     */
+    public function author_and_fundraiser_only(int $campaign_id, $user_id = null)
+    {
+        $user_id = (int) growfund_user($user_id)->get_id();
+
+        if (
+            $this->campaign_service->get_author_id($campaign_id) !== $user_id
+            && (int) $this->campaign_service->get_fundraiser_id($campaign_id) !== $user_id
+        ) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
+        }
+    }
+
+    /**
      * Authorize admin only activities.
+     * Admins are already allowed by BasePolicy, so everyone reaching this is denied.
      *
      * @param int|null $user_id
      * @return void
@@ -241,14 +294,12 @@ class CampaignPolicy extends BasePolicy
 
     public function mark_as_ready_for_pickup(int $campaign_id, ?int $user_id = null)
     {
+        $this->author_and_fundraiser_only($campaign_id, $user_id);
+
         $campaign = $this->campaign_service->get_by_id($campaign_id);
         $user = growfund_user($user_id);
 
         if (!$user->can(CampaignCapabilities::EDIT, $campaign_id)) {
-            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
-        }
-
-        if (!$user->is_admin() || !$user->is_fundraiser()) {
             throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
         }
 

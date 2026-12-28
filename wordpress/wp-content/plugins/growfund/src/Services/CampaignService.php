@@ -45,6 +45,7 @@ use Growfund\Constants\HookNames;
 use Growfund\Constants\UserTypes\Collaborator;
 use Growfund\Constants\UserTypes\Fundraiser;
 use Growfund\DTO\User\UserInfoDTO;
+use Growfund\Exceptions\ValidationException;
 use Growfund\Supports\MetaQueryFilter;
 use WP_Post;
 use WP_Query;
@@ -1769,4 +1770,5 @@ class CampaignService
 
         return maybe_unserialize($result->snapshot ?? '');
     }
+
 }

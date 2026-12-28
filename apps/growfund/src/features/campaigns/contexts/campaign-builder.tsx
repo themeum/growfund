@@ -264,7 +264,9 @@ const CampaignBuilderContextProvider = ({ children }: PropsWithChildren) => {
       return (
         <CampaignBuilderContext value={value}>
           <CampaignProvider campaign={response.data}>
-            <Form {...form}>{children}</Form>
+            <Form {...form} scrollToError={true}>
+              {children}
+            </Form>
           </CampaignProvider>
         </CampaignBuilderContext>
       );

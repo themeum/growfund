@@ -62,10 +62,13 @@ const ManualPaymentSchema = z.object({
   id: z.coerce.string(),
   title: z.string({ message: __('Title is required', 'growfund') }),
   logo: MediaSchema.nullish(),
-  instruction: z.string().nullish(),
+  instruction: z.string().trim().nullish(),
 });
 
 const ManualPaymentFormSchema = ManualPaymentSchema.omit({ id: true });
+
+const ManualPaymentConfigSchema: z.ZodType<Record<string, unknown>> =
+  ManualPaymentFormSchema.passthrough();
 
 type PaymentGateway = z.infer<typeof PaymentGatewaySchema>;
 type GatewayField = z.infer<typeof GatewayConfigFieldSchema>;
@@ -76,6 +79,7 @@ type ManualPaymentForm = z.infer<typeof ManualPaymentFormSchema>;
 
 export {
   GatewayConfigFieldSchema,
+  ManualPaymentConfigSchema,
   ManualPaymentFormSchema,
   ManualPaymentSchema,
   PaymentGatewaySchema,

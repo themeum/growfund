@@ -4,9 +4,8 @@ Donate link: https://growfund.com
 Tags: crowdfunding, donation, fundraising, charity, donate
 Requires at least: 5.9
 Tested up to: 7.2
-Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -231,6 +230,26 @@ When Stripe is used (requires Growfund Pro), we send the amount, currency, campa
 11. Payment Gateways – Accept payments through built-in gateways or offline.
 
 == Changelog ==
+
+= 1.2.1 - Dec 28, 2026 =
+* Redesigned the native checkout page.
+* Added hook support for checkout page customization.
+* Improved search, category, and sorting filters in the campaign list.
+* Improved forms to automatically scroll to the first validation error upon submission.
+* Improved permission checks for campaigns, pledges, donations, backers, donors, and timelines.
+* Restricted payment confirmation, backer charging, failed payment retries, and restoration of trashed pledges or donations to admins only.
+* Improved pledge and donation visibility to ensure fundraisers and collaborators can only access records from their own campaigns.
+* Improved pledge details to display the delivery address or local pickup instructions based on the selected delivery method.
+* Made pickup instructions mandatory for rewards with local pickup.
+* Updated the privacy policy link to use the default WordPress privacy policy page.
+* Removed privacy and terms settings.
+* Removed built-in WP Crowdfunding migration functionality.
+* Fixed validation errors on the donation checkout page.
+* Fixed an issue preventing fundraisers from managing their own campaign statuses and marking pledges as ready for pickup.
+* Fixed an issue causing pledges to be queued for charging multiple times.
+* Fixed an issue where the Pledges and Donations column displayed the contributor count in the campaigns table.
+* Fixed missing billing address fields in the Add User form in donation mode.
+* Fixed incorrect donation records and fundraiser assignments in wallet transactions.
 
 = 1.2.0 - Dec 18, 2026 =
 * Added draft status for pledges and donations awaiting confirmation from the payment gateway.

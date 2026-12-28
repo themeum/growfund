@@ -502,10 +502,10 @@ const CampaignTable = ({ fundraiserId }: { fundraiserId?: string }) => {
         },
         size: 200,
       }),
-      columnsHelper.accessor('number_of_contributors', {
+      columnsHelper.accessor('number_of_contributions', {
         header: () => (isDonationMode ? __('Donations', 'growfund') : __('Pledges', 'growfund')),
         cell: ({ row }) => {
-          const value = row.original.number_of_contributors;
+          const value = row.original.number_of_contributions;
           return (
             <div className="growfund-typo-tiny growfund-text-fg-primary growfund-px-2">
               {value ?? emptyCell()}

@@ -34,6 +34,7 @@ import {
   useUpdateCampaignSecondaryStatusMutation,
   useUpdateCampaignStatusMutation,
 } from '@/features/campaigns/services/campaign';
+import useCurrentUser from '@/hooks/use-current-user';
 import { useRouteParams } from '@/hooks/use-route-params';
 import { cn } from '@/lib/utils';
 import { isDefined } from '@/utils';
@@ -42,6 +43,7 @@ const CampaignAction = () => {
   const { id: campaignId } = useRouteParams(RouteConfig.CampaignBuilder);
   const [campaignAction, setCampaignAction] = useState<Action | null>(null);
   const { isDonationMode } = useAppConfig();
+  const { isAdmin } = useCurrentUser();
   const { campaign, updateCampaign } = useCampaign();
   const updateSecondaryStatusMutation = useUpdateCampaignSecondaryStatusMutation();
   const chargeBackerMutation = useChargeBackersMutation();
@@ -213,7 +215,7 @@ const CampaignAction = () => {
   };
 
   const actionAlerts = getActionAlerts(isDonationMode);
-  const options = prepareActionOptions(campaign, isDonationMode);
+  const options = prepareActionOptions(campaign, isDonationMode, isAdmin);
   const key = prepareMessageKey(campaign);
   const actionAlert = campaignAction ? actionAlerts.get(campaignAction) : null;
 

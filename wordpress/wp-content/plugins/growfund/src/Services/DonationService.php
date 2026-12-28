@@ -60,6 +60,18 @@ class DonationService
     {
         $query = $this->get_query($params);
 
+        // Fundraisers and collaborators only see the donations of their own campaigns.
+        // get_query() already does this when the list is filtered by a user.
+        if (empty($params->user_id)) {
+            if (growfund_user()->has_active_role(Fundraiser::ROLE)) {
+                $query->where_in('donations.campaign_id', growfund_campaign_ids_by_fundraiser());
+            }
+
+            if (growfund_user()->has_active_role(Collaborator::ROLE)) {
+                $query->where_in('donations.campaign_id', growfund_campaign_ids_by_collaborator());
+            }
+        }
+
         // Drafts await the gateway confirmation. Only the people who manage donations see them.
         if (empty($params->status) && growfund_user()->is_donor()) {
             $query->where('donations.status', '!=', DonationStatus::DRAFT);
@@ -1333,6 +1345,22 @@ class DonationService
             ->count();
 
         return $donations;
+    }
+
+    /**
+     * Check if a campaign has donations which can still be completed.
+     * Cancelled, refunded, trashed and draft ones never will be, so they are ignored.
+     *
+     * @param int $campaign_id
+     * @return bool
+     */
+    public function has_unfinished_donations(int $campaign_id)
+    {
+        return QueryBuilder::query()
+            ->table(Tables::DONATIONS)
+            ->where('campaign_id', $campaign_id)
+            ->where_in('status', [DonationStatus::PENDING, DonationStatus::FAILED])
+            ->count() > 0;
     }
 
     /**

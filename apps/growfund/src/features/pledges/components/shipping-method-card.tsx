@@ -39,16 +39,16 @@ const ShippingMethodCard = ({ form, reward, deliveryOption }: ShippingMethodCard
           ]}
           placeholder={__('Select Delivery Method', 'growfund')}
         />
-        {deliveryOption === 'local-pickup' && (
+        {deliveryOption === 'local-pickup' && reward.local_pickup_instructions && (
           <div
             className="growfund-rich-text-content growfund-mt-3 growfund-bg-background-surface-secondary growfund-rounded-sm growfund-p-4 growfund-typo-small growfund-text-fg-secondary"
-            dangerouslySetInnerHTML={{ __html: reward.local_pickup_instructions ?? '' }}
+            dangerouslySetInnerHTML={{ __html: reward.local_pickup_instructions }}
           />
         )}
       </BoxContent>
     </Box>
   ) : (
-    deliveryOption === 'local-pickup' && (
+    deliveryOption === 'local-pickup' && reward.local_pickup_instructions && (
       <Box>
         <BoxContent>
           <div className="growfund-typo-small growfund-text-fg-primary growfund-mb-3">
@@ -58,7 +58,7 @@ const ShippingMethodCard = ({ form, reward, deliveryOption }: ShippingMethodCard
           </div>
           <div
             className="growfund-rich-text-content growfund-mt-3 growfund-bg-background-surface-secondary growfund-rounded-sm growfund-p-4 growfund-typo-small growfund-text-fg-secondary"
-            dangerouslySetInnerHTML={{ __html: reward.local_pickup_instructions ?? '' }}
+            dangerouslySetInnerHTML={{ __html: reward.local_pickup_instructions }}
           />
         </BoxContent>
       </Box>

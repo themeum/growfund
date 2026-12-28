@@ -97,7 +97,7 @@ class TimelineController
         $contribution_name = $request->get_string('contribution_name');
         $contribution_id = $request->get_int('contribution_id');
 
-        $this->policy->authorize_update_status(growfund_user()->get_id(), $request->get_int('fund_type_id'));
+        $this->policy->authorize_update_status($contribution_id, growfund_user()->get_id());
 
         if (
             empty($timeline)

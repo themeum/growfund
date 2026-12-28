@@ -28,7 +28,7 @@ const BackerSchema = z.object({
       country: z.string().nullish(),
     })
     .nullish(),
-  is_billing_address_same: z.boolean().default(false),
+  is_billing_address_same: z.boolean().default(true),
   is_verified: z.coerce.boolean().default(false),
   is_fundraiser: z.coerce.boolean().default(false),
   created_by: z.string().nullish(),

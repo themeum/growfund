@@ -17,6 +17,8 @@ use Growfund\Core\AppSettings;
  * @method void authorize_create(int $campaign_id, int|null $user_id = null)
  * @method void authorize_update(int $donation_id, int|null $user_id = null)
  * @method void authorize_update_status(int $donation_id, int|null $user_id = null)
+ * @method void authorize_change_status(int $donation_id, string $status, int|null $user_id = null)
+ * @method void authorize_create_with_status(string $status, int|null $user_id = null)
  * @method void authorize_delete(int $donation_id, int|null $user_id = null)
  * @method void authorize_empty_trash(int|null $user_id = null)
  * @method void authorize_bulk_actions(string $action, int[] $donation_ids, int|null $user_id = null)
@@ -77,6 +79,32 @@ class DonationPolicy extends BasePolicy
         }
     }
 
+    /**
+     * Only admins (allowed by BasePolicy) may confirm a payment or revive a donation:
+     * everyone else can only cancel one which is still open.
+     */
+    public function change_status(int $donation_id, string $status, $user_id = null)
+    {
+        $this->update_status($donation_id, $user_id);
+
+        $donation = $this->donation_service->get_by_id($donation_id);
+        $open_statuses = [DonationStatus::PENDING, DonationStatus::FAILED];
+
+        if ($status !== DonationStatus::CANCELLED || !in_array($donation->status, $open_statuses, true)) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
+        }
+    }
+
+    /**
+     * A manual donation created by a non-admin always waits for an admin to confirm the payment.
+     */
+    public function create_with_status(string $status, $user_id = null)
+    {
+        if ($status !== '' && $status !== DonationStatus::PENDING) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
+        }
+    }
+
     public function delete(int $donation_id, $user_id = null)
     {
         $donation = $this->donation_service->get_by_id($donation_id);
@@ -100,6 +128,10 @@ class DonationPolicy extends BasePolicy
     public function bulk_actions(string $action, array $donation_ids, $user_id = null)
     {
         if ($action === 'reassign_fund' && !growfund_settings(AppSettings::CAMPAIGNS)->allow_fund()) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
+        }
+
+        if ($action === 'restore') {
             throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
         }
 

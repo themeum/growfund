@@ -16,10 +16,11 @@ class PledgeCapabilities implements Capability
 {
     use HasConstants;
 
-    const CREATE = 'growfund_create_pledge';
-    const READ   = 'growfund_read_pledges';
-    const EDIT   = 'growfund_edit_pledge';
-    const DELETE = 'growfund_delete_pledge';
+    const CREATE      = 'growfund_create_pledge';
+    const READ        = 'growfund_read_pledges';
+    const EDIT        = 'growfund_edit_pledge';
+    const DELETE      = 'growfund_delete_pledge';
+    const EDIT_STATUS = 'growfund_edit_pledge_status';
 
     protected $campaign_service;
     protected $pledge_service;
@@ -60,6 +61,7 @@ class PledgeCapabilities implements Capability
             static::CREATE => [$this, 'can_create'],
             static::EDIT   => [$this, 'can_edit'],
             static::DELETE => [$this, 'can_delete'],
+            static::EDIT_STATUS => [$this, 'can_edit_status'],
         ];
 
         if (isset($capability_map[$cap]) && isset($args[0])) {
@@ -76,6 +78,7 @@ class PledgeCapabilities implements Capability
             static::READ,
             static::EDIT,
             static::DELETE,
+            static::EDIT_STATUS,
         ];
     }
 
@@ -86,6 +89,7 @@ class PledgeCapabilities implements Capability
             static::READ,
             static::EDIT,
             static::DELETE,
+            static::EDIT_STATUS,
         ];
     }
 
@@ -93,6 +97,7 @@ class PledgeCapabilities implements Capability
     {
         return [
             static::READ,
+            static::EDIT_STATUS,
         ];
     }
 
@@ -168,6 +173,31 @@ class PledgeCapabilities implements Capability
             $campaign_author_id === $user_id 
             || $campaign_fundraiser_id === $user_id 
             || $this->campaign_service->is_collaborator($user_id, $campaign_id)
+        ) {
+            return ['exist'];
+        }
+
+        return ['do_not_allow'];
+    }
+
+    protected function can_edit_status(int $user_id, int $pledge_id)
+    {
+        $pledge = $this->pledge_service->get_by_id($pledge_id);
+
+        if (!$pledge) {
+            return ['do_not_allow'];
+        }
+
+        $user = growfund_user($user_id);
+
+        if ($user->is_backer() && (int) $pledge->backer->id === $user_id) {
+            return ['exist'];
+        }
+
+        if (
+            (int) ($pledge->campaign->author->id ?? 0) === $user_id
+            || (int) ($pledge->campaign->fundraiser->id ?? 0) === $user_id
+            || $this->campaign_service->is_collaborator($user_id, (int) $pledge->campaign->id)
         ) {
             return ['exist'];
         }

@@ -33,7 +33,7 @@ import { useCurrency } from '@/hooks/use-currency';
 import { DATE_FORMATS } from '@/lib/date';
 import { cn, shortcodeReplacement } from '@/lib/utils';
 import { useGetOptionQuery } from '@/services/app-config';
-import { emptyCell, isDefined } from '@/utils';
+import { displayAddress, emptyCell, isDefined } from '@/utils';
 
 const MAX_ITEMS_TO_SHOW = 2;
 
@@ -297,19 +297,38 @@ const PledgeDetailsDialog = ({
                 </BoxContent>
               </Box>
             )}
-            <Box>
-              <BoxContent>
-                <h6 className="growfund-typo-h6 growfund-text-fg-primary">
-                  {__('Local Pickup', 'growfund')}
-                </h6>
-                <div
-                  className="growfund-mt-3 growfund-bg-background-surface-secondary growfund-rounded-sm growfund-p-4 growfund-typo-small growfund-text-fg-secondary growfund-rich-text-content"
-                  dangerouslySetInnerHTML={{
-                    __html: pledge.reward?.local_pickup_instructions ?? '',
-                  }}
-                />
-              </BoxContent>
-            </Box>
+            {pledge.reward?.items.some((item) => item.type === 'physical') && (
+              <>
+                {pledge.delivery_option === 'local-pickup' ? (
+                  pledge.reward.local_pickup_instructions && (
+                    <Box>
+                      <BoxContent>
+                        <h6 className="growfund-typo-h6 growfund-text-fg-primary">
+                          {__('Local Pickup', 'growfund')}
+                        </h6>
+                        <div
+                          className="growfund-mt-3 growfund-bg-background-surface-secondary growfund-rounded-sm growfund-p-4 growfund-typo-small growfund-text-fg-secondary growfund-rich-text-content"
+                          dangerouslySetInnerHTML={{
+                            __html: pledge.reward.local_pickup_instructions,
+                          }}
+                        />
+                      </BoxContent>
+                    </Box>
+                  )
+                ) : (
+                  <Box>
+                    <BoxContent>
+                      <h6 className="growfund-typo-h6 growfund-text-fg-primary">
+                        {__('Delivery Address', 'growfund')}
+                      </h6>
+                      <div className="growfund-mt-3 growfund-bg-background-surface-secondary growfund-rounded-sm growfund-p-4 growfund-typo-small growfund-text-fg-secondary growfund-rich-text-content">
+                        {displayAddress(pledge.backer.shipping_address)}
+                      </div>
+                    </BoxContent>
+                  </Box>
+                )}
+              </>
+            )}
 
             <Box className="growfund-border-border-secondary growfund-shadow-none growfund-mb-10">
               <BoxContent className="growfund-space-y-3">

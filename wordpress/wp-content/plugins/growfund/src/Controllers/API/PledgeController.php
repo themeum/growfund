@@ -151,6 +151,7 @@ class PledgeController
         }
 
         $this->policy->authorize_create($request->get_int('campaign_id'));
+        $this->policy->authorize_create_with_status($request->get_string('status'));
 
         $sanitized_data = Sanitizer::make($data, CreatePledgeDTO::sanitization_rules())->get_sanitized_data();
         $pledge_dto = CreatePledgeDTO::from_array($sanitized_data);
@@ -199,7 +200,7 @@ class PledgeController
             throw ValidationException::with_errors($validator->get_errors()); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- validation exception intentionally ignored
         }
 
-        $this->policy->authorize_update_status($request->get_int('id'));
+        $this->policy->authorize_change_status($request->get_int('id'), $request->get_string('action'));
 
         $is_updated = $this->service->update_status(
             $request->get_int('id'),
@@ -277,7 +278,7 @@ class PledgeController
 
         $dto = BulkActionDTO::from_array_with_sanitize($request->all());
 
-        $this->policy->authorize_bulk_actions($request->get_array('ids'));
+        $this->policy->authorize_bulk_actions($request->get_string('action'), $request->get_array('ids'));
 
         $result = $this->service->bulk_actions($dto);
 
@@ -300,6 +301,8 @@ class PledgeController
     public function activities(Request $request)
     {
         $pledge_id = $request->get_int('id');
+
+        $this->policy->authorize_get_by_id($pledge_id);
 
         $activity_filter_dto = ActivityFilterDTO::from_array([
             'page' => $request->get_int('page', 1),
@@ -325,9 +328,9 @@ class PledgeController
      */
     public function charge_backer(Request $request)
     {
-        $this->policy->authorize_admin_only();
-
         $pledge_id = $request->get_int('id');
+
+        $this->policy->authorize_admin_only();
 
         $is_charged = $this->service->charge_pledged_backer($pledge_id);
 
@@ -345,9 +348,9 @@ class PledgeController
      */
     public function retry_failed_payment(Request $request)
     {
-        $this->policy->authorize_admin_only();
-
         $pledge_id = $request->get_int('id');
+
+        $this->policy->authorize_admin_only();
         $is_retried = $this->service->retry_failed_payment($pledge_id);
 
         return growfund_response()->json([
