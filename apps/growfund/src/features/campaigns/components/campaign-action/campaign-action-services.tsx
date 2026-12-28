@@ -39,7 +39,7 @@ function prepareActionOptions(campaign: Campaign, isDonationMode: boolean, isAdm
         if (
           !isAdmin ||
           isDonationMode ||
-          campaign.status !== 'funded' ||
+          !['funded', 'completed'].includes(campaign.status) ||
           campaign.uncharged_pledge_count === 0
         ) {
           return false;
