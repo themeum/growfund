@@ -4,9 +4,12 @@ namespace Growfund\Checkout;
 
 defined( 'ABSPATH' ) || exit;
 
+use Growfund\Constants\Campaign\FundSelectionType;
 use Growfund\Constants\HookNames;
 use Growfund\Core\AppSettings;
+use Growfund\Sanitizer;
 use Growfund\Supports\Arr;
+use Growfund\Supports\CheckoutErrors;
 use Growfund\Supports\CheckoutPartial;
 use Growfund\Supports\Currency;
 use Growfund\Views\Pages\DonationCheckoutPage;
@@ -48,16 +51,15 @@ class DonationSections extends CheckoutSections
         $this->custom_allowed = $this->campaign->allow_custom_donation || empty($this->campaign->suggested_options);
 
         // Choices already made on the campaign page. They only preset the form; the server checks what is sent.
-        // phpcs:disable WordPress.Security.NonceVerification.Recommended
         foreach (['other_amount', 'amount'] as $key) {
-            if (!$this->chosen_amount && isset($_GET[$key]) && is_numeric($_GET[$key])) {
-                $this->chosen_amount = max(0, (float) sanitize_text_field(wp_unslash($_GET[$key])));
+            $chosen_amount = growfund_input_get($key, null, Sanitizer::FLOAT);
+            if (!$this->chosen_amount && $chosen_amount) {
+                $this->chosen_amount = max(0, $chosen_amount);
             }
         }
 
-        $this->chosen_fund    = isset($_GET['fund_id']) ? absint($_GET['fund_id']) : 0;
-        $this->chosen_tribute = !empty($_GET['tribute']);
-        // phpcs:enable
+        $this->chosen_fund = absint(growfund_input_get('fund_id', 0, Sanitizer::INT));
+        $this->chosen_tribute = !empty(growfund_input_get('tribute'));
 
         $is_suggested = Arr::make($this->campaign->suggested_options ?? [])->some(function ($option) {
             return (float) $option['amount'] === $this->chosen_amount;
@@ -80,8 +82,8 @@ class DonationSections extends CheckoutSections
         }
 
         $this->require_full_address = (bool) apply_filters('growfund_checkout_require_full_address', false); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-        $this->amount_error         = \Growfund\Supports\CheckoutErrors::for_field('amount');
-        $this->has_fund_choice      = $this->campaign->fund_selection_type === \Growfund\Constants\Campaign\FundSelectionType::DONOR_DECIDE
+        $this->amount_error         = CheckoutErrors::for_field('amount');
+        $this->has_fund_choice      = $this->campaign->fund_selection_type === FundSelectionType::DONOR_DECIDE
             && growfund_settings(AppSettings::CAMPAIGNS)->allow_fund();
         $this->has_tribute          = growfund_settings(AppSettings::CAMPAIGNS)->allow_tribute() && $this->campaign->has_tribute;
     }

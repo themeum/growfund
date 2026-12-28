@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { z } from 'zod';
 
 import { RewardItemResponseSchema } from '@/features/campaigns/schemas/reward-item';
@@ -37,6 +38,27 @@ const RewardSchema = z.object({
     .default([]),
 });
 
+const isEmptyHtml = (value?: string | null) =>
+  !value ||
+  value
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .trim() === '';
+
+const RewardFormSchema = RewardSchema.superRefine((data, ctx) => {
+  if (
+    data.reward_type !== 'digital-goods' &&
+    data.allow_local_pickup &&
+    isEmptyHtml(data.local_pickup_instructions)
+  ) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: __('The local pickup instructions are required.', 'growfund'),
+      path: ['local_pickup_instructions'],
+    });
+  }
+});
+
 const RewardResponseSchema = RewardSchema.omit({ items: true }).extend({
   id: z.coerce.string(),
   reward_left: z.number().nullish(),
@@ -49,4 +71,11 @@ type Reward = z.infer<typeof RewardResponseSchema>;
 type RewardForm = z.infer<typeof RewardSchema>;
 type RewardPayload = z.infer<typeof RewardSchema>;
 
-export { RewardResponseSchema, RewardSchema, type Reward, type RewardForm, type RewardPayload };
+export {
+  RewardFormSchema,
+  RewardResponseSchema,
+  RewardSchema,
+  type Reward,
+  type RewardForm,
+  type RewardPayload,
+};

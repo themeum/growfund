@@ -3,6 +3,7 @@
 /** @var Growfund\Views\Components\Auth\Login $login */
 
 use Growfund\Core\AppSettings;
+use Growfund\Sanitizer;
 use Growfund\Supports\Utils;
 use Growfund\Views\Components\Auth\SignupVerificationMail;
 use Growfund\Views\Components\Form\Button;
@@ -45,22 +46,21 @@ defined( 'ABSPATH' ) || exit;
         <?php growfund_nonce_field(); ?>
         <?php
         // Where the visitor was headed, so signing in from a checkout brings them back to it.
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $growfund_redirect_to = isset($_GET['redirect_to']) ? esc_url_raw(wp_unslash($_GET['redirect_to'])) : '';
+        $growfund_redirect_to = growfund_input_get('redirect_to', null, Sanitizer::URL);
         if ($growfund_redirect_to) :
             ?>
             <input type="hidden" name="redirect_to" value="<?php echo esc_url($growfund_redirect_to); ?>" />
         <?php endif; ?>
         <?php
             CheckoutField::text([
-    'name' => 'user_login',
-    'id' => 'growfund_login_email',
-    'label' => __('Username/Email address', 'growfund'),
-    'placeholder' => __('e.g. johnsmith@yourmail.com', 'growfund'),
-    'value' => growfund_flash_get_message('login_form_old')['user_login'] ?? '',
-    'error' => growfund_flash_get_message('login_form_errors')['user_login'][0] ?? '',
-    'autocomplete' => 'username',
-]);
+                'name' => 'user_login',
+                'id' => 'growfund_login_email',
+                'label' => __('Username/Email address', 'growfund'),
+                'placeholder' => __('e.g. johnsmith@yourmail.com', 'growfund'),
+                'value' => growfund_flash_get_message('login_form_old')['user_login'] ?? '',
+                'error' => growfund_flash_get_message('login_form_errors')['user_login'][0] ?? '',
+                'autocomplete' => 'username',
+            ]);
 		?>
 
         <?php

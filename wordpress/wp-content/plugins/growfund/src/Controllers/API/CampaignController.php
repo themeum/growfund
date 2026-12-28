@@ -365,7 +365,7 @@ class CampaignController
             throw ValidationException::with_errors($validator->get_errors()); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- validation exception intentionally ignored
         }
 
-        $this->policy->authorize_admin_only();
+        $this->policy->authorize_author_and_fundraiser_only($request->get_int('id'));
 
         $is_updated = $this->service->update_secondary_status(
             $request->get_int('id'),
@@ -394,9 +394,9 @@ class CampaignController
      */
     public function charge_backers(Request $request)
     {
-        $this->policy->authorize_admin_only();
-
         $campaign_id = $request->get_int('campaign_id');
+
+        $this->policy->authorize_admin_only();
 
         $is_charged = $this->pledge_service->charge_backers($campaign_id);
 
@@ -417,4 +417,5 @@ class CampaignController
             'message' => __('Marked all pledges as ready for pickup successfully', 'growfund'),
         ]);
     }
+
 }

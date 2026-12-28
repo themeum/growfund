@@ -120,7 +120,7 @@ class CreateDonationDTO extends DTO
 				'campaign_id' => 'required|string|post_exists:post_type=' . Campaign::NAME,
 				'fund_id' => [
 					function ($value, $key, $data) {
-						$fund_selection_type = PostMeta::get((int) $data['campaign_id'], 'fund_selection_type') ?? FundSelectionType::DONOR_DECIDE;
+						$fund_selection_type = PostMeta::get((int) $data['campaign_id'], 'fund_selection_type') ?? FundSelectionType::FIXED;
 
 						if (growfund_settings(AppSettings::CAMPAIGNS)->allow_fund() && $fund_selection_type === FundSelectionType::DONOR_DECIDE && empty($value)) {
 							/* translators: %s: field name */

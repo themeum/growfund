@@ -6,7 +6,7 @@ import { MediaSchema } from '@/schemas/media';
 const ManualPaymentSchema = z.object({
   title: z.string({ message: __('Title is required', 'growfund') }),
   logo: MediaSchema.nullish(),
-  instruction: z.string({ message: __('Instruction is required', 'growfund') }),
+  instruction: z.string().nullish(),
 });
 type ManualPayment = z.infer<typeof ManualPaymentSchema>;
 

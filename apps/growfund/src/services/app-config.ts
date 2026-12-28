@@ -146,14 +146,9 @@ const handleOnboarding = (payload: OnboardingPayload) => {
   return apiClient.post(endpoints.ONBOARDING, payload);
 };
 
-const useOnboardingMutation = (isMigrating = false) => {
+const useOnboardingMutation = () => {
   return useMutation({
     mutationFn: handleOnboarding,
-    onSuccess() {
-      if (!isMigrating) {
-        toast.success(__('Onboarding completed!', 'growfund'));
-      }
-    },
     onError(error) {
       toast.error(__('Failed to complete onboarding!', 'growfund'), {
         description: error.message,

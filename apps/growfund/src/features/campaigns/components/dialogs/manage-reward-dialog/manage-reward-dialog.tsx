@@ -25,7 +25,7 @@ import { Form, FormLabel } from '@/components/ui/form';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import RewardItemsSelection from '@/features/campaigns/components/dialogs/manage-reward-dialog/reward-items-selection';
 import { useCampaignBuilderContext } from '@/features/campaigns/contexts/campaign-builder';
-import { type RewardForm, RewardSchema } from '@/features/campaigns/schemas/reward';
+import { type RewardForm, RewardFormSchema } from '@/features/campaigns/schemas/reward';
 import {
   useCreateRewardMutation,
   useUpdateRewardMutation,
@@ -53,7 +53,7 @@ const ManageRewardDialog = ({
 }: ManageRewardDialogProps) => {
   const [open, setOpen] = useState(false);
   const form = useForm<RewardForm>({
-    resolver: zodResolver(RewardSchema),
+    resolver: zodResolver(RewardFormSchema),
     defaultValues: {
       quantity_type: 'unlimited',
       time_limit_type: 'no-limit',

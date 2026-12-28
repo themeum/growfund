@@ -125,13 +125,14 @@ class Payment
         }
 
         if (static::is_manual_payment_method($name)) {
-            $payment_method = Arr::make(static::get_installed_payment_methods())->find(function ($method) use ($name) {
-				return $method->name === $name && $method->type === PaymentGatewayType::MANUAL;
-			});
+            // @todo: take decision later
+            // $payment_method = Arr::make(static::get_installed_payment_methods())->find(function ($method) use ($name) {
+			// 	return $method->name === $name && $method->type === PaymentGatewayType::MANUAL;
+			// });
 
-            if (empty($payment_method) || empty($payment_method->config['instruction'] ?? '')) {
-                return false;
-            }
+            // if (empty($payment_method) || empty($payment_method->config['instruction'] ?? '')) {
+            //     return false;
+            // }
 
             return true;
         }

@@ -31,13 +31,7 @@ const useOnboarding = () => {
   return context;
 };
 
-const OnboardingProvider = ({
-  children,
-  isMigrating = false,
-}: {
-  children: React.ReactNode;
-  isMigrating?: boolean;
-}) => {
+const OnboardingProvider = ({ children }: { children: React.ReactNode }) => {
   const [step, setStep] = useState<OnboardingStep>('welcome');
   const [campaignMode, setCampaignMode] = useState<CampaignMode | null>(null);
   const [paymentMode, setPaymentMode] = useState<PaymentMode | null>('native');
@@ -45,7 +39,7 @@ const OnboardingProvider = ({
   const [loading, setLoading] = useState(false);
   const [currency, setCurrency] = useState<string | null>(null);
 
-  const onboardingMutation = useOnboardingMutation(isMigrating);
+  const onboardingMutation = useOnboardingMutation();
 
   const onComplete = useCallback(() => {
     if (!campaignMode || !paymentMode || !baseCountry || !currency) {
@@ -61,14 +55,12 @@ const OnboardingProvider = ({
       },
       {
         onSuccess() {
-          if (!isMigrating) {
-            window.location.reload();
-            window.location.href = '/wp-admin/admin.php?page=growfund';
-          }
+          window.location.reload();
+          window.location.href = '/wp-admin/admin.php?page=growfund';
         },
       },
     );
-  }, [campaignMode, paymentMode, baseCountry, currency, onboardingMutation, isMigrating]);
+  }, [campaignMode, paymentMode, baseCountry, currency, onboardingMutation]);
 
   useEffect(() => {
     setLoading(onboardingMutation.isPending);

@@ -22,49 +22,51 @@ const DonationPaymentViewCard = ({ donation }: DonationPaymentViewCardProps) => 
 
   const donationBulkActionsMutation = useDonationBulkActionsMutation();
 
+  if (!isDefined(donation.fund) || !appConfig[AppConfigKeys.Campaign]?.allow_fund) {
+    return null;
+  }
+
   return (
     <Box>
       <BoxContent className="growfund-space-y-5">
         <h6 className="growfund-text-fg-primary growfund-font-semibold growfund-typo-h6">
           {__('Donation', 'growfund')}
         </h6>
-        {isDefined(donation.fund) && appConfig[AppConfigKeys.Campaign]?.allow_fund && (
-          <div className="growfund-flex growfund-items-center growfund-justify-between">
-            <div className="growfund-space-y-1">
-              <div className="growfund-typo-small growfund-text-fg-secondary">{__('Fund', 'growfund')}</div>
-              <div className="growfund-typo-medium growfund-text-fg-emphasis">
-                {__(donation.fund.title, 'growfund')}
-              </div>
+        <div className="growfund-flex growfund-items-center growfund-justify-between">
+          <div className="growfund-space-y-1">
+            <div className="growfund-typo-small growfund-text-fg-secondary">
+              {__('Fund', 'growfund')}
             </div>
-            <ReassignFundDialog
-              onReassign={(closeDialog, fundId) => {
-                donationBulkActionsMutation.mutate(
-                  {
-                    ids: [donation.id],
-                    action: 'reassign_fund',
-                    fund_id: fundId,
-                  },
-                  {
-                    onSuccess() {
-                      closeDialog();
-                      toast.success(
-                        __('Reassigned the donations to the selected fund.', 'growfund'),
-                      );
-                    },
-                  },
-                );
-              }}
-              open={isReassignFundDialogOpen}
-              onOpenChange={setIsReassignFundDialogOpen}
-              data={[{ id: donation.fund.id }]}
-              loading={donationBulkActionsMutation.isPending}
-            >
-              <Button variant={'secondary'}>
-                <FolderInput /> {__('Reassign Fund', 'growfund')}
-              </Button>
-            </ReassignFundDialog>
+            <div className="growfund-typo-medium growfund-text-fg-emphasis">
+              {__(donation.fund.title, 'growfund')}
+            </div>
           </div>
-        )}
+          <ReassignFundDialog
+            onReassign={(closeDialog, fundId) => {
+              donationBulkActionsMutation.mutate(
+                {
+                  ids: [donation.id],
+                  action: 'reassign_fund',
+                  fund_id: fundId,
+                },
+                {
+                  onSuccess() {
+                    closeDialog();
+                    toast.success(__('Reassigned the donations to the selected fund.', 'growfund'));
+                  },
+                },
+              );
+            }}
+            open={isReassignFundDialogOpen}
+            onOpenChange={setIsReassignFundDialogOpen}
+            data={[{ id: donation.fund.id }]}
+            loading={donationBulkActionsMutation.isPending}
+          >
+            <Button variant={'secondary'}>
+              <FolderInput /> {__('Reassign Fund', 'growfund')}
+            </Button>
+          </ReassignFundDialog>
+        </div>
       </BoxContent>
     </Box>
   );

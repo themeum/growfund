@@ -48,7 +48,7 @@ class OfflinePledgeRequestMail extends Mailer
             })->join(', '),
             'estimated_delivery' => Date::format(PostMeta::get($pledge_dto->reward->id, 'estimated_delivery_date'), DateTimeFormats::HUMAN_READABLE_DATE),
             'pledge_id' => $pledge_dto->id,
-            'payment_instructions' => $payment->payment_method->instruction,
+            'payment_instructions' => $payment->payment_method->instruction ?? '',
         ];
 
         $campaign = [

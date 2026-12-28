@@ -36,6 +36,8 @@ class NewUserForm extends BaseHook
         }
 
         $view = new UserFormExtended();
+        // Donation mode has no checkbox, so the billing fields must stay visible there.
+        $view->is_billing_address_same = !growfund_app()->is_donation_mode();
         $view->growfund_roles = Utils::get_growfund_roles();
         $view->growfund_countries = Location::get_countries_for_dropdown();
 

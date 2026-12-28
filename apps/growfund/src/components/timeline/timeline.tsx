@@ -173,7 +173,7 @@ const TimelineContentWrapper = ({ children }: { children: React.ReactNode }) => 
 
 const Timeline = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="growfund-mt-10">
+    <div className="growfund-mt-4">
       <h6 className="growfund-typo-h6 growfund-font-semibold growfund-text-fg-primary">
         {__('Timeline', 'growfund')}
       </h6>

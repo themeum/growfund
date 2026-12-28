@@ -101,12 +101,50 @@
     const amounts = fieldsNamed(form, 'amount');
     if (!amounts.length) return null;
 
-    const chosen = amounts.some(function (field) {
-      if (field.type === 'radio') return field.checked;
-      return parseFloat(field.value) > 0;
+    const ruleHolder = form.querySelector('[data-amount-rules]');
+    let rules = null;
+
+    try {
+      rules = ruleHolder ? JSON.parse(ruleHolder.dataset.amountRules) : null;
+    } catch (error) {
+      rules = null;
+    }
+
+    if (!rules) {
+      const chosen = amounts.some(function (field) {
+        if (field.type === 'radio') return field.checked;
+        return parseFloat(field.value) > 0;
+      });
+
+      return chosen ? '' : config.strings.amount;
+    }
+
+    // The typed amount is what gets sent when there is a box for it; otherwise the picked option.
+    const input = form.querySelector('#growfund_donation_custom_amount');
+    let value;
+
+    if (input) {
+      value = (input.value || '').trim() === '' ? 0 : Number(input.value.trim());
+    } else {
+      const picked = amounts.find(function (field) {
+        return field.type === 'radio' && field.checked;
+      });
+      value = picked ? Number(picked.value) : 0;
+    }
+
+    if (!(value > 0)) return config.strings.amount;
+
+    // A suggested amount is always fine; the limits are for amounts the donor types in.
+    const isSuggested = (rules.suggested || []).some(function (amount) {
+      return Math.abs(Number(amount) - value) < 0.005;
     });
 
-    return chosen ? '' : config.strings.amount;
+    if (isSuggested) return '';
+    if (!rules.custom) return rules.notAllowed;
+    if (rules.min > 0 && value < rules.min) return rules.minError;
+    if (rules.max > 0 && value > rules.max) return rules.maxError;
+
+    return '';
   }
 
   function validate(form, onlyField) {
@@ -133,6 +171,18 @@
 
         if (note) {
           note.textContent = message;
+          note.setAttribute('role', 'alert');
+
+          if (input && input.type !== 'radio') {
+            if (message) {
+              note.id = note.id || 'growfund_amount_error';
+              input.setAttribute('aria-invalid', 'true');
+              input.setAttribute('aria-describedby', note.id);
+            } else {
+              input.removeAttribute('aria-invalid');
+              input.removeAttribute('aria-describedby');
+            }
+          }
         } else if (input) {
           setError(input, message);
         }
@@ -203,7 +253,8 @@
     // Check a field when someone leaves it, and clear the message as soon as they fix it.
     form.addEventListener('focusout', function (event) {
       const field = event.target;
-      if (!field.name || (config.fields || []).indexOf(field.name) === -1) return;
+      if (!field.name) return;
+      if (field.name !== 'amount' && (config.fields || []).indexOf(field.name) === -1) return;
       validate(form, field);
     });
 
@@ -216,7 +267,11 @@
 
     form.addEventListener('change', function (event) {
       const field = event.target;
-      if (field.name === 'payment_method' || field.id === 'terms_agreement_checkbox') {
+      if (
+        field.name === 'payment_method' ||
+        field.id === 'terms_agreement_checkbox' ||
+        (field.name === 'amount' && field.type === 'radio')
+      ) {
         validate(form, field);
       }
     });
@@ -288,7 +343,10 @@
       const submit = form.querySelector('[type="submit"]');
       if (submit) submit.disabled = false;
 
-      const target = problems[0];
+      // The top most one on the page, which is not always the first one checked.
+      const target = problems.sort(function (a, b) {
+        return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+      })[0];
       const visible = target.type === 'hidden' ? boxFor(target) : target;
       visible.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (target.type !== 'hidden' && target.focus) target.focus({ preventScroll: true });

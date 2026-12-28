@@ -36,11 +36,13 @@
                                                     <td style="padding:12px 16px; border-bottom:1px solid #f0f0f0;
                     font-weight:500; color:#333333;"><?php echo esc_html($pledge['reward_title']); ?></td>
                                                 </tr>
+                                                <?php if (!empty($pledge['payment_instructions'])) : ?>
                                                 <tr>
                                                     <td style="padding:12px 16px; border-right:1px solid #f0f0f0;
                     font-weight:500; color:#636363;"><?php echo esc_html__('Payment Instructions', 'growfund'); ?> </td>
                                                     <td style="padding:12px 16px; font-weight:500; color:#333333;"><?php echo esc_html($pledge['payment_instructions']); ?></td>
                                                 </tr>
+                                                <?php endif; ?>
                                             </table>
                                         </td>
                                     </tr>

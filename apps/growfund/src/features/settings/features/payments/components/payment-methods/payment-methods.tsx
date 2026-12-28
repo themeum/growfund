@@ -21,6 +21,7 @@ const PaymentMethods = () => {
     <div className="growfund-space-y-3">
       <SortableContainer
         items={controlledFields}
+        disabled={editingIndex !== null}
         onSortCompleted={(values) => {
           fieldArray.replace(values);
         }}

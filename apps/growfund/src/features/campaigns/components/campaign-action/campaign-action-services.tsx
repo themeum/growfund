@@ -20,7 +20,7 @@ import {
 import { type Campaign } from '@/features/campaigns/schemas/campaign';
 import { isDefined } from '@/utils';
 
-function prepareActionOptions(campaign: Campaign, isDonationMode: boolean) {
+function prepareActionOptions(campaign: Campaign, isDonationMode: boolean, isAdmin: boolean) {
   return [
     {
       label: sprintf(
@@ -37,6 +37,7 @@ function prepareActionOptions(campaign: Campaign, isDonationMode: boolean) {
       icon: <Receipt />,
       proceed: () => {
         if (
+          !isAdmin ||
           isDonationMode ||
           campaign.status !== 'funded' ||
           campaign.uncharged_pledge_count === 0

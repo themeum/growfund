@@ -48,6 +48,7 @@ $growfund_payment_error = CheckoutErrors::for_field('payment_method');
                 $growfund_is_online  = $growfund_method->type === \Growfund\Payments\Constants\PaymentGatewayType::ONLINE;
                 /* translators: %s: payment method name, added to the pay button */
                 $growfund_suffix     = $growfund_is_online ? sprintf(__(' with %s', 'growfund'), $growfund_label) : '';
+                $growfund_note       = $growfund_configured ? $section->payment_note($growfund_method) : '';
                 ?>
                 <div class="growfund-pay-option">
                     <label class="growfund-pay-label">
@@ -65,18 +66,20 @@ $growfund_payment_error = CheckoutErrors::for_field('payment_method');
                             <img class="growfund-pay-logo" src="<?php echo esc_url($growfund_logo); ?>" alt="" height="22" />
                         <?php endif; ?>
                     </label>
-                    <div class="growfund-pay-panel">
-                        <?php if ($growfund_configured) : ?>
-                            <p><?php echo esc_html($section->payment_note($growfund_method)); ?></p>
-                        <?php else : ?>
-                            <p class="growfund-pay-warning">
-                                <?php
-                                /* translators: %s: payment method name */
-                                printf(esc_html__('Please contact your administrator to activate %s.', 'growfund'), esc_html($growfund_label));
-                                ?>
-                            </p>
-                        <?php endif; ?>
-                    </div>
+                    <?php if (!$growfund_configured || $growfund_note !== '') : ?>
+                        <div class="growfund-pay-panel">
+                            <?php if ($growfund_configured) : ?>
+                                <p><?php echo esc_html($growfund_note); ?></p>
+                            <?php else : ?>
+                                <p class="growfund-pay-warning">
+                                    <?php
+                                    /* translators: %s: payment method name */
+                                    printf(esc_html__('Please contact your administrator to activate %s.', 'growfund'), esc_html($growfund_label));
+                                    ?>
+                                </p>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         </div>

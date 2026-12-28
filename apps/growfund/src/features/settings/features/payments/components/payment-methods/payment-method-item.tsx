@@ -50,11 +50,16 @@ const PaymentMethodItem = ({
       >
         <div className="growfund-flex growfund-items-center growfund-justify-between growfund-w-full">
           <div className="growfund-flex growfund-items-center growfund-gap-2">
-            <DragHandleDots2Icon className="growfund-size-5 growfund-text-fg-secondary growfund-hidden group-hover:growfund-flex" />
+            {!isDefined(editingIndex) && (
+              <DragHandleDots2Icon className="growfund-size-5 growfund-text-fg-secondary growfund-hidden group-hover:growfund-flex" />
+            )}
             <Image
               src={logoSrc}
               alt={field.config.label}
-              className="growfund-size-5 group-hover:growfund-hidden growfund-border-none growfund-bg-transparent"
+              className={cn(
+                'growfund-size-5 growfund-border-none growfund-bg-transparent',
+                !isDefined(editingIndex) && 'group-hover:growfund-hidden',
+              )}
               fit="cover"
             />
             <span>{field.config.label}</span>
