@@ -162,6 +162,7 @@ class User
         $dto->username = $this->get_username();
         $dto->image = $this->get_avatar();
         $dto->phone = $this->get_meta('phone');
+        $dto->include_contacts_if_allowed();
 
         return $dto;
     }

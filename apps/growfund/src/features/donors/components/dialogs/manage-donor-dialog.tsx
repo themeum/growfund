@@ -60,7 +60,11 @@ const ManageDonorDialog = ({
 
   useEffect(() => {
     if (isDefined(defaultValues)) {
-      form.reset.call(null, defaultValues);
+      form.reset.call(null, {
+        ...defaultValues,
+        email: defaultValues.email ?? '',
+        username: defaultValues.username ?? '',
+      });
     }
   }, [defaultValues, form.reset]);
 

@@ -82,7 +82,7 @@ const DonorDetailsLayout = () => {
                             id: donor.profile.id,
                             first_name: donor.profile.first_name,
                             last_name: donor.profile.last_name,
-                            email: donor.profile.email,
+                            email: donor.profile.email ?? '',
                             image: donor.profile.image ?? undefined,
                           }}
                         >

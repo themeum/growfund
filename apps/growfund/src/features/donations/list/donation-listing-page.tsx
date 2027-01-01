@@ -58,7 +58,7 @@ import { useFormQuerySync } from '@/hooks/use-form-query-sync';
 import { DATE_FORMATS } from '@/lib/date';
 import { registry } from '@/lib/registry';
 import { type TableColumnDef } from '@/types';
-import { emptyCell, isDefined } from '@/utils';
+import { emptyCell } from '@/utils';
 import { matchPaginatedQueryStatus } from '@/utils/match-paginated-query-status';
 
 const columnsHelper = createColumnHelper<Donation>();
@@ -210,6 +210,7 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
   const rowDropdownActions = useMemo(() => {
     if (isTrashDonations) {
       return [
+        { label: __('View', 'growfund'), value: 'view', icon: ScanEye },
         ...(isAdmin
           ? [{ label: __('Restore', 'growfund'), value: 'restore', icon: ResetIcon }]
           : []),
@@ -219,12 +220,11 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
           icon: Trash2Icon,
           is_critical: true,
         },
-        { label: __('View', 'growfund'), value: 'view', icon: ScanEye, hidden: !isAdmin },
       ];
     }
 
     return [
-      { label: __('View', 'growfund'), value: 'view', icon: ScanEye, hidden: !isAdmin },
+      { label: __('View', 'growfund'), value: 'view', icon: ScanEye },
       {
         label: __('Trash', 'growfund'),
         value: 'trash',
@@ -450,18 +450,10 @@ const DonationsList = ({ donorId }: { donorId?: string }) => {
           return (
             <div className="growfund-flex growfund-gap-2 growfund-opacity-100 lg:growfund-opacity-0 lg:group-hover/row:growfund-opacity-100">
               <ThreeDotsOptions
-                options={rowDropdownActions
-                  .filter((action) => {
-                    if (isDefined(action.hidden) && action.hidden) {
-                      return false;
-                    }
-
-                    return true;
-                  })
-                  .map((action) => ({
-                    ...action,
-                    disabled: action.value === 'trash' && !['pending', 'draft'].includes(status),
-                  }))}
+                options={rowDropdownActions.map((action) => ({
+                  ...action,
+                  disabled: action.value === 'trash' && !['pending', 'draft'].includes(status),
+                }))}
                 onOptionSelect={(action) => {
                   handleActionSelect(action, donationId);
                 }}

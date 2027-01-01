@@ -192,7 +192,8 @@ Route::group(['middleware' => AuthMiddleware::class], function () {
 
     // Analytics routes
     Route::get('/analytics/{type}', [AnalyticsController::class, 'get_analytics'])
-        ->where('type', AnalyticsType::get_regex());
+        ->where('type', AnalyticsType::get_regex())
+        ->middleware(AdminOrFundraiserMiddleware::class);
 
     // Bookmarks routes
     Route::get('/bookmarks', [BookmarksController::class, 'paginated']);

@@ -192,6 +192,20 @@ class DTO implements JsonSerializable
     }
 
     /**
+     * Put fields that are excluded by default back into the output.
+     *
+     * @param array $keys
+     * @return static
+     * @since 1.2.2
+     */
+    public function include(array $keys)
+    {
+        $this->excluded_keys = array_values(array_diff($this->excluded_keys, $keys));
+
+        return $this;
+    }
+
+    /**
      * get all only included fields
      *
      * @param array $keys

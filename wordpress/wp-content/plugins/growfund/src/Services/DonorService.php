@@ -527,10 +527,12 @@ class DonorService extends UserService
             $results[$key] = $dto;
         }
 
+        $donations_table = QueryBuilder::prefix(Tables::DONATIONS);
+
         $count_result = QueryBuilder::raw(
-            'SELECT COUNT(*) as total FROM (
-                SELECT donations.user_id, donations.email, COALESCE(donations.user_id, donations.email) as group_key FROM wp_growfund_donations as donations WHERE `status` = :status AND `donations`.`campaign_id` = :campaign_id GROUP BY `group_key`
-            ) as grouped_donors', 
+            "SELECT COUNT(*) as total FROM (
+                SELECT donations.user_id, donations.email, COALESCE(donations.user_id, donations.email) as group_key FROM {$donations_table} as donations WHERE `status` = :status AND `donations`.`campaign_id` = :campaign_id GROUP BY `group_key`
+            ) as grouped_donors", 
             [
                 'status' => DonationStatus::COMPLETED,
                 'campaign_id' => $campaign_id,

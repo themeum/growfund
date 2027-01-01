@@ -85,7 +85,7 @@ const BackerDetailsLayout = () => {
                             id: backer.backer_information.id,
                             first_name: backer.backer_information.first_name,
                             last_name: backer.backer_information.last_name,
-                            email: backer.backer_information.email,
+                            email: backer.backer_information.email ?? '',
                             image: backer.backer_information.image,
                           }}
                         >

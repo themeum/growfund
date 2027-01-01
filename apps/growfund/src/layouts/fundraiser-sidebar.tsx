@@ -204,9 +204,9 @@ const FundraiserSidebar = () => {
       )}
     >
       {/* topbar */}
-      <div className="growfund-h-[var(--growfund-topbar-height)] growfund-flex growfund-items-center growfund-px-4 growfund-border-b growfund-border-b-border lg:growfund-group/sidebar-logo growfund-relative">
+      <div className="growfund-h-[var(--growfund-topbar-height)] growfund-flex growfund-items-center growfund-px-4 growfund-border-b growfund-border-b-border growfund-group/sidebar-logo growfund-relative">
         <div
-          className="growfund-flex growfund-items-center growfund-gap-2 growfund-absolute growfund-left-4 growfund-transition-all growfund-duration-300 group-hover/sidebar-logo:growfund-left-[12.5rem] group-hover/sidebar-logo:growfund-opacity-0"
+          className="growfund-flex growfund-items-center growfund-gap-2 growfund-absolute growfund-left-4 growfund-transition-all growfund-duration-300 lg:group-hover/sidebar-logo:growfund-left-[12.5rem] lg:group-hover/sidebar-logo:growfund-opacity-0"
           style={{ '--growfund-brand-logo-height': `${brandLogoHeight}px` } as React.CSSProperties}
         >
           {brandLogo ? (
@@ -245,7 +245,7 @@ const FundraiserSidebar = () => {
         </Button>
         <Button
           variant="secondary"
-          className="growfund-absolute growfund-opacity-0 growfund-transition-all growfund-left-[-12.5rem] group-hover/sidebar-logo:growfund-left-4 group-hover/sidebar-logo:growfund-opacity-100"
+          className="growfund-absolute growfund-opacity-0 growfund-transition-all growfund-left-[-12.5rem] lg:group-hover/sidebar-logo:growfund-left-4 lg:group-hover/sidebar-logo:growfund-opacity-100"
           onClick={() => {
             window.location.href = '/';
           }}

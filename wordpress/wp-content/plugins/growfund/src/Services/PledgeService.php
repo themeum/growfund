@@ -1482,6 +1482,17 @@ class PledgeService
 
         $query = $this->get_query($params)->order_by('created_at', 'DESC');
 
+        // Same scoping as paginated(): fundraisers and collaborators only see their own campaigns.
+        if (empty($params->user_id)) {
+            if (growfund_user()->has_active_role(Fundraiser::ROLE)) {
+                $query->where_in('pledges.campaign_id', growfund_campaign_ids_by_fundraiser());
+            }
+
+            if (growfund_user()->has_active_role(Collaborator::ROLE)) {
+                $query->where_in('pledges.campaign_id', growfund_campaign_ids_by_collaborator());
+            }
+        }
+
         if ($params->limit) {
             $query->limit($params->limit);
         }
@@ -1491,7 +1502,13 @@ class PledgeService
         $items = [];
 
         foreach ($results as $row) {
-            $items[] = $this->get_formatted_data($row);
+            $dto = $this->get_formatted_data($row);
+
+            if (!growfund_user()->is_admin() && $dto->backer) {
+                $dto->backer->exclude(['email', 'phone', 'shipping_address', 'billing_address']);
+            }
+
+            $items[] = $dto;
         }
 
         return $items;

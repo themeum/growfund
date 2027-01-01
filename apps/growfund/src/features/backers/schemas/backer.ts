@@ -10,10 +10,8 @@ const BackerSchema = z.object({
   id: z.coerce.string(),
   first_name: z.string({ message: __('First name is required', 'growfund') }),
   last_name: z.string({ message: __('Last name is required', 'growfund') }),
-  email: z.string({ message: __('Email address is required', 'growfund') }).email({
-    message: __('Invalid email address', 'growfund'),
-  }),
-  username: z.string({ message: __('Username is required', 'growfund') }),
+  email: z.string().nullish(),
+  username: z.string().nullish(),
   joined_at: z.string().nullish(),
   phone: z.string().nullish(),
   image: MediaSchema.nullish(),
@@ -41,6 +39,10 @@ const BackerFormSchema = BackerSchema.omit({
   is_fundraiser: true,
 })
   .extend({
+    email: z.string({ message: __('Email address is required', 'growfund') }).email({
+      message: __('Invalid email address', 'growfund'),
+    }),
+    username: z.string({ message: __('Username is required', 'growfund') }),
     password: z
       .string({ message: __('Password is required', 'growfund') })
       .min(6, { message: __('Password must be at least 6 characters long', 'growfund') })

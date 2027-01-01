@@ -269,7 +269,7 @@ const BasicStep = () => {
                       </div>
                       <div
                         className="growfund-text-fg-secondary growfund-max-w-96 growfund-truncate"
-                        title={campaign.author.email}
+                        title={campaign.author.email ?? undefined}
                       >
                         {campaign.author.email}
                       </div>

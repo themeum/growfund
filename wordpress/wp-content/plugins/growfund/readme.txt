@@ -5,7 +5,7 @@ Tags: crowdfunding, donation, fundraising, charity, donate
 Requires at least: 5.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,15 @@ When Stripe is used (requires Growfund Pro), we send the amount, currency, campa
 11. Payment Gateways – Accept payments through built-in gateways or offline.
 
 == Changelog ==
+
+= 1.2.2 - Jan 1, 2027 =
+* Improved permission checks for analytics, campaign details, and campaign collaborators.
+* Restricted unpublished campaigns to users who can edit them.
+* Improved privacy by limiting who can see email addresses and phone numbers of fundraisers, collaborators, donors, and backers.
+* Improved dashboard data so fundraisers and collaborators only see records from their own campaigns.
+* Changed permission errors to return a 403 response.
+* Fixed an issue where the "Back to site" button did not appear in the fundraiser dashboard.
+* Fixed the donor count in the public donor list on sites with a custom database table prefix.
 
 = 1.2.1 - Dec 28, 2026 =
 * Redesigned the native checkout page.

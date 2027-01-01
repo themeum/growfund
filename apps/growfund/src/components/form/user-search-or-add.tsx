@@ -25,7 +25,7 @@ interface UserOption {
   id: string;
   first_name: string;
   last_name: string;
-  email: string;
+  email?: string | null;
   image?: MediaAttachment | null;
 }
 
@@ -205,7 +205,7 @@ const UserSearchOrAddField = <T extends FieldValues>({
                                   </div>
                                   <div
                                     className="growfund-text-fg-secondary growfund-max-w-96 growfund-truncate"
-                                    title={option.email}
+                                    title={option.email ?? undefined}
                                   >
                                     {option.email}
                                   </div>
