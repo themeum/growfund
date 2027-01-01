@@ -5,6 +5,7 @@ namespace Growfund\Exceptions;
 defined( 'ABSPATH' ) || exit;
 
 use Exception;
+use Growfund\Http\Response;
 
 /**
  * Exception thrown when a authorization fails.
@@ -13,5 +14,8 @@ use Exception;
  */
 class AuthorizationException extends Exception
 {
-    // Custom logic can be added here if needed.
+    public function __construct($message = "", $code = Response::FORBIDDEN, $previous = null)
+    {
+        return parent::__construct($message, $code, $previous);
+    }
 }

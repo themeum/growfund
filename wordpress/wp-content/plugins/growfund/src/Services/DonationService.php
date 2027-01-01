@@ -127,6 +127,17 @@ class DonationService
     {
         $query = $this->get_query($params_dto)->order_by('donations.created_at', 'DESC');
 
+        // Same scoping as paginated(): fundraisers and collaborators only see their own campaigns.
+        if (empty($params_dto->user_id)) {
+            if (growfund_user()->has_active_role(Fundraiser::ROLE)) {
+                $query->where_in('donations.campaign_id', growfund_campaign_ids_by_fundraiser());
+            }
+
+            if (growfund_user()->has_active_role(Collaborator::ROLE)) {
+                $query->where_in('donations.campaign_id', growfund_campaign_ids_by_collaborator());
+            }
+        }
+
         if ($params_dto->limit) {
             $query->limit($params_dto->limit);
         }
@@ -134,7 +145,17 @@ class DonationService
         $donations = $query->get();
 
         foreach ($donations as $key => $donation) {
-            $donations[$key] = $this->prepare_donation_dto($donation);
+            $dto = $this->prepare_donation_dto($donation);
+
+            if (!growfund_user()->is_admin()) {
+                $dto->exclude(['tribute_notification_recipient_email', 'tribute_notification_recipient_phone', 'tribute_notification_recipient_address']);
+
+                if ($dto->donor) {
+                    $dto->donor->exclude(['email', 'phone', 'username', 'billing_address']);
+                }
+            }
+
+            $donations[$key] = $dto;
         }
 
         return $donations;

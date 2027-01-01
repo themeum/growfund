@@ -1025,7 +1025,7 @@ class CampaignService
 
             $data['metrics'] = $donation_analytic_service->get_metrics($start_date, $end_date, $id);
             $data['revenue_chart_data'] = $donation_analytic_service->get_revenue_chart_data($start_date, $end_date, $id);
-            $data['latest_pledges'] = $this->donation_service->latest(DonationFilterParamsDTO::from_array(['limit' => Pagination::LIMIT]));
+            $data['latest_pledges'] = $this->donation_service->latest(DonationFilterParamsDTO::from_array(['campaign_id' => $id, 'limit' => Pagination::LIMIT]));
 
             return $data;
         }
@@ -1034,7 +1034,7 @@ class CampaignService
 
         $data['metrics'] = $campaign_analytic_service->get_metrics($start_date, $end_date, $id);
         $data['revenue_chart_data'] = $campaign_analytic_service->get_revenue_chart_data($start_date, $end_date, $id);
-        $data['latest_pledges'] = $this->pledge_service->latest(PledgeFilterParamsDTO::from_array(['limit' => Pagination::LIMIT]));
+        $data['latest_pledges'] = $this->pledge_service->latest(PledgeFilterParamsDTO::from_array(['campaign_id' => $id, 'limit' => Pagination::LIMIT]));
 
         return $data;
     }

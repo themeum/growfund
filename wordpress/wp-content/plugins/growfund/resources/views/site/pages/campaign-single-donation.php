@@ -172,13 +172,6 @@ $growfund_share_button = function () use ($growfund_url, $growfund_campaign) {
                     <?php endif; ?>
                 <?php endif; ?>
 
-                <?php if (growfund_settings(AppSettings::CAMPAIGNS)->allow_tribute() && $growfund_campaign->has_tribute && TributeRequirement::OPTIONAL === $growfund_campaign->tribute_requirement) : ?>
-                    <label class="growfund-donation-tribute">
-                        <input type="checkbox" class="growfund-input" name="tribute" value="1">
-                        <span><?php echo esc_html($growfund_campaign->tribute_title ? $growfund_campaign->tribute_title : __('Give in honor of someone', 'growfund')); ?></span>
-                    </label>
-                <?php endif; ?>
-
                 <button type="submit" class="growfund-campaign-single-page-right-content-back-button growfund-branding-btn growfund-donation-submit"
                     data-label="<?php esc_attr_e('Donate Now', 'growfund'); ?>"
                     <?php /* translators: %s: chosen amount */ ?>

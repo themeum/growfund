@@ -217,6 +217,7 @@ const PledgeList = ({ backerId }: { backerId?: string }) => {
   const rowDropdownActions = useMemo(() => {
     if (isTrashPledges) {
       return [
+        { label: __('View', 'growfund'), value: 'view', icon: ScanEye },
         ...(isAdmin
           ? [{ label: __('Restore', 'growfund'), value: 'restore', icon: ResetIcon }]
           : []),

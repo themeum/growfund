@@ -96,7 +96,7 @@ const DeleteUserDialog = ({ children }: React.PropsWithChildren) => {
               control={form.control}
               name="email"
               label={__('Please type your email to confirm.', 'growfund')}
-              placeholder={user.email}
+              placeholder={user.email ?? ''}
             />
           </Form>
 

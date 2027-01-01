@@ -3,7 +3,7 @@
 * Plugin Name:       Growfund
 * Plugin URI:        https://growfund.com
 * Description:       Launch your donation or reward-based WordPress crowdfunding platform with Growfund. It combines native payments, WooCommerce integration, real-time insights, and fully customizable campaigns, making it the ultimate WordPress crowdfunding plugin.
-* Version:           1.2.1
+* Version:           1.2.2
 * WPCF Migration:    1
 * Author:            Themeum
 * Author URI:        https://themeum.com
@@ -28,7 +28,7 @@ use Growfund\Constants\HookNames;
 /**
  * Define plugin version
  */
-define('GROWFUND_VERSION', '1.2.1');
+define('GROWFUND_VERSION', '1.2.2');
 
 /**
  * Define plugin file

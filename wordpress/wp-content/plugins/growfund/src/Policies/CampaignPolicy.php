@@ -4,14 +4,13 @@ namespace Growfund\Policies;
 
 defined( 'ABSPATH' ) || exit;
 
+use Growfund\Supports\PostMeta;
 use Growfund\Capabilities\CampaignCapabilities;
 use Growfund\Constants\Status\CampaignStatus;
 use Growfund\Core\AppSettings;
-use Growfund\DTO\Campaign\CampaignDTO;
 use Growfund\DTO\Campaign\UpdateCampaignDTO;
 use Growfund\Exceptions\AuthorizationException;
 use Growfund\Exceptions\InvalidValidationRuleException;
-use Growfund\Exceptions\ValidationException;
 use Growfund\Services\CampaignService;
 use Growfund\Supports\Date;
 
@@ -56,6 +55,16 @@ class CampaignPolicy extends BasePolicy
     public function get_by_id(int $campaign_id, $user_id = null)
     {
         if (!growfund_user($user_id)->can(CampaignCapabilities::READ)) {
+            throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
+        }
+
+        // Unpublished campaigns are only for the people who can edit them.
+        $unpublished = [CampaignStatus::DRAFT, CampaignStatus::PENDING, CampaignStatus::DECLINED, CampaignStatus::TRASHED];
+
+        if (
+            in_array(PostMeta::get($campaign_id, 'status'), $unpublished, true)
+            && !growfund_user($user_id)->can(CampaignCapabilities::EDIT, $campaign_id)
+        ) {
             throw new AuthorizationException(esc_html__('You do not have permission for this action', 'growfund'));
         }
     }

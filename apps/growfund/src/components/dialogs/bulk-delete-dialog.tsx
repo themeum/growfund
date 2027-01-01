@@ -29,7 +29,7 @@ interface Data {
   id?: string;
   image?: string | null;
   name: string;
-  email?: string;
+  email?: string | null;
   amount?: number;
 }
 

@@ -270,7 +270,7 @@ class UserController
     public function delete_my_account()
     {
         if (!growfund_user() || growfund_user()->is_admin()) {
-            throw new Exception(esc_html__('You don\'t have permission to take this action.', 'growfund'), (int) Response::UNAUTHORIZED);
+            throw new Exception(esc_html__('You don\'t have permission to take this action.', 'growfund'), (int) Response::FORBIDDEN);
         }
 
         $delete_type =  UserDeleteType::ANONYMIZE;

@@ -96,10 +96,10 @@ const DonationAction = ({ donation }: { donation: Donation }) => {
       }
       case 'delete':
         openDialog({
-          title: __('Delete Pledge', 'growfund'),
+          title: __('Delete Donation', 'growfund'),
           content: (
             <div className="growfund-space-y-3">
-              <p>{__('Are you sure you want to delete this pledge?', 'growfund')}</p>
+              <p>{__('Are you sure you want to delete this donation?', 'growfund')}</p>
               <Alert variant="warning">{actionAlerts.get('delete')}</Alert>
             </div>
           ),

@@ -158,18 +158,12 @@ class DonationAnalyticService
 
         if (growfund_user()->has_active_role(Fundraiser::ROLE)) {
             $campaign_ids = implode(',', array_map('intval', growfund_campaign_ids_by_fundraiser()));
-
-            if (!empty($campaign_ids)) {
-                $fundraiser_where = "AND d.campaign_id IN ($campaign_ids)";
-            }
+            $fundraiser_where = empty($campaign_ids) ? 'AND 0=1' : "AND d.campaign_id IN ($campaign_ids)";
         }
 
         if (growfund_user()->has_active_role(Collaborator::ROLE)) {
             $campaign_ids = implode(',', array_map('intval', growfund_campaign_ids_by_collaborator()));
-
-            if (!empty($campaign_ids)) {
-                $fundraiser_where = "AND d.campaign_id IN ($campaign_ids)";
-            }
+            $fundraiser_where = empty($campaign_ids) ? 'AND 0=1' : "AND d.campaign_id IN ($campaign_ids)";
         }
 
         $start = $start_date->format(DateTimeFormats::DB_DATE);
@@ -368,6 +362,10 @@ class DonationAnalyticService
             $donor_dto->image = !empty($donor->image) ? MediaAttachment::make($donor->image) : null;
             $donor_dto->total_contributions = $donation->total_contributions;
             $donor_dto->number_of_contributions = (int) $donation->total_no_of_donations;
+
+            if (!growfund_user()->is_admin()) {
+                $donor_dto->exclude(['email', 'phone', 'username']);
+            }
 
             return $donor_dto;
         })->toArray();

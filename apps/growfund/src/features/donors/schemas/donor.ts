@@ -9,8 +9,8 @@ const DonorSchema = z.object({
   id: z.coerce.string(),
   first_name: z.string(),
   last_name: z.string(),
-  email: z.string(),
-  username: z.string(),
+  email: z.string().nullish(),
+  username: z.string().nullish(),
   phone: z.string().nullish(),
   billing_address: AddressSchema.nullish(),
   image: MediaSchema.nullish(),
@@ -41,6 +41,8 @@ const DonorFormSchema = DonorSchema.omit({
   created_by: true,
   is_fundraiser: true,
 }).extend({
+  email: z.string(),
+  username: z.string(),
   password: z
     .string({ message: __('Password is required', 'growfund') })
     .min(6, { message: __('Password must be at least 6 characters long', 'growfund') })

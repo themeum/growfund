@@ -17,8 +17,8 @@ interface UserCardProps {
     id: string;
     first_name: string;
     last_name: string;
-    email: string;
-    username: string;
+    email?: string | null;
+    username?: string | null;
     joined_at?: string | null;
     phone?: string | null;
     image?: MediaAttachment | null;
@@ -92,8 +92,12 @@ const UserPreviewCard = ({ user, title, onRemove, onEdit, hideHeader = false }: 
                 {sprintf('%s %s', user.first_name, user.last_name)}
               </div>
               <div className="growfund-flex growfund-items-center growfund-gap-2">
-                <div className="growfund-typo-tiny growfund-text-fg-subdued">{user.username}</div>
-                <DotSeparator />
+                {user.username && (
+                  <>
+                    <div className="growfund-typo-tiny growfund-text-fg-subdued">{user.username}</div>
+                    <DotSeparator />
+                  </>
+                )}
                 {Number(user.id) > 0 && (
                   <div className="growfund-typo-tiny growfund-text-fg-subdued">
                     {/* translator: %s: user ID */}

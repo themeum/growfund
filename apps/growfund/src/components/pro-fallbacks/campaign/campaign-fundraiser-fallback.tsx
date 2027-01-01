@@ -34,7 +34,7 @@ const CampaignFundraiserFallback = ({ fundraiser }: { fundraiser?: UserBasic | n
                   </div>
                   <div
                     className="growfund-text-fg-secondary growfund-max-w-96 growfund-truncate"
-                    title={fundraiser.email}
+                    title={fundraiser.email ?? undefined}
                   >
                     {fundraiser.email}
                   </div>

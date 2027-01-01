@@ -362,6 +362,10 @@ class CampaignAnalyticService
             $backer_dto->total_contributions = $backer->total_contributions;
             $backer_dto->number_of_contributions = (int) $backer->total_no_of_pledges;
 
+            if (!growfund_user()->is_admin()) {
+                $backer_dto->exclude(['email', 'phone', 'username']);
+            }
+
             return $backer_dto;
         })->toArray();
     }
@@ -439,18 +443,12 @@ class CampaignAnalyticService
 
         if (growfund_user()->has_active_role(Fundraiser::ROLE)) {
             $campaign_ids = implode(',', array_map('intval', growfund_campaign_ids_by_fundraiser()));
-            
-            if (!empty($campaign_ids)) {
-                $fundraiser_where = "AND d.campaign_id IN ($campaign_ids)";
-            }
+            $fundraiser_where = empty($campaign_ids) ? 'AND 0=1' : "AND d.campaign_id IN ($campaign_ids)";
         }
 
         if (growfund_user()->has_active_role(Collaborator::ROLE)) {
             $campaign_ids = implode(',', array_map('intval', growfund_campaign_ids_by_collaborator()));
-            
-            if (!empty($campaign_ids)) {
-                $fundraiser_where = "AND d.campaign_id IN ($campaign_ids)";
-            }
+            $fundraiser_where = empty($campaign_ids) ? 'AND 0=1' : "AND d.campaign_id IN ($campaign_ids)";
         }
 
         $start = $start_date->format(DateTimeFormats::DB_DATE);
